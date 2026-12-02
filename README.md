@@ -36,7 +36,7 @@ Module Matrix provides instant client-side filtering on the Extend page:
   required, so Drupal may still refuse to uninstall such a module. A disabled
   module always passes, so the toggle is most useful together with
   Status = Enabled.
-- **More filters**: Lifecycle (Active, Deprecated, Experimental, Obsolete) and
+- **More filters**: Lifecycle (Stable, Deprecated, Experimental, Obsolete) and
   Stability (Stable, RC, Beta, Alpha, Dev) are kept in a collapsible group. The
   group shows an "On" mark while one of its filters is ticked, even when it is
   closed.
@@ -164,11 +164,10 @@ without a link.
 
 ### Package Links for Navigation
 
-Modules are grouped by package with visual indicators:
-
-- **Gray**: Total number of modules in a package.
-- **Green**: Number of enabled modules.
-- **Red**: Number of disabled modules.
+Modules are grouped by package. Each package link shows how many of its
+modules are enabled out of the total (for example 3 / 12), and a thin line
+under the link fills to the same share. Screen readers hear the enabled,
+disabled and total counts.
 
 Google Material Symbols (SVG files in `icons/`) are used for a clean and
 modern visual design.
