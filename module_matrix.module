@@ -20,6 +20,7 @@ declare(strict_types=1);
  * Description:  template.
  * Developer:    Alaa Haddad https://www.alaahaddad.com.
  */
+use Drupal\Core\Config\Config;
 use Drupal\Core\Hook\Attribute\LegacyHook;
 use Drupal\module_matrix\Hook\ModuleMatrixHooks;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
@@ -27,12 +28,14 @@ use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
+use Drupal\Core\Extension\Extension;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 
 /**
  * Implements hook_help().
  */
 #[LegacyHook]
-function module_matrix_help($route_name, RouteMatchInterface $route_match): ?string {
+function module_matrix_help(string $route_name, RouteMatchInterface $route_match): ?string {
   return \Drupal::classResolver(ModuleMatrixHooks::class)->help($route_name, $route_match);
 }
 
@@ -63,6 +66,9 @@ function _module_matrix_helper_render_readme(): string {
 
 /**
  * Implements hook_theme_registry_alter().
+ *
+ * @param array<string, mixed> $theme_registry
+ *   The theme registry.
  */
 #[LegacyHook]
 function module_matrix_theme_registry_alter(array &$theme_registry): void {
@@ -71,6 +77,9 @@ function module_matrix_theme_registry_alter(array &$theme_registry): void {
 
 /**
  * Implements hook_preprocess_HOOK() for system_modules_details.
+ *
+ * @param array<string, mixed> $variables
+ *   The template variables.
  */
 #[LegacyHook]
 function module_matrix_preprocess_system_modules_details(array &$variables): void {
@@ -79,10 +88,87 @@ function module_matrix_preprocess_system_modules_details(array &$variables): voi
 
 /**
  * Implements hook_preprocess_HOOK() for system_modules_uninstall.
+ *
+ * @param array<string, mixed> $variables
+ *   The template variables.
  */
 #[LegacyHook]
 function module_matrix_preprocess_system_modules_uninstall(array &$variables): void {
   \Drupal::classResolver(ModuleMatrixHooks::class)->preprocessSystemModulesUninstall($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for update_report.
+ *
+ * @param array<string, mixed> $variables
+ *   The template variables.
+ */
+#[LegacyHook]
+function module_matrix_preprocess_update_report(array &$variables): void {
+  \Drupal::classResolver(ModuleMatrixHooks::class)->preprocessUpdateReport($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for update_project_status.
+ *
+ * @param array<string, mixed> $variables
+ *   The template variables.
+ */
+#[LegacyHook]
+function module_matrix_preprocess_update_project_status(array &$variables): void {
+  \Drupal::classResolver(ModuleMatrixHooks::class)->preprocessUpdateProjectStatus($variables);
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for update_report.
+ *
+ * @param array<int, string> $suggestions
+ *   The suggestions.
+ * @param array<string, mixed> $variables
+ *   The template variables.
+ */
+#[LegacyHook]
+function module_matrix_theme_suggestions_update_report_alter(array &$suggestions, array $variables): void {
+  \Drupal::classResolver(ModuleMatrixHooks::class)->themeSuggestionsUpdateReportAlter($suggestions, $variables);
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for update_project_status.
+ *
+ * @param array<int, string> $suggestions
+ *   The suggestions.
+ * @param array<string, mixed> $variables
+ *   The template variables.
+ */
+#[LegacyHook]
+function module_matrix_theme_suggestions_update_project_status_alter(array &$suggestions, array $variables): void {
+  \Drupal::classResolver(ModuleMatrixHooks::class)->themeSuggestionsUpdateProjectStatusAlter($suggestions, $variables);
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for update_version.
+ *
+ * @param array<int, string> $suggestions
+ *   The suggestions.
+ * @param array<string, mixed> $variables
+ *   The template variables.
+ */
+#[LegacyHook]
+function module_matrix_theme_suggestions_update_version_alter(array &$suggestions, array $variables): void {
+  \Drupal::classResolver(ModuleMatrixHooks::class)->themeSuggestionsUpdateVersionAlter($suggestions, $variables);
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for update_last_check.
+ *
+ * @param array<int, string> $suggestions
+ *   The suggestions.
+ * @param array<string, mixed> $variables
+ *   The template variables.
+ */
+#[LegacyHook]
+function module_matrix_theme_suggestions_update_last_check_alter(array &$suggestions, array $variables): void {
+  \Drupal::classResolver(ModuleMatrixHooks::class)->themeSuggestionsUpdateLastCheckAlter($suggestions, $variables);
 }
 
 /**
@@ -141,7 +227,27 @@ function module_matrix_get_modules_options($config): array {
     'module_links' => $config->get('module_links') ?? TRUE,
     'module_issue_link' => $config->get('module_issue_link') ?? TRUE,
     'module_usage_link' => $config->get('module_usage_link') ?? TRUE,
+    // Off unless the site builder switches it on in the settings form.
+    'module_schema_version' => $config->get('module_schema_version') ?? FALSE,
   ];
+}
+
+/**
+ * Whether the Module Matrix layout applies to the Update pages.
+ *
+ * The one home of the update_pages default. The hook class and the settings
+ * form both ask here, so the default cannot drift between them. On while the
+ * key is missing, as config/install and module_matrix_update_10102() set it.
+ *
+ * @param \Drupal\Core\Config\Config $config
+ *   The module_matrix.settings config, editable or immutable (ImmutableConfig
+ *   extends Config).
+ *
+ * @return bool
+ *   TRUE when the update_pages switch is on.
+ */
+function module_matrix_update_pages_enabled(Config $config): bool {
+  return (bool) ($config->get('update_pages') ?? TRUE);
 }
 
 /**
@@ -195,7 +301,7 @@ function module_matrix_categorize_modules(array $extension_list): array {
 /**
  * Enhances a single module with additional data, links, and submodule messages.
  */
-function module_matrix_enhance_module(array &$module, $extension, array $parent_modules, array $sub_modules): void {
+function module_matrix_enhance_module(array &$module, $extension, array $parent_modules, array $sub_modules, array $extension_list = []): void {
   $subpath = $extension->getPath();
   $parts = explode('/', $subpath);
   $project_name = $parts[2] ?? NULL;
@@ -241,6 +347,166 @@ function module_matrix_enhance_module(array &$module, $extension, array $parent_
     'usage_link' => $usage_link,
     'submodule_message' => $submodule_message,
   ];
+
+  // Data for the Source, Not required and operator filters, and the
+  // missing-dependency links. Computed in PHP from the extension list, never
+  // parsed back out of core's rendered Requires and Required by strings.
+  $module['source'] = module_matrix_get_source($extension);
+  $module['not_required'] = !module_matrix_is_required_by_enabled($extension);
+  $module['requires_names'] = module_matrix_dependency_names(array_keys($extension->requires ?? []), $extension_list);
+  $module['required_by_names'] = module_matrix_dependency_names(array_keys($extension->required_by ?? []), $extension_list);
+  $module['missing_links'] = module_matrix_get_missing_links($extension, $extension_list);
+  // Core disables the install checkbox of a module that cannot be enabled
+  // (incompatible core or PHP version, missing dependency). An installed
+  // module has a disabled checkbox too, so only a module that is not
+  // installed counts as unavailable.
+  $module['unavailable'] = empty($module['status']) && !empty($module['checkbox']['#disabled']);
+}
+
+/**
+ * Tells where a module comes from: core, contrib or custom.
+ *
+ * The extension path decides. Core is anything under core/. Contrib is a path
+ * with a contrib folder (modules/contrib, profiles/contrib, themes/contrib),
+ * or a project name that drupal.org packaging wrote into the info file.
+ * Everything else is custom. The package is not used: most custom modules do
+ * not set the package "Custom".
+ *
+ * @param \Drupal\Core\Extension\Extension $extension
+ *   The module extension.
+ *
+ * @return string
+ *   One of 'core', 'contrib' or 'custom'.
+ */
+function module_matrix_get_source(Extension $extension): string {
+  $path = $extension->getPath();
+  if (str_starts_with($path, 'core/')) {
+    return 'core';
+  }
+  if (in_array('contrib', explode('/', $path), TRUE)) {
+    return 'contrib';
+  }
+  $project = (string) ($extension->info['project'] ?? '');
+  if ($project !== '' && $project !== 'drupal') {
+    return 'contrib';
+  }
+  return 'custom';
+}
+
+/**
+ * Tells whether an enabled module (or the profile) still needs this module.
+ *
+ * Hidden dependents count: core hides them from the Required by list but still
+ * refuses to uninstall the module while they are enabled. A module that the
+ * info file marks as required counts as required. A module that is not
+ * installed is never required by an enabled module.
+ *
+ * @param \Drupal\Core\Extension\Extension $extension
+ *   The module extension.
+ * @param \Drupal\Core\Extension\ModuleHandlerInterface|null $module_handler
+ *   The module handler. Defaults to the module_handler service.
+ *
+ * @return bool
+ *   TRUE when something enabled requires the module.
+ */
+function module_matrix_is_required_by_enabled(Extension $extension, ?ModuleHandlerInterface $module_handler = NULL): bool {
+  if (!empty($extension->info['required'])) {
+    return TRUE;
+  }
+  $module_handler ??= \Drupal::moduleHandler();
+  foreach (array_keys($extension->required_by ?? []) as $dependent) {
+    if ($module_handler->moduleExists((string) $dependent)) {
+      return TRUE;
+    }
+  }
+  return FALSE;
+}
+
+/**
+ * Builds the lowercase search text for a list of dependency machine names.
+ *
+ * Each module contributes its machine name and its human name, so the search
+ * operators requires: and requiredBy: match either one.
+ *
+ * @param array<int, string|int> $machine_names
+ *   The dependency machine names.
+ * @param array<string, \Drupal\Core\Extension\Extension> $extension_list
+ *   The module list, keyed by machine name. Looked up from the
+ *   extension.list.module service when empty.
+ *
+ * @return string
+ *   Space-joined, lowercase names.
+ */
+function module_matrix_dependency_names(array $machine_names, array $extension_list = []): string {
+  if ($machine_names === []) {
+    return '';
+  }
+  if ($extension_list === []) {
+    $extension_list = \Drupal::service('extension.list.module')->getList();
+  }
+  $names = [];
+  foreach ($machine_names as $machine_name) {
+    $machine_name = (string) $machine_name;
+    $names[] = $machine_name;
+    if (isset($extension_list[$machine_name]) && !empty($extension_list[$machine_name]->info['name'])) {
+      $names[] = (string) $extension_list[$machine_name]->info['name'];
+    }
+  }
+  return mb_strtolower(implode(' ', $names));
+}
+
+/**
+ * Builds drupal.org links for dependencies that are missing from the site.
+ *
+ * A link is made only when the dependency is declared with a project
+ * namespace that is not drupal (project:module). A bare name may be a custom
+ * module, and a link for it would end in a 404, so it stays unlinked.
+ *
+ * @param \Drupal\Core\Extension\Extension $extension
+ *   The module extension.
+ * @param array<string, \Drupal\Core\Extension\Extension> $extension_list
+ *   The module list, keyed by machine name. Looked up from the
+ *   extension.list.module service when empty.
+ *
+ * @return array<string, mixed>
+ *   An item_list render array, or an empty array when nothing is missing.
+ */
+function module_matrix_get_missing_links(Extension $extension, array $extension_list = []): array {
+  $requires = $extension->requires ?? [];
+  if ($requires === []) {
+    return [];
+  }
+  if ($extension_list === []) {
+    $extension_list = \Drupal::service('extension.list.module')->getList();
+  }
+  $items = [];
+  foreach ($requires as $dependency_name => $dependency) {
+    if (isset($extension_list[$dependency_name]) || !is_object($dependency) || !method_exists($dependency, 'getProject')) {
+      continue;
+    }
+    $project = (string) $dependency->getProject();
+    // Machine-name characters only: the value ends up inside a URL.
+    if ($project === '' || $project === 'drupal' || !preg_match('/^[a-z0-9_]+\z/', $project)) {
+      continue;
+    }
+    $items[$dependency_name] = [
+      '#type' => 'link',
+      '#title' => (string) $dependency_name,
+      '#url' => Url::fromUri('https://www.drupal.org/project/' . $project),
+      '#attributes' => [
+        'target' => '_blank',
+        'rel' => ['noopener', 'noreferrer'],
+      ],
+    ];
+  }
+  if ($items === []) {
+    return [];
+  }
+  return [
+    '#theme' => 'item_list',
+    '#items' => $items,
+    '#context' => ['list_style' => 'comma-list'],
+  ];
 }
 
 /**
@@ -271,24 +537,78 @@ function module_matrix_get_stability(string $version): string {
 
 /**
  * Implements hook_form_FORM_ID_alter().
+ *
+ * @param array<string, mixed> $form
+ *   The form render array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ * @param string $form_id
+ *   The form ID.
  */
 #[LegacyHook]
-function module_matrix_form_system_modules_alter(array &$form, FormStateInterface $form_state, $form_id): void {
+function module_matrix_form_system_modules_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
   \Drupal::classResolver(ModuleMatrixHooks::class)->formSystemModulesAlter($form, $form_state, $form_id);
 }
 
 /**
- * Implements hook_theme_suggestions_fieldset_alter().
+ * Implements hook_form_FORM_ID_alter() for system_modules_uninstall.
+ *
+ * @param array<string, mixed> $form
+ *   The form render array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ * @param string $form_id
+ *   The form ID.
  */
 #[LegacyHook]
-function module_matrix_theme_suggestions_fieldset_alter(array &$suggestions, array $variables) {
+function module_matrix_form_system_modules_uninstall_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  \Drupal::classResolver(ModuleMatrixHooks::class)->formSystemModulesUninstallAlter($form, $form_state, $form_id);
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for update_settings.
+ *
+ * @param array<string, mixed> $form
+ *   The form render array.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state.
+ * @param string $form_id
+ *   The form ID.
+ */
+#[LegacyHook]
+function module_matrix_form_update_settings_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  \Drupal::classResolver(ModuleMatrixHooks::class)->formUpdateSettingsAlter($form, $form_state, $form_id);
+}
+
+/**
+ * Implements hook_theme_suggestions_fieldset_alter().
+ *
+ * @param array<int, string> $suggestions
+ *   The suggestions.
+ * @param array<string, mixed> $variables
+ *   The template variables.
+ */
+#[LegacyHook]
+function module_matrix_theme_suggestions_fieldset_alter(array &$suggestions, array $variables): void {
   \Drupal::classResolver(ModuleMatrixHooks::class)->themeSuggestionsFieldsetAlter($suggestions, $variables);
 }
 
 /**
  * Implements hook_theme().
+ *
+ * @param array<string, mixed> $existing
+ *   The theme hooks defined so far.
+ * @param string $type
+ *   The type of the extension (module, theme, profile, theme_engine).
+ * @param string $theme
+ *   The name of the extension.
+ * @param string $path
+ *   The path of the extension.
+ *
+ * @return array<string, array<string, mixed>>
+ *   The theme hook definitions.
  */
 #[LegacyHook]
-function module_matrix_theme($existing, $type, $theme, $path) {
+function module_matrix_theme(array $existing, string $type, string $theme, string $path): array {
   return \Drupal::classResolver(ModuleMatrixHooks::class)->theme($existing, $type, $theme, $path);
 }

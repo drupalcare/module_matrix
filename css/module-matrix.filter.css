@@ -9,25 +9,24 @@
 
 form#system-modules .intro-message-class,
 form#system-modules .module-matrix-filters {
-  font-family: inherit;
-  color: inherit;
-  padding: 16px;
   margin: 0;
+  padding: 16px;
+  color: inherit;
+  font-family: inherit;
 }
 
 form#system-modules .module-matrix-filters {
   display: flex;
 }
 
-form#system-modules .module-matrix-filters .reset-button {
+form#system-modules .module-matrix-filters .reset-button:not(.mm-toggle) {
   align-self: flex-end;
-  margin-left: auto!important;
+  margin-left: auto !important;
 }
 
-
 form#system-modules .module-matrix-filters fieldset.form-checkboxes {
-  background: transparent;
   border-radius: 0;
+  background: transparent;
 }
 
 form#system-modules .module-matrix-filters label {
@@ -37,34 +36,38 @@ form#system-modules .module-matrix-filters label {
 form#system-modules .module-matrix-filters > .fieldset-wrapper {
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
-  padding: 0;
-  margin: 0;
   align-items: flex-start;
   justify-content: flex-start;
   width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 2rem;
 }
 
 form#system-modules .module-matrix-filters > .fieldset-wrapper > * {
   margin: 0;
 }
 
-form#system-modules .module-matrix-filters > .fieldset-wrapper >:first-child {
-  width: 100%;
+form#system-modules .module-matrix-filters > .fieldset-wrapper > :first-child {
   display: grid;
   flex-grow: 1;
+  width: 100%;
 }
 
-form#system-modules .module-matrix-filters > .fieldset-wrapper >:first-child label {
+form#system-modules
+  .module-matrix-filters
+  > .fieldset-wrapper
+  > :first-child
+  label {
   display: none;
-  height: 0;
   width: 0;
+  height: 0;
 }
 
 form#system-modules .module-matrix-filters fieldset.form-checkboxes {
-  border: 0 !important;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  border: 0 !important;
 }
 
 form#system-modules .module-matrix-filters fieldset.form-checkboxes {
@@ -76,16 +79,35 @@ form#system-modules .module-matrix-filters fieldset.form-checkboxes {
 }
 
 form#system-modules .module-matrix-filters fieldset.form-checkboxes legend {
-  padding: 4px 0;
   display: inline-block;
   margin-bottom: 8px;
-  font-size: 1rem;
+  padding: 4px 0;
   text-align: left;
-  color: inherit;
-  font-weight: normal;
 }
 
-form#system-modules .module-matrix-filters fieldset.form-checkboxes legend span {
+/*
+ * One look for every filter group label (owner, 2026-12-01): small caps in
+ * the muted tone, on the Extend page and on the Available updates report.
+ * The report library loads this file too. The Uninstall page has only a
+ * visually hidden search label, so it has no visible label to style. Colors
+ * come from the style mode tokens; without a mode the text color is kept.
+ */
+form#system-modules .module-matrix-filters fieldset.form-checkboxes legend,
+.mm-updates .mm-update-filters .fieldset__label,
+.mm-updates .mm-update-filters .fieldset__legend {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-color, inherit);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+form#system-modules
+  .module-matrix-filters
+  fieldset.form-checkboxes
+  legend
+  span {
   margin-right: 16px;
   margin-bottom: 12px;
 }
@@ -96,4 +118,462 @@ form#system-modules .module-matrix-filters input[type="text"] {
 
 form#system-modules input[type="submit"] {
   max-height: 48px;
+}
+
+/*
+ * Filter bar, Option B (1.2.0).
+ * A grid. Row 1: search, Reset, Not required. Row 2: the count ("N checked"
+ * and "Showing X of Y"), small, directly under the search field. Row 3:
+ * Status and Source, with the closed "More filters" in the free space on the
+ * right, bottom-aligned. Row 4 ("drawer"): Lifecycle and Stability, full
+ * width, when "More filters" is open; empty and 0 high when it is closed.
+ * Grid areas place the items, so the DOM order (and the keyboard order) is
+ * unchanged: the live region stays last. Every rule is scoped to the filter
+ * fieldset of the Extend page (form#system-modules .mm-filter-bar), so no
+ * other admin form is touched. The extra class outranks the style mode rules.
+ */
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper {
+  display: grid;
+  grid-template-areas:
+    "search search reset toggle"
+    "count count . ."
+    "status source source more"
+    "drawer drawer drawer drawer";
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0 1.25rem;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper::before {
+  content: none;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > .form-item:has(input[type="text"]) {
+  grid-area: search;
+  inline-size: auto;
+  min-inline-size: 12rem;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > .mm-filter-status {
+  grid-area: count;
+  min-block-size: 1.25rem;
+  padding-block-start: 0.25rem;
+  color: var(--muted-color, inherit);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+}
+
+/*
+ * The status line: the update pill first, then, outside it, the live region
+ * ("N checked · Showing X of Y modules"). The pill keeps its own ground and
+ * text colors so it stays AA in Claro, Gin light and Gin dark:
+ * #5c3d00 on #fff3d1 is about 9:1, #8a1c0f on #fff3d1 about 8:1.
+ */
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  .mm-filter-status
+  > .mm-filter-count,
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  .mm-filter-status
+  > .mm-update-summary {
+  display: inline;
+}
+
+form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-summary {
+  margin-inline-end: 0.5rem;
+}
+
+form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-pill {
+  display: inline-block;
+  padding: 0.0625rem 0.5rem;
+  text-decoration: none;
+  color: #5c3d00;
+  border: 1px solid #d9a420;
+  border-radius: 999px;
+  background-color: #fff3d1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-pill:hover {
+  text-decoration: underline;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  .mm-update-pill:focus-visible {
+  outline: 2px solid #5c3d00;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  .mm-update-pill
+  .mm-update-security {
+  color: #8a1c0f;
+  font-weight: 700;
+}
+
+@media (forced-colors: active) {
+  form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-pill,
+  form#system-modules
+    .module-matrix-filters.mm-filter-bar
+    .mm-update-pill
+    .mm-update-security {
+    color: LinkText;
+    border-color: LinkText;
+    background-color: Canvas;
+  }
+
+  form#system-modules
+    .module-matrix-filters.mm-filter-bar
+    .mm-update-pill:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+form#system-modules .module-matrix-filters.mm-filter-bar input#reset-filters {
+  grid-area: reset;
+  align-self: center;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > .mm-toggle {
+  grid-area: toggle;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > .module-matrix-status,
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > .module-matrix-source {
+  align-self: start;
+  margin-block-start: 0.875rem;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > .module-matrix-status {
+  grid-area: status;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > .module-matrix-source {
+  grid-area: source;
+  justify-self: start;
+}
+
+/*
+ * "More filters" (1.2.0, owner feedback round 3): compact, no arrow, no
+ * reserved strip. Closed, it sits in its own grid cell on the right of the
+ * Status and Source row, bottom-aligned, so it never covers or touches a
+ * control or text. Open, the details moves to the full-width drawer row and
+ * its summary is lifted (absolute) back to the same right, bottom-aligned
+ * spot of the row above, so the summary does not move when it is clicked.
+ */
+form#system-modules .module-matrix-filters.mm-filter-bar {
+  --mm-more-size: 2rem;
+  --mm-panel-pad: 12px;
+
+  /* One padding for every admin theme (they pad this fieldset otherwise). */
+  padding: var(--mm-panel-pad);
+  /* The wrap below is decided by the panel's own width, not the window's. */
+  container: mm-filter-bar / inline-size;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > details.module-matrix-more {
+  grid-area: more;
+  align-self: end;
+  justify-self: end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > details.module-matrix-more[open] {
+  position: relative;
+  grid-area: drawer;
+  align-self: start;
+  justify-self: stretch;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  > .fieldset-wrapper
+  > details.module-matrix-more[open]
+  > summary {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-end: 0;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  details.module-matrix-more
+  > summary {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 0.75rem;
+  list-style: none;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--text-color, inherit);
+  border: 1px solid var(--ctl-color, currentColor);
+  border-radius: 999px;
+  background: none;
+  box-shadow: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  gap: 0.375rem;
+  block-size: var(--mm-more-size);
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  details.module-matrix-more
+  > summary::-webkit-details-marker {
+  display: none;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  details.module-matrix-more
+  > summary::marker {
+  content: "";
+}
+
+/*
+ * No arrow (owner). Claro (and Gin, built on it) draws an arrow in
+ * summary::before and a focus box in summary::after (absolute, inset -1px,
+ * opacity 0 until :focus or :active, Claro details.css:188-197, 307-310).
+ * Both are removed; the :focus-visible outline below is the focus indicator.
+ */
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  details.module-matrix-more
+  > summary::before,
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  details.module-matrix-more
+  > summary::after {
+  content: none;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  details.module-matrix-more
+  > summary:hover {
+  background: var(--filter-bg, transparent);
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  details.module-matrix-more
+  > summary:focus-visible {
+  outline: 2px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+
+/* "On": the closed disclosure says a hidden filter is active (set by script). */
+form#system-modules .module-matrix-filters.mm-filter-bar .mm-more-on {
+  padding: 0 0.375rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--accent-color, currentColor);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+form#system-modules .module-matrix-filters.mm-filter-bar .mm-more-on[hidden] {
+  display: none;
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  details.module-matrix-more
+  > :not(summary) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.375rem;
+  margin: 0.625rem 0 0;
+  padding: 0.625rem 0 0;
+  border-block-start: 1px solid var(--border-color, currentColor);
+}
+
+form#system-modules
+  .module-matrix-filters.mm-filter-bar
+  details.module-matrix-more
+  .form-item {
+  margin: 0;
+}
+
+/* Not required: same shape as Reset; pressed = filled, with a check mark. */
+form#system-modules .module-matrix-filters .mm-toggle {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  color: var(--text-color, inherit);
+  border: 1px solid var(--muted-color, currentColor);
+  border-radius: 0.5rem;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  gap: 0.375rem;
+  min-block-size: 2.5rem;
+}
+
+form#system-modules .module-matrix-filters .mm-toggle:hover {
+  border-color: var(--text-color, currentColor);
+  background: var(--filter-bg, transparent);
+}
+
+form#system-modules .module-matrix-filters .mm-toggle:focus-visible {
+  outline: 2px solid var(--focus, currentColor);
+  outline-offset: 2px;
+}
+
+form#system-modules .module-matrix-filters .mm-toggle[aria-pressed="true"] {
+  color: var(--on-accent, Canvas);
+  border-color: var(--accent-color, currentColor);
+  background: var(--accent-color, currentColor);
+}
+
+form#system-modules
+  .module-matrix-filters
+  .mm-toggle[aria-pressed="true"]::before {
+  flex: none;
+  content: "";
+  background-color: currentColor;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  -webkit-mask: url("../icons/check.svg") center / contain no-repeat;
+  mask: url("../icons/check.svg") center / contain no-repeat;
+}
+
+/*
+ * No room beside Source: "More filters" wraps to its own line on the right
+ * instead of touching Source. Open, its groups show below it in that row, so
+ * the summary does not move. 44rem is the panel width at which Status, Source
+ * (both English labels, measured on Claro) and the summary no longer fit.
+ */
+@container mm-filter-bar (max-width: 44rem) {
+  form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper {
+    grid-template-areas:
+      "search search reset toggle"
+      "count count . ."
+      "status source source source"
+      "more more more more";
+  }
+
+  form#system-modules
+    .module-matrix-filters.mm-filter-bar
+    > .fieldset-wrapper
+    > details.module-matrix-more {
+    margin-block-start: 0.625rem;
+  }
+
+  form#system-modules
+    .module-matrix-filters.mm-filter-bar
+    > .fieldset-wrapper
+    > details.module-matrix-more[open] {
+    position: static;
+    grid-area: more;
+  }
+
+  form#system-modules
+    .module-matrix-filters.mm-filter-bar
+    > .fieldset-wrapper
+    > details.module-matrix-more[open]
+    > summary {
+    position: static;
+    display: flex;
+    inline-size: fit-content;
+    margin-inline-start: auto;
+  }
+}
+
+/* Narrow: search on its own row with the count directly under it, then
+   Reset and the toggle, then Status, then Source on its own row (side by
+   side, Source ran past the panel edge at 600px), then "More filters". */
+@media (max-width: 40rem) {
+  form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper {
+    grid-template-areas:
+      "search search"
+      "count count"
+      "reset toggle"
+      "status status"
+      "source source"
+      "more more";
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  form#system-modules
+    .module-matrix-filters.mm-filter-bar
+    > .fieldset-wrapper
+    > .form-item:has(input[type="text"]) {
+    min-inline-size: 0;
+  }
+
+  form#system-modules
+    .module-matrix-filters.mm-filter-bar
+    > .fieldset-wrapper
+    > .mm-filter-status {
+    margin-block-start: -0.25rem;
+  }
+
+  form#system-modules
+    .module-matrix-filters.mm-filter-bar
+    > .fieldset-wrapper
+    > .mm-toggle {
+    justify-self: start;
+  }
+}
+
+@media (forced-colors: active) {
+  form#system-modules .module-matrix-filters .mm-toggle[aria-pressed="true"] {
+    color: HighlightText;
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  form#system-modules
+    .module-matrix-filters
+    .mm-toggle[aria-pressed="true"]::before {
+    background-color: HighlightText;
+  }
 }

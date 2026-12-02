@@ -1,23 +1,26 @@
 /**
  * @file
- * Module Matrix Style Accent: the look shared by Extend and Uninstall.
+ * Module Matrix Style Accent: the look shared by Extend, Uninstall and the
+ * Update pages.
  *
  * Filename:     module-matrix.style.accent.css
  * Website:      https://www.flashwebcenter.com
  * Developer:    Alaa Haddad https://www.alaahaddad.com.
  *
- * Loaded on both pages (libraries matrix-style and matrix-style-uninstall),
+ * Loaded on Extend, Uninstall and, through matrix-style-updates, the Available
+ * updates report and the Update Status settings page (wrapper .mm-updates),
  * after the page file. Holds what both pages share: motion tokens, frame,
  * command bar, search, buttons, package rail, list panel, the plain
  * toggle (Extend switch, filter chips, uninstall picks), the radio, focus, forced colors
  * and reduced motion.
- * Colour values come from css/accent/*.css; names there never change.
+ * Color values come from css/accent/*.css; names there never change.
  * Every selector carries its form scope, so no admin theme rule is touched.
  */
 
 /* Motion tokens (extend-design.md section 6a). */
 form#system-modules,
-form#system-modules-uninstall {
+form#system-modules-uninstall,
+.mm-updates {
   --mm-ease: cubic-bezier(0.19, 1, 0.22, 1);
   --mm-ease-pop: cubic-bezier(0.34, 1.3, 0.64, 1);
   --mm-dur: 280ms;
@@ -26,39 +29,46 @@ form#system-modules-uninstall {
 
 /* Page frame. */
 form#system-modules,
-form#system-modules-uninstall {
-  background-color: var(--background-color);
+form#system-modules-uninstall,
+.mm-updates {
   color: var(--text-color);
   border-color: var(--border-color);
+  background-color: var(--background-color);
   font-size: 0.875rem;
   line-height: 1.4;
 }
 
 form#system-modules *,
-form#system-modules-uninstall * {
+form#system-modules-uninstall *,
+.mm-updates * {
   border-color: var(--border-color);
 }
 
-/* Links. Plain text and labels use the text colour, never the link colour. */
+/* Links. Plain text and labels use the text color, never the link color. */
 form#system-modules a,
-form#system-modules-uninstall a {
+form#system-modules-uninstall a,
+.mm-updates a {
   color: var(--link-color);
 }
 
 form#system-modules a:hover,
-form#system-modules-uninstall a:hover {
+form#system-modules-uninstall a:hover,
+.mm-updates a:hover {
   color: var(--link-color-hover);
 }
 
 form#system-modules label,
-form#system-modules-uninstall label {
+form#system-modules-uninstall label,
+.mm-updates label {
   color: var(--text-color);
 }
 
 form#system-modules .fieldset__label,
 form#system-modules legend,
 form#system-modules-uninstall .fieldset__label,
-form#system-modules-uninstall legend {
+.mm-updates .fieldset__label,
+form#system-modules-uninstall legend,
+.mm-updates legend {
   color: var(--muted-color);
 }
 
@@ -67,29 +77,35 @@ form#system-modules a:focus-visible,
 form#system-modules button:focus-visible,
 form#system-modules [role="button"]:focus-visible,
 form#system-modules-uninstall a:focus-visible,
+.mm-updates a:focus-visible,
 form#system-modules-uninstall button:focus-visible,
-form#system-modules-uninstall [role="button"]:focus-visible {
+.mm-updates button:focus-visible,
+form#system-modules-uninstall [role="button"]:focus-visible,
+.mm-updates [role="button"]:focus-visible {
   outline: 2px solid var(--checkbox-focus-outline);
   outline-offset: 2px;
 }
 
 /* Intro line: one muted line, no box. */
 form#system-modules .intro-message-class,
-form#system-modules-uninstall .intro-message-class {
-  background: none;
-  color: var(--muted-color);
-  font-size: 0.8125rem;
+form#system-modules-uninstall .intro-message-class,
+.mm-updates .intro-message-class {
   margin: 0 0 0.625rem;
   padding: 0;
+  color: var(--muted-color);
+  background: none;
+  font-size: 0.8125rem;
 }
 
 form#system-modules .intro-message-class p,
-form#system-modules-uninstall .intro-message-class p {
+form#system-modules-uninstall .intro-message-class p,
+.mm-updates .intro-message-class p {
   margin: 0;
 }
 
 form#system-modules .intro-message-class a,
-form#system-modules-uninstall .intro-message-class a {
+form#system-modules-uninstall .intro-message-class a,
+.mm-updates .intro-message-class a {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -98,50 +114,59 @@ form#system-modules-uninstall .intro-message-class a {
 
 /* Command bar (filters band): solid hairline panel, sticky. */
 form#system-modules .module-matrix-filters,
-form#system-modules-uninstall .module-matrix-filters {
+form#system-modules-uninstall .module-matrix-filters,
+.mm-updates .module-matrix-filters {
   position: sticky;
-  inset-block-start: 0;
   z-index: 2;
-  inline-size: auto;
   margin: 0 0 0.75rem;
   padding: 0.75rem;
-  background: var(--details-bg);
   border: 1px solid var(--border-color);
   border-radius: 10px;
+  background: var(--details-bg);
   box-shadow: var(--main-shadow);
+  inset-block-start: var(--drupal-displace-offset-top, 0px);
+  inline-size: auto;
 }
 
 /* Search and text fields: 40px, 1px control border, radius 6. */
 form#system-modules input[type="search"],
 form#system-modules input[type="text"],
 form#system-modules-uninstall input[type="search"],
-form#system-modules-uninstall input[type="text"] {
+.mm-updates input[type="search"],
+form#system-modules-uninstall input[type="text"],
+.mm-updates input[type="text"] {
   box-sizing: border-box;
+  transition:
+    border-color var(--mm-dur-fast) var(--mm-ease),
+    box-shadow var(--mm-dur-fast) var(--mm-ease);
+  color: var(--text-color);
+  border: 1px solid var(--ctl-color);
+  border-radius: 6px;
+  background: var(--input-bg);
+  box-shadow: none;
+  font: inherit;
   inline-size: 100%;
   min-block-size: 2.5rem;
   block-size: 2.5rem;
   padding-block: 0;
   padding-inline: 2.25rem 0.75rem;
-  border: 1px solid var(--ctl-color);
-  border-radius: 6px;
-  background: var(--input-bg);
-  color: var(--text-color);
-  font: inherit;
-  box-shadow: none;
-  transition: border-color var(--mm-dur-fast) var(--mm-ease), box-shadow var(--mm-dur-fast) var(--mm-ease);
 }
 
 form#system-modules input[type="search"]:hover,
 form#system-modules input[type="text"]:hover,
 form#system-modules-uninstall input[type="search"]:hover,
-form#system-modules-uninstall input[type="text"]:hover {
+.mm-updates input[type="search"]:hover,
+form#system-modules-uninstall input[type="text"]:hover,
+.mm-updates input[type="text"]:hover {
   border-color: var(--text-color);
 }
 
 form#system-modules input[type="search"]:focus-visible,
 form#system-modules input[type="text"]:focus-visible,
 form#system-modules-uninstall input[type="search"]:focus-visible,
-form#system-modules-uninstall input[type="text"]:focus-visible {
+.mm-updates input[type="search"]:focus-visible,
+form#system-modules-uninstall input[type="text"]:focus-visible,
+.mm-updates input[type="text"]:focus-visible {
   border-color: var(--accent-color);
   outline: 2px solid var(--checkbox-focus-outline);
   outline-offset: 2px;
@@ -151,137 +176,175 @@ form#system-modules-uninstall input[type="text"]:focus-visible {
 form#system-modules input[type="search"]:disabled,
 form#system-modules input[type="text"]:disabled,
 form#system-modules-uninstall input[type="search"]:disabled,
-form#system-modules-uninstall input[type="text"]:disabled {
+.mm-updates input[type="search"]:disabled,
+form#system-modules-uninstall input[type="text"]:disabled,
+.mm-updates input[type="text"]:disabled {
   cursor: not-allowed;
+  color: var(--muted-color);
   border-style: dashed;
   background: var(--filter-bg);
-  color: var(--muted-color);
 }
 
 form#system-modules input::placeholder,
-form#system-modules-uninstall input::placeholder {
-  color: var(--muted-color);
+form#system-modules-uninstall input::placeholder,
+.mm-updates input::placeholder {
   opacity: 1;
+  color: var(--muted-color);
 }
 
 /* Search icon, drawn in the field's wrapper at inline-start. */
 form#system-modules .module-matrix-filters .form-item:has(> input[type="text"]),
-form#system-modules .module-matrix-filters .form-item:has(> input[type="search"]),
-form#system-modules-uninstall .module-matrix-filters .form-item:has(> input[type="text"]),
-form#system-modules-uninstall .module-matrix-filters .form-item:has(> input[type="search"]) {
+form#system-modules
+  .module-matrix-filters
+  .form-item:has(> input[type="search"]),
+form#system-modules-uninstall
+  .module-matrix-filters
+  .form-item:has(> input[type="text"]),
+.mm-updates .module-matrix-filters .form-item:has(> input[type="text"]),
+form#system-modules-uninstall
+  .module-matrix-filters
+  .form-item:has(> input[type="search"]),
+.mm-updates .module-matrix-filters .form-item:has(> input[type="search"]) {
   position: relative;
   margin: 0;
 }
 
-form#system-modules .module-matrix-filters .form-item:has(> input[type="text"])::before,
-form#system-modules .module-matrix-filters .form-item:has(> input[type="search"])::before,
-form#system-modules-uninstall .module-matrix-filters .form-item:has(> input[type="text"])::before,
-form#system-modules-uninstall .module-matrix-filters .form-item:has(> input[type="search"])::before {
-  content: "";
+form#system-modules
+  .module-matrix-filters
+  .form-item:has(> input[type="text"])::before,
+form#system-modules
+  .module-matrix-filters
+  .form-item:has(> input[type="search"])::before,
+form#system-modules-uninstall
+  .module-matrix-filters
+  .form-item:has(> input[type="text"])::before,
+.mm-updates .module-matrix-filters .form-item:has(> input[type="text"])::before,
+form#system-modules-uninstall
+  .module-matrix-filters
+  .form-item:has(> input[type="search"])::before,
+.mm-updates
+  .module-matrix-filters
+  .form-item:has(> input[type="search"])::before {
   position: absolute;
   z-index: 1;
+  content: "";
+  pointer-events: none;
+  background-color: var(--muted-color);
   inset-inline-start: 0.75rem;
   inset-block-end: 0.6875rem;
   inline-size: 1.125rem;
   block-size: 1.125rem;
-  background-color: var(--muted-color);
   -webkit-mask: url(../../icons/search.svg) center / contain no-repeat;
   mask: url(../../icons/search.svg) center / contain no-repeat;
-  pointer-events: none;
 }
 
 /* Buttons: 36px, radius 6, primary in the accent. */
 form#system-modules input.button,
-form#system-modules-uninstall input.button {
-  min-block-size: 2.25rem;
-  block-size: 2.25rem;
+form#system-modules-uninstall input.button,
+.mm-updates input.button {
   margin: 0;
   padding: 0 1rem;
+  cursor: pointer;
+  transition:
+    background-color var(--mm-dur-fast) var(--mm-ease),
+    color var(--mm-dur-fast) var(--mm-ease),
+    border-color var(--mm-dur-fast) var(--mm-ease);
+  color: var(--button-color);
   border: 1px solid transparent;
   border-radius: 6px;
   background: var(--button-bg);
-  color: var(--button-color);
+  box-shadow: none;
   font: inherit;
   font-weight: 600;
   line-height: 1;
-  box-shadow: none;
-  cursor: pointer;
-  transition: background-color var(--mm-dur-fast) var(--mm-ease), color var(--mm-dur-fast) var(--mm-ease), border-color var(--mm-dur-fast) var(--mm-ease);
+  min-block-size: 2.25rem;
+  block-size: 2.25rem;
 }
 
 form#system-modules input.button:hover,
-form#system-modules-uninstall input.button:hover {
-  background: var(--link-color-hover);
+form#system-modules-uninstall input.button:hover,
+.mm-updates input.button:hover {
   color: var(--button-color-hover);
+  background: var(--link-color-hover);
   box-shadow: none;
 }
 
 form#system-modules input.button:focus-visible,
-form#system-modules-uninstall input.button:focus-visible {
+form#system-modules-uninstall input.button:focus-visible,
+.mm-updates input.button:focus-visible {
   outline: 2px solid var(--checkbox-focus-outline);
   outline-offset: 2px;
   box-shadow: var(--focus-shadow);
 }
 
 form#system-modules input.button:disabled,
-form#system-modules-uninstall input.button:disabled {
+form#system-modules-uninstall input.button:disabled,
+.mm-updates input.button:disabled {
   cursor: not-allowed;
+  color: var(--muted-color);
   border: 1px dashed var(--ctl-color);
   background: var(--filter-bg);
-  color: var(--muted-color);
 }
 
 /* Package rail (Extend, and Uninstall once it has one). */
 form#system-modules .module-matrix-sidebar,
-form#system-modules-uninstall .module-matrix-sidebar {
+form#system-modules-uninstall .module-matrix-sidebar,
+.mm-updates .module-matrix-sidebar {
   padding: 0.375rem;
-  background: var(--package-bg);
   border: 1px solid var(--border-color);
   border-radius: 10px;
+  background: var(--package-bg);
   font-weight: 400;
 }
 
 form#system-modules .module-matrix-sidebar a,
-form#system-modules-uninstall .module-matrix-sidebar a {
+form#system-modules-uninstall .module-matrix-sidebar a,
+.mm-updates .module-matrix-sidebar a {
   position: relative;
-  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-block-size: 2.125rem;
+  box-sizing: border-box;
   margin: 0 0 1px;
   padding: 0.375rem 0.625rem 0.5625rem;
+  transition:
+    background-color var(--mm-dur-fast) var(--mm-ease),
+    color var(--mm-dur-fast) var(--mm-ease);
+  text-decoration: none;
+  color: var(--package-color);
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--package-color);
+  box-shadow: none;
   font-size: 0.8125rem;
   line-height: 1.3;
-  text-decoration: none;
-  box-shadow: none;
-  transition: background-color var(--mm-dur-fast) var(--mm-ease), color var(--mm-dur-fast) var(--mm-ease);
+  gap: 0.5rem;
+  min-block-size: 2.125rem;
 }
 
 form#system-modules .module-matrix-sidebar a:hover,
-form#system-modules-uninstall .module-matrix-sidebar a:hover {
-  background: var(--package-bg-hover);
+form#system-modules-uninstall .module-matrix-sidebar a:hover,
+.mm-updates .module-matrix-sidebar a:hover {
   color: var(--package-color);
+  background: var(--package-bg-hover);
   box-shadow: none;
 }
 
 form#system-modules .module-matrix-sidebar a.active,
-form#system-modules-uninstall .module-matrix-sidebar a.active {
+form#system-modules-uninstall .module-matrix-sidebar a.active,
+.mm-updates .module-matrix-sidebar a.active {
   background: var(--package-bg-hover);
   box-shadow: inset 3px 0 0 var(--accent-color);
 }
 
 [dir="rtl"] form#system-modules .module-matrix-sidebar a.active,
-[dir="rtl"] form#system-modules-uninstall .module-matrix-sidebar a.active {
+[dir="rtl"] form#system-modules-uninstall .module-matrix-sidebar a.active,
+[dir="rtl"] .mm-updates .module-matrix-sidebar a.active {
   box-shadow: inset -3px 0 0 var(--accent-color);
 }
 
 form#system-modules .module-matrix-sidebar a .package-link-left,
-form#system-modules-uninstall .module-matrix-sidebar a .package-link-left {
+form#system-modules-uninstall .module-matrix-sidebar a .package-link-left,
+.mm-updates .module-matrix-sidebar a .package-link-left {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
@@ -290,22 +353,25 @@ form#system-modules-uninstall .module-matrix-sidebar a .package-link-left {
 }
 
 form#system-modules .module-matrix-sidebar a .package-label,
-form#system-modules-uninstall .module-matrix-sidebar a .package-label {
+form#system-modules-uninstall .module-matrix-sidebar a .package-label,
+.mm-updates .module-matrix-sidebar a .package-label {
   overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: var(--package-color);
   font-size: 0.8125rem;
   font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 form#system-modules .module-matrix-sidebar a.active .package-label,
-form#system-modules-uninstall .module-matrix-sidebar a.active .package-label {
+form#system-modules-uninstall .module-matrix-sidebar a.active .package-label,
+.mm-updates .module-matrix-sidebar a.active .package-label {
   font-weight: 600;
 }
 
 form#system-modules .module-matrix-sidebar a .mm-i,
-form#system-modules-uninstall .module-matrix-sidebar a .mm-i {
+form#system-modules-uninstall .module-matrix-sidebar a .mm-i,
+.mm-updates .module-matrix-sidebar a .mm-i {
   flex: none;
   inline-size: 1rem;
   block-size: 1rem;
@@ -314,13 +380,15 @@ form#system-modules-uninstall .module-matrix-sidebar a .mm-i {
 }
 
 form#system-modules .module-matrix-sidebar a.active .mm-i,
-form#system-modules-uninstall .module-matrix-sidebar a.active .mm-i {
+form#system-modules-uninstall .module-matrix-sidebar a.active .mm-i,
+.mm-updates .module-matrix-sidebar a.active .mm-i {
   color: var(--accent-color);
 }
 
 /* Readout: on / total in tabular figures; .off is screen-reader text. */
 form#system-modules .module-matrix-sidebar a .package-link-right,
-form#system-modules-uninstall .module-matrix-sidebar a .package-link-right {
+form#system-modules-uninstall .module-matrix-sidebar a .package-link-right,
+.mm-updates .module-matrix-sidebar a .package-link-right {
   display: inline-flex;
   flex: none;
   align-items: baseline;
@@ -331,7 +399,8 @@ form#system-modules-uninstall .module-matrix-sidebar a .package-link-right {
 }
 
 form#system-modules .module-matrix-sidebar a .package-link-right span,
-form#system-modules-uninstall .module-matrix-sidebar a .package-link-right span {
+form#system-modules-uninstall .module-matrix-sidebar a .package-link-right span,
+.mm-updates .module-matrix-sidebar a .package-link-right span {
   padding: 0;
   border-radius: 0;
   background: none;
@@ -339,19 +408,34 @@ form#system-modules-uninstall .module-matrix-sidebar a .package-link-right span 
 }
 
 form#system-modules .module-matrix-sidebar a .package-link-right span.on,
-form#system-modules-uninstall .module-matrix-sidebar a .package-link-right span.on {
+form#system-modules-uninstall
+  .module-matrix-sidebar
+  a
+  .package-link-right
+  span.on,
+.mm-updates .module-matrix-sidebar a .package-link-right span.on {
   color: var(--on-color);
   font-weight: 600;
 }
 
 form#system-modules .module-matrix-sidebar a .package-link-right span.total,
-form#system-modules-uninstall .module-matrix-sidebar a .package-link-right span.total {
+form#system-modules-uninstall
+  .module-matrix-sidebar
+  a
+  .package-link-right
+  span.total,
+.mm-updates .module-matrix-sidebar a .package-link-right span.total {
   color: var(--muted-color);
   font-weight: 400;
 }
 
 form#system-modules .module-matrix-sidebar a .package-link-right span.off,
-form#system-modules-uninstall .module-matrix-sidebar a .package-link-right span.off {
+form#system-modules-uninstall
+  .module-matrix-sidebar
+  a
+  .package-link-right
+  span.off,
+.mm-updates .module-matrix-sidebar a .package-link-right span.off {
   position: absolute;
   overflow: hidden;
   inline-size: 1px;
@@ -362,71 +446,122 @@ form#system-modules-uninstall .module-matrix-sidebar a .package-link-right span.
 
 /* Meter: enabled share of the package (--mm-ratio set by the JS). */
 form#system-modules .module-matrix-sidebar a::after,
-form#system-modules-uninstall .module-matrix-sidebar a::after {
-  content: "";
+form#system-modules-uninstall .module-matrix-sidebar a::after,
+.mm-updates .module-matrix-sidebar a::after {
   position: absolute;
+  content: "";
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--on-color) calc(var(--mm-ratio, 0) * 100%),
+    var(--border-color) 0
+  );
   inset-inline: 0.625rem;
   inset-block-end: 0.1875rem;
   block-size: 3px;
-  border-radius: 2px;
-  background: linear-gradient(to right, var(--on-color) calc(var(--mm-ratio, 0) * 100%), var(--border-color) 0);
 }
 
 [dir="rtl"] form#system-modules .module-matrix-sidebar a::after,
-[dir="rtl"] form#system-modules-uninstall .module-matrix-sidebar a::after {
-  background: linear-gradient(to left, var(--on-color) calc(var(--mm-ratio, 0) * 100%), var(--border-color) 0);
+[dir="rtl"] form#system-modules-uninstall .module-matrix-sidebar a::after,
+[dir="rtl"] .mm-updates .module-matrix-sidebar a::after {
+  background: linear-gradient(
+    to left,
+    var(--on-color) calc(var(--mm-ratio, 0) * 100%),
+    var(--border-color) 0
+  );
 }
 
 /* Matrix mark for "All modules": 3x3 accent dots, CSS only. */
 form#system-modules .module-matrix-sidebar a .mm-mark,
-form#system-modules-uninstall .module-matrix-sidebar a .mm-mark {
+form#system-modules-uninstall .module-matrix-sidebar a .mm-mark,
+.mm-updates .module-matrix-sidebar a .mm-mark {
   display: inline-block;
   flex: none;
   inline-size: 0.875rem;
   block-size: 0.875rem;
   margin-inline: 1px;
-  background: radial-gradient(circle, var(--accent-color) 1.7px, transparent 2px) 0 0 / 33.333% 33.333%;
+  background: radial-gradient(
+      circle,
+      var(--accent-color) 1.7px,
+      transparent 2px
+    )
+    0 0 / 33.333% 33.333%;
 }
 
 form#system-modules .module-matrix-sidebar a .package-link-right .mm-count-sep,
-form#system-modules-uninstall .module-matrix-sidebar a .package-link-right .mm-count-sep {
+form#system-modules-uninstall
+  .module-matrix-sidebar
+  a
+  .package-link-right
+  .mm-count-sep,
+.mm-updates .module-matrix-sidebar a .package-link-right .mm-count-sep {
   color: var(--muted-color);
 }
 
 /* Module list: one panel, hairline rows, no per-row boxes or shadows. */
 form#system-modules .module-matrix-list,
-form#system-modules-uninstall .module-matrix-list {
+form#system-modules-uninstall .module-matrix-list,
+.mm-updates .module-matrix-list {
   overflow: hidden;
-  background: var(--details-bg);
   border: 1px solid var(--border-color);
   border-radius: 10px;
+  background: var(--details-bg);
   box-shadow: var(--main-shadow);
 }
 
-form#system-modules .module-matrix-list .module-matrix-list-inner + .module-matrix-list-inner,
-form#system-modules-uninstall .module-matrix-list .module-matrix-list-inner + .module-matrix-list-inner {
+form#system-modules
+  .module-matrix-list
+  .module-matrix-list-inner
+  + .module-matrix-list-inner,
+form#system-modules-uninstall
+  .module-matrix-list
+  .module-matrix-list-inner
+  + .module-matrix-list-inner,
+.mm-updates
+  .module-matrix-list
+  .module-matrix-list-inner
+  + .module-matrix-list-inner {
   border-block-start: 1px solid var(--border-color);
 }
 
 form#system-modules .module-matrix-list .module-matrix-list-inner,
-form#system-modules-uninstall .module-matrix-list .module-matrix-list-inner {
+form#system-modules-uninstall .module-matrix-list .module-matrix-list-inner,
+.mm-updates .module-matrix-list .module-matrix-list-inner {
   transition: background-color 160ms var(--mm-ease);
 }
 
 form#system-modules .module-matrix-list .module-matrix-list-inner:hover,
-form#system-modules-uninstall .module-matrix-list .module-matrix-list-inner:hover {
-  background: color-mix(in srgb, var(--package-bg-hover) 55%, var(--details-bg));
+form#system-modules-uninstall
+  .module-matrix-list
+  .module-matrix-list-inner:hover,
+.mm-updates .module-matrix-list .module-matrix-list-inner:hover {
+  background: color-mix(
+    in sRGB,
+    var(--package-bg-hover) 55%,
+    var(--details-bg)
+  );
   box-shadow: none;
 }
 
 form#system-modules .module-matrix-item-details,
-form#system-modules-uninstall .module-matrix-item-details {
+form#system-modules-uninstall .module-matrix-item-details,
+.mm-updates .module-matrix-item-details {
   background: transparent;
   box-shadow: none;
 }
 
-form#system-modules .module-matrix-list .module-matrix-item-details.open .matrix-details-header-icon,
-form#system-modules-uninstall .module-matrix-list .module-matrix-item-details.open .matrix-details-header-icon {
+form#system-modules
+  .module-matrix-list
+  .module-matrix-item-details.open
+  .matrix-details-header-icon,
+form#system-modules-uninstall
+  .module-matrix-list
+  .module-matrix-item-details.open
+  .matrix-details-header-icon,
+.mm-updates
+  .module-matrix-list
+  .module-matrix-item-details.open
+  .matrix-details-header-icon {
   color: var(--icon-color-open);
 }
 
@@ -440,7 +575,7 @@ form#system-modules-uninstall .module-matrix-list .module-matrix-item-details.op
  * values from selectify/src/Service/SelectifyStyleService.php:123-130, 233-234, 266-273):
  * track 2.5rem x 1.5rem, 2px border, pill; knob 1.125rem, 1px margin, travel
  * 2px to 14px; check 0.875rem riding the knob; glide on cubic-bezier(.22,1,.36,1)
- * for 0.3s. Colours come from module_matrix tokens; --mm-tg-on is the checked
+ * for 0.3s. Colors come from module_matrix tokens; --mm-tg-on is the checked
  * tone (accent here, --off-color on the Uninstall page).
  *
  * Theme-proof: the inputs carry data-selectify-skip, and every declaration is
@@ -451,204 +586,402 @@ form#system-modules-uninstall .module-matrix-list .module-matrix-item-details.op
  * css/gin/selectify-gin-base.css:28-32). The ID outranks all of them and
  * Claro's .form-boolean (claro/css/components/form--checkbox-radio.css:62-210).
  */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters) input[type="checkbox"] {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters
+  )
+  input[type="checkbox"] {
   --mm-tg-on: var(--accent-color);
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"] {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"] {
   --mm-knob-x: 2px;
-  -webkit-appearance: none !important;
-  appearance: none !important;
+
   position: relative !important;
-  inset: auto !important;
-  float: none !important;
-  isolation: isolate !important;
   display: inline-block !important;
+  float: none !important;
+  overflow: visible !important;
   flex: none !important;
   box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transform: none !important;
+  vertical-align: middle !important;
+  opacity: 1 !important;
+  color: var(--text-color) !important;
+  border: 2px solid color-mix(in sRGB, var(--checkbox-border) 45%, currentColor) !important;
+  border-radius: 999px !important;
+  outline: none !important;
+  background: var(--checkbox-bg) !important;
+  box-shadow: inset 0 0 0 0 color-mix(in sRGB, var(--mm-tg-on) 16%, transparent) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  inset: auto !important;
+  isolation: isolate !important;
   inline-size: 2.5rem !important;
   block-size: 1.5rem !important;
   min-inline-size: 2.5rem !important;
   max-inline-size: 2.5rem !important;
   min-block-size: 1.5rem !important;
   max-block-size: 1.5rem !important;
-  overflow: visible !important;
-  opacity: 1 !important;
-  transform: none !important;
   translate: none !important;
   scale: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 2px solid color-mix(in srgb, var(--checkbox-border) 45%, currentColor) !important;
-  border-radius: 999px !important;
-  background: var(--checkbox-bg) !important;
-  box-shadow: inset 0 0 0 0 color-mix(in srgb, var(--mm-tg-on) 16%, transparent) !important;
-  outline: none !important;
-  color: var(--text-color) !important;
-  vertical-align: middle !important;
-  cursor: pointer !important;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /* Checked: the tone floods in from the edges and the knob moves across. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:checked {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:checked {
   --mm-knob-x: 14px;
-  border-color: color-mix(in srgb, var(--mm-tg-on) 70%, currentColor) !important;
-  background: color-mix(in srgb, var(--mm-tg-on) 14%, var(--checkbox-bg)) !important;
-  box-shadow: inset 0 0 0 2rem color-mix(in srgb, var(--mm-tg-on) 16%, transparent) !important;
+
+  border-color: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 70%,
+    currentColor
+  ) !important;
+  background: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 14%,
+    var(--checkbox-bg)
+  ) !important;
+  box-shadow: inset 0 0 0 2rem
+    color-mix(in sRGB, var(--mm-tg-on) 16%, transparent) !important;
 }
 
 /* Hover: the line firms up. No movement. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:hover:not(:checked, :disabled, [aria-invalid="true"]) {
-  border-color: color-mix(in srgb, var(--mm-tg-on) 60%, currentColor) !important;
-  background: color-mix(in srgb, var(--mm-tg-on) 6%, var(--checkbox-bg)) !important;
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:hover:not(:checked, :disabled, [aria-invalid="true"]) {
+  border-color: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 60%,
+    currentColor
+  ) !important;
+  background: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 6%,
+    var(--checkbox-bg)
+  ) !important;
 }
 
 /* Pressed while unchecked. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:active:not(:checked, :disabled, [aria-invalid="true"]) {
-  border-color: color-mix(in srgb, var(--mm-tg-on) 70%, currentColor) !important;
-  background: color-mix(in srgb, var(--mm-tg-on) 12%, var(--checkbox-bg)) !important;
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:active:not(
+    :checked,
+    :disabled,
+    [aria-invalid="true"]
+  ) {
+  border-color: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 70%,
+    currentColor
+  ) !important;
+  background: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 12%,
+    var(--checkbox-bg)
+  ) !important;
 }
 
-/* Knob: one solid colour, glides by translate only. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]::before {
-  content: "" !important;
+/* Knob: one solid color, glides by translate only. */
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]::before {
   position: absolute !important;
   z-index: 1 !important;
   display: block !important;
   box-sizing: border-box !important;
+  margin: 1px !important;
+  content: "" !important;
+  transition:
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease !important;
+  transform: none !important;
+  transform-origin: left center !important;
+  opacity: 1 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: color-mix(
+    in sRGB,
+    var(--checkbox-border) 45%,
+    currentColor
+  ) !important;
+  box-shadow: 0 1px 2px color-mix(in sRGB, currentColor 30%, transparent) !important;
   inset-block: 0 auto !important;
   inset-inline: 0 auto !important;
   inline-size: 1.125rem !important;
   block-size: 1.125rem !important;
-  margin: 1px !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  background: color-mix(in srgb, var(--checkbox-border) 45%, currentColor) !important;
-  box-shadow: 0 1px 2px color-mix(in srgb, currentColor 30%, transparent) !important;
   clip-path: none !important;
   mask: none !important;
-  opacity: 1 !important;
-  transform: none !important;
-  transform-origin: left center !important;
   translate: var(--mm-knob-x) 0 !important;
   scale: 1 1 !important;
   will-change: translate, scale;
-  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease !important;
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:checked::before {
-  background: color-mix(in srgb, var(--mm-tg-on) 70%, currentColor) !important;
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:checked::before {
   transform-origin: right center !important;
+  background: color-mix(in sRGB, var(--mm-tg-on) 70%, currentColor) !important;
 }
 
 /* Stretch that settles: the knob widens toward its travel while pressed. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:active::before {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:active::before {
   scale: 1.22 1 !important;
   transition-duration: 0.3s, 120ms, 200ms !important;
 }
 
 /* Check mark: rides the knob and draws in after the knob lands. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]::after {
-  content: "" !important;
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]::after {
   position: absolute !important;
   z-index: 2 !important;
   display: block !important;
+  margin: 0 !important;
+  content: "" !important;
+  transition:
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 90ms ease,
+    clip-path 0s linear 90ms !important;
+  transform: none !important;
+  pointer-events: none;
+  opacity: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--checkbox-bg) !important;
   inset-block: 50% auto !important;
   inset-inline-start: calc(1px + (1.125rem - 0.875rem) / 2) !important;
   inset-inline-end: auto !important;
   inline-size: 0.875rem !important;
   block-size: 0.875rem !important;
-  margin: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: var(--checkbox-bg) !important;
   -webkit-mask: url(../../icons/check.svg) center / contain no-repeat !important;
   mask: url(../../icons/check.svg) center / contain no-repeat !important;
   clip-path: inset(0 100% 0 0) !important;
-  opacity: 0 !important;
-  pointer-events: none;
-  transform: none !important;
   rotate: none !important;
   scale: 1 !important;
   translate: var(--mm-knob-x) -50% !important;
-  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 90ms ease, clip-path 0s linear 90ms !important;
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:checked::after {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:checked::after {
+  transition:
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 120ms ease 150ms,
+    clip-path 200ms cubic-bezier(0.65, 0, 0.35, 1) 150ms !important;
   opacity: 1 !important;
   clip-path: inset(0) !important;
-  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease 150ms, clip-path 200ms cubic-bezier(0.65, 0, 0.35, 1) 150ms !important;
 }
 
 /* Focus: ring plus soft halo, flood kept. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:focus-visible {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:focus-visible {
   outline: 2px solid var(--checkbox-focus-outline) !important;
   outline-offset: 2px !important;
-  box-shadow: inset 0 0 0 0 color-mix(in srgb, var(--mm-tg-on) 16%, transparent), var(--focus-shadow) !important;
+  box-shadow:
+    inset 0 0 0 0 color-mix(in sRGB, var(--mm-tg-on) 16%, transparent),
+    var(--focus-shadow) !important;
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:checked:focus-visible {
-  box-shadow: inset 0 0 0 2rem color-mix(in srgb, var(--mm-tg-on) 16%, transparent), var(--focus-shadow) !important;
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:checked:focus-visible {
+  box-shadow:
+    inset 0 0 0 2rem color-mix(in sRGB, var(--mm-tg-on) 16%, transparent),
+    var(--focus-shadow) !important;
 }
 
 /* Indeterminate: a bar in place of the check, knob hidden. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:indeterminate {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:indeterminate {
   border-color: var(--mm-tg-on) !important;
-  background: color-mix(in srgb, var(--mm-tg-on) 14%, var(--checkbox-bg)) !important;
+  background: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 14%,
+    var(--checkbox-bg)
+  ) !important;
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:indeterminate::before {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:indeterminate::before {
   opacity: 0 !important;
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:indeterminate::after {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:indeterminate::after {
+  opacity: 1 !important;
+  border-radius: 2px !important;
+  background: color-mix(in sRGB, var(--mm-tg-on) 60%, currentColor) !important;
   inline-size: 50% !important;
   block-size: 2px !important;
-  border-radius: 2px !important;
-  background: color-mix(in srgb, var(--mm-tg-on) 60%, currentColor) !important;
   -webkit-mask: none !important;
   mask: none !important;
   clip-path: none !important;
-  opacity: 1 !important;
   inset-inline-start: 50% !important;
   translate: -50% -50% !important;
 }
 
-[dir="rtl"] :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:indeterminate::after {
+[dir="rtl"]
+  :is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:indeterminate::after {
   translate: 50% -50% !important;
 }
 
 /* Disabled: solid, never dashed. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:disabled {
+  cursor: not-allowed !important;
   border-style: solid !important;
   border-color: var(--ctl-color) !important;
   background: var(--checkbox-disabled-bg) !important;
   box-shadow: none !important;
-  cursor: not-allowed !important;
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled::before {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:disabled::before {
   background: var(--checkbox-disabled-circle) !important;
   box-shadow: none !important;
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled:active::before {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:disabled:active::before {
   scale: 1 1 !important;
 }
 
 /* Disabled but on (core-required modules): stays visibly on, with a lock. */
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled:checked {
-  border-color: color-mix(in srgb, var(--mm-tg-on) 45%, var(--details-bg)) !important;
-  background: color-mix(in srgb, var(--mm-tg-on) 30%, var(--details-bg)) !important;
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:disabled:checked {
+  border-color: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 45%,
+    var(--details-bg)
+  ) !important;
+  background: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 30%,
+    var(--details-bg)
+  ) !important;
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled:checked::before {
-  background: color-mix(in srgb, var(--mm-tg-on) 60%, var(--details-bg)) !important;
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:disabled:checked::before {
+  background: color-mix(
+    in sRGB,
+    var(--mm-tg-on) 60%,
+    var(--details-bg)
+  ) !important;
 }
 
-:is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled:checked::after {
+:is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:disabled:checked::after {
   inline-size: 0.625rem !important;
   block-size: 0.625rem !important;
   inset-inline-start: calc(1px + (1.125rem - 0.625rem) / 2) !important;
@@ -657,126 +990,174 @@ form#system-modules-uninstall .module-matrix-list .module-matrix-item-details.op
 }
 
 /* RTL: the knob travels the other way and stretches toward its target. */
-[dir="rtl"] :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"] {
+[dir="rtl"]
+  :is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"] {
   --mm-knob-x: -2px;
 }
 
-[dir="rtl"] :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:checked {
+[dir="rtl"]
+  :is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:checked {
   --mm-knob-x: -14px;
 }
 
-[dir="rtl"] :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]::before {
+[dir="rtl"]
+  :is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]::before {
   transform-origin: right center !important;
 }
 
-[dir="rtl"] :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:checked::before {
+[dir="rtl"]
+  :is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:checked::before {
   transform-origin: left center !important;
 }
 
-[dir="rtl"] :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:not(:checked, :indeterminate)::after {
+[dir="rtl"]
+  :is(
+    form#system-modules .name-package .checkbox,
+    form#system-modules .module-matrix-filters,
+    form#system-modules-uninstall,
+    .mm-updates
+  )
+  input[type="checkbox"]:not(:checked, :indeterminate)::after {
   clip-path: inset(0 0 0 100%) !important;
 }
 
 /* C. Radio (none rendered today; shipped so any radio matches the family). */
 form#system-modules input[type="radio"],
-form#system-modules-uninstall input[type="radio"] {
-  -webkit-appearance: none !important;
-  appearance: none !important;
+form#system-modules-uninstall input[type="radio"],
+.mm-updates input[type="radio"] {
   position: relative !important;
+  display: inline-block !important;
+  overflow: visible !important;
   flex: none !important;
   box-sizing: border-box !important;
-  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  transition:
+    border-color var(--mm-dur-fast) var(--mm-ease),
+    scale var(--mm-dur-fast) var(--mm-ease) !important;
+  transform: none !important;
+  vertical-align: middle !important;
+  opacity: 1 !important;
+  border: 1.5px solid var(--ctl-color) !important;
+  border-radius: 50% !important;
+  background: var(--details-bg) !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
   inline-size: 1.125rem !important;
   block-size: 1.125rem !important;
   min-inline-size: 1.125rem !important;
   max-inline-size: 1.125rem !important;
   min-block-size: 1.125rem !important;
   max-block-size: 1.125rem !important;
-  overflow: visible !important;
-  opacity: 1 !important;
-  transform: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 1.5px solid var(--ctl-color) !important;
-  border-radius: 50% !important;
-  background: var(--details-bg) !important;
-  box-shadow: none !important;
-  vertical-align: middle !important;
-  cursor: pointer !important;
-  transition: border-color var(--mm-dur-fast) var(--mm-ease), scale var(--mm-dur-fast) var(--mm-ease) !important;
 }
 
 form#system-modules input[type="radio"]::before,
-form#system-modules-uninstall input[type="radio"]::before {
-  content: none !important;
+form#system-modules-uninstall input[type="radio"]::before,
+.mm-updates input[type="radio"]::before {
   display: none !important;
+  content: none !important;
 }
 
 form#system-modules input[type="radio"]::after,
-form#system-modules-uninstall input[type="radio"]::after {
-  content: "" !important;
-  display: block !important;
+form#system-modules-uninstall input[type="radio"]::after,
+.mm-updates input[type="radio"]::after {
   position: absolute !important;
+  display: block !important;
+  margin: auto !important;
+  content: "" !important;
+  transition: scale 120ms var(--mm-ease) !important;
+  transform: none !important;
+  opacity: 1 !important;
+  border-radius: 50% !important;
+  background: var(--accent-color) !important;
   clip-path: none !important;
   mask: none !important;
-  transform: none !important;
   translate: none !important;
-  opacity: 1 !important;
   inset: 0 !important;
   inline-size: 0.5rem !important;
   block-size: 0.5rem !important;
-  margin: auto !important;
-  border-radius: 50% !important;
-  background: var(--accent-color) !important;
   scale: 0 !important;
-  transition: scale 120ms var(--mm-ease) !important;
 }
 
 form#system-modules input[type="radio"]:hover,
-form#system-modules-uninstall input[type="radio"]:hover {
+form#system-modules-uninstall input[type="radio"]:hover,
+.mm-updates input[type="radio"]:hover {
   border-color: var(--text-color) !important;
 }
 
 form#system-modules input[type="radio"]:active,
-form#system-modules-uninstall input[type="radio"]:active {
+form#system-modules-uninstall input[type="radio"]:active,
+.mm-updates input[type="radio"]:active {
   scale: 0.9 !important;
 }
 
 form#system-modules input[type="radio"]:checked,
-form#system-modules-uninstall input[type="radio"]:checked {
+form#system-modules-uninstall input[type="radio"]:checked,
+.mm-updates input[type="radio"]:checked {
   border-color: var(--accent-color) !important;
 }
 
 form#system-modules input[type="radio"]:checked::after,
-form#system-modules-uninstall input[type="radio"]:checked::after {
+form#system-modules-uninstall input[type="radio"]:checked::after,
+.mm-updates input[type="radio"]:checked::after {
   scale: 1 !important;
   transition: scale 200ms var(--mm-ease-pop) !important;
 }
 
 form#system-modules input[type="radio"]:focus-visible,
-form#system-modules-uninstall input[type="radio"]:focus-visible {
+form#system-modules-uninstall input[type="radio"]:focus-visible,
+.mm-updates input[type="radio"]:focus-visible {
   outline: 2px solid var(--checkbox-focus-outline) !important;
   outline-offset: 2px !important;
   box-shadow: var(--focus-shadow) !important;
 }
 
 form#system-modules input[type="radio"]:disabled,
-form#system-modules-uninstall input[type="radio"]:disabled {
+form#system-modules-uninstall input[type="radio"]:disabled,
+.mm-updates input[type="radio"]:disabled {
+  cursor: not-allowed !important;
   border-style: solid !important;
   background: var(--checkbox-disabled-bg) !important;
-  cursor: not-allowed !important;
   scale: 1 !important;
 }
 
 form#system-modules input[type="radio"]:disabled:checked::after,
-form#system-modules-uninstall input[type="radio"]:disabled:checked::after {
+form#system-modules-uninstall input[type="radio"]:disabled:checked::after,
+.mm-updates input[type="radio"]:disabled:checked::after {
   background: var(--ctl-color) !important;
 }
 
 /* Narrow screens: the rail becomes a horizontal snap strip. */
 @media (max-width: 991px) {
   form#system-modules .module-matrix-sidebar,
-  form#system-modules-uninstall .module-matrix-sidebar {
+  form#system-modules-uninstall .module-matrix-sidebar,
+  .mm-updates .module-matrix-sidebar {
     display: flex;
     gap: 0.25rem;
     overflow-x: auto;
@@ -784,7 +1165,8 @@ form#system-modules-uninstall input[type="radio"]:disabled:checked::after {
   }
 
   form#system-modules .module-matrix-sidebar a,
-  form#system-modules-uninstall .module-matrix-sidebar a {
+  form#system-modules-uninstall .module-matrix-sidebar a,
+  .mm-updates .module-matrix-sidebar a {
     flex: none;
     inline-size: auto;
     margin: 0;
@@ -794,90 +1176,168 @@ form#system-modules-uninstall input[type="radio"]:disabled:checked::after {
 
 /* Windows High Contrast and other forced palettes. */
 @media (forced-colors: active) {
-  /* The toggle: track, knob and mark keep their state in system colours. */
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"] {
+  /* The toggle: track, knob and mark keep their state in system colors. */
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"] {
     forced-color-adjust: none !important;
     border: 2px solid CanvasText !important;
     background: Canvas !important;
     box-shadow: none !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:checked,
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:indeterminate {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:checked,
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:indeterminate {
     border-color: Highlight !important;
     background: Highlight !important;
     box-shadow: none !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]::before {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]::before {
     background: CanvasText !important;
     box-shadow: none !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:checked::before {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:checked::before {
     background: HighlightText !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]::after {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]::after {
     background: Highlight !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:indeterminate::after {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:indeterminate::after {
     background: HighlightText !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:disabled {
     border-color: GrayText !important;
     background: Canvas !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled::before {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:disabled::before {
     background: GrayText !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled:checked {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:disabled:checked {
     border-color: GrayText !important;
     background: Canvas !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled:checked::before {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:disabled:checked::before {
     background: GrayText !important;
   }
 
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:disabled:checked::after {
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:disabled:checked::after {
     background: Canvas !important;
   }
 
   form#system-modules input[type="radio"],
-  form#system-modules-uninstall input[type="radio"] {
+  form#system-modules-uninstall input[type="radio"],
+  .mm-updates input[type="radio"] {
     forced-color-adjust: none !important;
     border: 1.5px solid CanvasText !important;
     background: Canvas !important;
   }
 
   form#system-modules input[type="radio"]:checked,
-  form#system-modules-uninstall input[type="radio"]:checked {
+  form#system-modules-uninstall input[type="radio"]:checked,
+  .mm-updates input[type="radio"]:checked {
     border-color: Highlight !important;
     background: Highlight !important;
   }
 
   form#system-modules input[type="radio"]::after,
-  form#system-modules-uninstall input[type="radio"]::after {
+  form#system-modules-uninstall input[type="radio"]::after,
+  .mm-updates input[type="radio"]::after {
     background: HighlightText !important;
   }
 
   form#system-modules .module-matrix-sidebar a::after,
-  form#system-modules-uninstall .module-matrix-sidebar a::after {
+  form#system-modules-uninstall .module-matrix-sidebar a::after,
+  .mm-updates .module-matrix-sidebar a::after {
     background: CanvasText;
   }
 
   form#system-modules .module-matrix-sidebar a.active,
-  form#system-modules-uninstall .module-matrix-sidebar a.active {
+  form#system-modules-uninstall .module-matrix-sidebar a.active,
+  .mm-updates .module-matrix-sidebar a.active {
     outline: 2px solid Highlight;
   }
 
   form#system-modules :focus-visible,
-  form#system-modules-uninstall :focus-visible {
+  form#system-modules-uninstall :focus-visible,
+  .mm-updates :focus-visible {
     outline-color: Highlight;
   }
 }
@@ -885,25 +1345,50 @@ form#system-modules-uninstall input[type="radio"]:disabled:checked::after {
 /* Reduced motion: every state change is instant. The control selectors are
    listed so they match the !important transitions of the controls above. */
 @media (prefers-reduced-motion: reduce) {
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:is(:checked, :not(:checked)),
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:is(:checked, :not(:checked))::before,
-  :is(form#system-modules .name-package .checkbox, form#system-modules .module-matrix-filters, form#system-modules-uninstall) input[type="checkbox"]:is(:checked, :not(:checked))::after,
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:is(:checked, :not(:checked)),
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:is(:checked, :not(:checked))::before,
+  :is(
+      form#system-modules .name-package .checkbox,
+      form#system-modules .module-matrix-filters,
+      form#system-modules-uninstall,
+      .mm-updates
+    )
+    input[type="checkbox"]:is(:checked, :not(:checked))::after,
   form#system-modules input[type="radio"]:is(:checked, :not(:checked)),
   form#system-modules input[type="radio"]:is(:checked, :not(:checked))::after,
-  form#system-modules-uninstall input[type="radio"]:is(:checked, :not(:checked)),
-  form#system-modules-uninstall input[type="radio"]:is(:checked, :not(:checked))::after {
-    transition-duration: 0s !important;
+  form#system-modules-uninstall
+    input[type="radio"]:is(:checked, :not(:checked)),
+  .mm-updates input[type="radio"]:is(:checked, :not(:checked)),
+  form#system-modules-uninstall
+    input[type="radio"]:is(:checked, :not(:checked))::after,
+  .mm-updates input[type="radio"]:is(:checked, :not(:checked))::after {
     transition-delay: 0s !important;
+    transition-duration: 0s !important;
   }
 
   form#system-modules *,
   form#system-modules *::before,
   form#system-modules *::after,
   form#system-modules-uninstall *,
+  .mm-updates *,
   form#system-modules-uninstall *::before,
-  form#system-modules-uninstall *::after {
-    transition-duration: 0s !important;
+  .mm-updates *::before,
+  form#system-modules-uninstall *::after,
+  .mm-updates *::after {
     transition-delay: 0s !important;
+    transition-duration: 0s !important;
     animation: none !important;
   }
 }

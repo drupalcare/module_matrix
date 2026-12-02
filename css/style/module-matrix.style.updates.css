@@ -1,0 +1,762 @@
+/**
+ * @file
+ * Look of the Available updates report (wrapper .mm-updates).
+ *
+ * Colors, borders and radii only; every color is a token from the
+ * matrix-style-<mode>-<accent> library. The layout lives in
+ * css/module-matrix.update-report.css. Severity is always also written as
+ * text in the status pill, never color alone.
+ */
+
+.mm-updates {
+  --mm-sev: var(--off-color);
+  --mm-upd: var(--warn-color);
+  --mm-ok: var(--on-color);
+  --mm-uns: var(--muted-color);
+  /* The switch's "on" tone, as the Extend rules set it for their wrappers. */
+  --mm-tg-on: var(--accent-color);
+}
+
+/*
+ * Admin-theme isolation (owner, 2026-12-01): the text and heading colors come
+ * from the style mode, never from the admin theme (Olivero paints h2 near
+ * black), and the filter group legend is a plain label, not the theme's band.
+ */
+.mm-updates {
+  color: var(--text-color);
+}
+
+.mm-updates h2,
+.mm-updates h3 {
+  color: var(--text-color);
+}
+
+.mm-updates .mm-update-filters legend,
+.mm-updates .mm-update-filters .fieldset__legend {
+  float: none;
+  margin: 0;
+  padding: 0;
+  color: var(--muted-color);
+  border: 0;
+  background: none;
+  box-shadow: none;
+  inline-size: auto;
+}
+
+.mm-updates--settings .mm-update-panel__body legend,
+.mm-updates--settings .mm-update-panel__body .fieldset__legend {
+  color: var(--text-color);
+  background: none;
+}
+
+.mm-updates .mm-update-filters fieldset.fieldset > .fieldset__wrapper,
+.mm-updates .mm-update-filters .fieldset__wrapper.fieldset__wrapper--group {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mm-updates .mm-update-filters fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mm-updates .mm-update-date {
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+}
+
+.mm-updates .mm-update-lastcheck {
+  font-size: 0.875rem;
+}
+
+.mm-updates .mm-update-lastcheck__link a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  background: var(--details-bg);
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-lastcheck__link a:hover {
+  background: var(--button-bg-hover);
+}
+
+/*
+ * Filter bar: the Extend page's own look (css/style/module-matrix.style.css,
+ * Reset at "input#reset-filters", group labels at "fieldset legend"), same
+ * tokens, scoped to the report.
+ */
+.mm-updates .mm-update-filters .mm-update-reset {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  color: var(--text-color);
+  border: 1px solid var(--muted-color);
+  border-radius: 0.5rem;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  min-block-size: 2.5rem;
+}
+
+.mm-updates .mm-update-filters .mm-update-reset:hover {
+  border-color: var(--text-color);
+  background: var(--filter-bg);
+}
+
+.mm-updates .mm-update-filters .mm-update-reset:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
+}
+
+/* Filter labels: one shared rule in css/module-matrix.filter.css. */
+
+.mm-updates .mm-update-filters .form-boolean-group .form-item label,
+.mm-updates .mm-update-filters .mm-update-status .form-item label {
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-color);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+/* Rail. The shared .module-matrix-sidebar rules draw the panel and links. */
+.mm-updates .mm-update-rail h2 {
+  margin: 0.5rem 0.625rem 0.375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+}
+
+.mm-updates .mm-update-rail__legend {
+  margin: -0.125rem 0.625rem 0.375rem;
+  color: var(--muted-color);
+  font-size: 0.75rem;
+}
+
+.mm-updates .mm-update-rail__count {
+  color: var(--muted-color);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-updates .mm-update-rail__count b {
+  color: var(--mm-ok);
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-rail__dot--security {
+  color: var(--mm-sev);
+}
+.mm-updates .mm-update-rail__dot--not_current {
+  color: var(--mm-upd);
+}
+.mm-updates .mm-update-rail__dot--unsupported {
+  color: var(--mm-uns);
+}
+
+.mm-updates .mm-update-rail hr {
+  border: 0;
+  border-block-start: 1px solid var(--border-color);
+  background: none;
+  block-size: 0;
+}
+
+.mm-updates .mm-update-ratio {
+  color: var(--mm-ok);
+  border: 0;
+  border-radius: 2px;
+  background: var(--border-color);
+  appearance: none;
+}
+
+.mm-updates .mm-update-ratio::-webkit-progress-bar {
+  border-radius: 2px;
+  background: var(--border-color);
+}
+
+.mm-updates .mm-update-ratio::-webkit-progress-value {
+  border-radius: 2px;
+  background: var(--mm-ok);
+}
+
+.mm-updates .mm-update-ratio::-moz-progress-bar {
+  border-radius: 2px;
+  background: var(--mm-ok);
+}
+
+/*
+ * Report top. Status is the icon plus the written label plus the number, never
+ * color alone. Contrast (tokens of the style mode): text and the big numbers
+ * on the panel ground must reach 4.5:1 (the numbers are large text, 3:1 is
+ * the floor), the 6px stripe, the bar segments and the icons 3:1. The values
+ * for the six style modes need measuring at the release gate.
+ */
+.mm-updates .mm-update-health__title {
+  font-size: 1.375rem;
+}
+
+.mm-updates .mm-update-health__lede,
+.mm-updates .mm-update-bar__text,
+.mm-updates .mm-update-scope__label,
+.mm-updates .mm-update-tile__s {
+  color: var(--muted-color);
+  font-size: 0.875rem;
+}
+
+.mm-updates .mm-update-scope__seg {
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: transparent;
+  font-size: 0.875rem;
+}
+
+.mm-updates .mm-update-scope__seg:hover {
+  border-color: var(--accent-color);
+}
+
+.mm-updates .mm-update-scope__seg[aria-pressed="true"] {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-tile {
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-inline-start-width: 6px;
+  border-radius: 4px;
+  background: var(--details-bg);
+}
+
+.mm-updates .mm-update-tile:hover {
+  border-color: var(--text-color);
+}
+
+.mm-updates .mm-update-tile--sec,
+.mm-updates .mm-update-tile--sec:hover {
+  border-inline-start-color: var(--mm-sev);
+}
+
+.mm-updates .mm-update-tile--upd,
+.mm-updates .mm-update-tile--upd:hover {
+  border-inline-start-color: var(--mm-upd);
+}
+
+.mm-updates .mm-update-tile--ok,
+.mm-updates .mm-update-tile--ok:hover {
+  border-inline-start-color: var(--mm-ok);
+}
+
+.mm-updates .mm-update-tile--sec .mm-update-tile__icon,
+.mm-updates .mm-update-tile--sec .mm-update-tile__n {
+  color: var(--mm-sev);
+}
+
+.mm-updates .mm-update-tile--upd .mm-update-tile__icon,
+.mm-updates .mm-update-tile--upd .mm-update-tile__n {
+  color: var(--mm-upd);
+}
+
+.mm-updates .mm-update-tile--ok .mm-update-tile__icon,
+.mm-updates .mm-update-tile--ok .mm-update-tile__n {
+  color: var(--mm-ok);
+}
+
+.mm-updates .mm-update-tile__l {
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-tile[aria-pressed="true"] {
+  outline: 2px solid var(--text-color);
+  outline-offset: -2px;
+}
+
+.mm-updates .mm-update-tile:focus-visible,
+.mm-updates .mm-update-scope__seg:focus-visible,
+.mm-updates .mm-update-ondisk__show:focus-visible {
+  outline: 2px solid var(--checkbox-focus-outline);
+  outline-offset: 3px;
+}
+
+/* Solid stacked bar: three flat colors on a quiet track, no pattern. */
+.mm-updates .mm-update-bar {
+  border-radius: 6px;
+  background: var(--border-color);
+}
+
+.mm-updates .mm-update-bar__seg--sec {
+  background: var(--mm-sev);
+}
+
+.mm-updates .mm-update-bar__seg--upd {
+  background: var(--mm-upd);
+}
+
+.mm-updates .mm-update-bar__seg--ok {
+  background: var(--mm-ok);
+}
+
+.mm-updates .mm-update-calm {
+  border: 1px solid var(--mm-ok);
+  border-radius: 4px;
+  background: color-mix(in sRGB, var(--mm-ok) 12%, var(--details-bg));
+}
+
+.mm-updates .mm-update-calm .mm-i {
+  color: var(--mm-ok);
+}
+
+.mm-updates .mm-update-calm strong {
+  font-size: 1.0625rem;
+}
+
+.mm-updates .mm-update-ondisk {
+  border: 1px dashed var(--border-color);
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.mm-updates .mm-update-ondisk__show {
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-ondisk__show:hover {
+  background: var(--button-bg-hover);
+}
+
+.mm-updates .mm-update-composer {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--details-bg);
+  font-size: 0.875rem;
+}
+
+.mm-updates .mm-update-composer__body {
+  border-block-start: 1px solid var(--border-color);
+}
+
+.mm-updates .mm-update-composer__cmd {
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: color-mix(in sRGB, var(--text-color) 6%, var(--details-bg));
+}
+
+.mm-updates .mm-update-composer__copy {
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-composer__copy:hover {
+  background: var(--button-bg-hover);
+}
+
+.mm-updates .mm-update-composer__copy:focus-visible {
+  outline: 2px solid var(--checkbox-focus-outline);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .mm-updates .mm-update-tile,
+  .mm-updates .mm-update-calm,
+  .mm-updates .mm-update-scope__seg {
+    border-color: CanvasText;
+  }
+
+  .mm-updates .mm-update-tile[aria-pressed="true"] {
+    outline-color: Highlight;
+  }
+
+  .mm-updates .mm-update-bar__seg {
+    background: CanvasText;
+  }
+}
+
+/* Groups and rows. */
+.mm-updates .mm-update-group > h2,
+.mm-updates .mm-update-group__head > h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+/* The group message beside Modules and Themes: a pill in the status token,
+   green when all are up to date, amber when any needs attention. The text
+   says the status, so the colour is never the only cue. The pill paints its
+   own ground (--details-bg, the panel ground the status tokens are tuned
+   for), so contrast does not depend on the admin theme behind it. Computed
+   from the tokens (WCAG formula): light 6.08:1 green and 5.73:1 amber on
+   #fff; dark 9.30:1 green and 9.26:1 amber on #1a1d21. */
+.mm-updates .mm-update-group__status {
+  background: var(--details-bg);
+  color: var(--mm-ok);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-group__status--attention {
+  color: var(--mm-upd);
+}
+
+.mm-updates .mm-update-rows {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--details-bg);
+}
+
+/* Core's status classes (.color-error, .color-warning, .color-success) paint
+   light grounds and dark text. In every style mode the row shows the panel
+   ground (from .mm-update-rows) and the text token; status is the left stripe plus the written pill. */
+.mm-updates .mm-update-row {
+  padding: 0;
+  border-block-start: 1px solid var(--border-color);
+}
+
+/* Ground and text reset, raised to 0,3,0 (0,4,0 in the states) so it outranks
+   the admin themes' .color-* hover, focus and active tints (0,2,0) and their
+   .dark-mode variants (0,3,0) without !important. */
+.mm-updates .mm-update-rows .mm-update-row,
+.mm-updates .mm-update-rows .mm-update-row:is(:hover, :focus, :active) {
+  color: var(--text-color);
+  background: none;
+}
+
+.mm-updates .mm-update-rows > .mm-update-row:first-child {
+  border-block-start: 0;
+}
+
+/* The row's left border carries the status color (3:1 against the ground);
+   the written status is in the summary. Not installed is dashed and grey. */
+.mm-updates .mm-update-row {
+  --mm-row-c: var(--mm-uns);
+
+  border-inline-start: 4px solid var(--mm-row-c);
+}
+
+.mm-updates .mm-update-row--security,
+.mm-updates .mm-update-row--unsupported {
+  --mm-row-c: var(--mm-sev);
+}
+
+.mm-updates .mm-update-row--not_current {
+  --mm-row-c: var(--mm-upd);
+}
+
+.mm-updates .mm-update-row--current {
+  --mm-row-c: var(--mm-ok);
+}
+
+.mm-updates .mm-update-row[data-mm-installed="0"] {
+  --mm-row-c: var(--mm-uns);
+
+  border-inline-start-style: dashed;
+}
+
+.mm-updates .mm-update-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  white-space: nowrap;
+  color: var(--text-color);
+  border: 2px solid var(--mm-uns);
+  border-radius: 999px;
+  background: color-mix(in sRGB, var(--mm-uns) 12%, var(--details-bg));
+  font-size: 0.78rem;
+  font-weight: 700;
+  gap: 0.375rem;
+}
+
+.mm-updates .mm-update-pill span {
+  color: inherit;
+}
+
+.mm-updates .mm-update-project__name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.mm-updates .mm-update-project__installed {
+  color: var(--muted-color);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-updates .mm-update-project__summary {
+  font-weight: 400;
+}
+
+.mm-updates .mm-update-project__target {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.mm-updates .mm-update-project__chevron {
+  color: var(--muted-color);
+}
+
+.mm-updates .mm-update-project__summary:focus-visible {
+  outline: 2px solid var(--checkbox-focus-outline);
+  outline-offset: -2px;
+}
+
+/*
+ * Status: the icon plus the written word, in the status color, and the
+ * row's left border. Not installed is also dashed, so it differs from
+ * "not checked" by more than color. Colors are the tokens of the style mode;
+ * their contrast on the row ground needs measuring at the release gate
+ * (design values: red 6.0:1, amber 6.6:1, green 5.5:1, grey 5.3:1 on white).
+ */
+.mm-updates .mm-update-project__status {
+  color: var(--mm-uns);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-project__status--sec,
+.mm-updates .mm-update-project__status--uns {
+  color: var(--mm-sev);
+}
+
+.mm-updates .mm-update-project__status--upd {
+  color: var(--mm-upd);
+}
+
+.mm-updates .mm-update-project__status--ok {
+  color: var(--mm-ok);
+}
+
+/*
+ * The Drupal core item: the mood colour is the status colour of the mood
+ * (happy green, alert amber, panic red). The face stroke on its tint needs
+ * 3:1 and the speech line on its wash 4.5:1; both need measuring at the
+ * release gate. The logo stands alone: no disc, ring or shadow (owner,
+ * 2026-12-02); it is a single blue mark that is never recoloured.
+ */
+.mm-updates .mm-update-project--mood-happy {
+  --mm-core-c: var(--mm-ok);
+}
+
+.mm-updates .mm-update-project--mood-alert {
+  --mm-core-c: var(--mm-upd);
+}
+
+.mm-updates .mm-update-project--mood-panic {
+  --mm-core-c: var(--mm-sev);
+}
+
+.mm-updates .mm-update-core__speaker {
+  --mm-face-tint: color-mix(in sRGB, var(--mm-core-c) 13%, var(--details-bg));
+
+  color: var(--mm-core-c);
+}
+
+.mm-updates .mm-update-core__say {
+  color: var(--text-color);
+  border: 1px solid var(--mm-core-c);
+  border-radius: 14px;
+  background: color-mix(in sRGB, var(--mm-core-c) 7%, var(--details-bg));
+}
+
+.mm-updates .mm-update-core__say::before {
+  border-block-start: 1px solid var(--mm-core-c);
+  border-inline-start: 1px solid var(--mm-core-c);
+  background: color-mix(in sRGB, var(--mm-core-c) 7%, var(--details-bg));
+}
+
+.mm-updates .mm-update-project__body {
+  border-block-start: 1px solid var(--border-color);
+}
+
+.mm-updates .mm-update-band__label,
+.mm-updates .mm-update-band__sub {
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+}
+
+.mm-updates .mm-update-band__version {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-updates .mm-update-band--sec .mm-update-band__icon,
+.mm-updates .mm-update-band--uns .mm-update-band__icon {
+  color: var(--mm-sev);
+}
+
+.mm-updates .mm-update-band--upd .mm-update-band__icon {
+  color: var(--mm-upd);
+}
+
+.mm-updates .mm-update-band--ok .mm-update-band__icon {
+  color: var(--mm-ok);
+}
+
+.mm-updates .mm-update-band--off .mm-update-band__icon,
+.mm-updates .mm-update-band--unk .mm-update-band__icon {
+  color: var(--mm-uns);
+}
+
+.mm-updates .mm-update-band__button {
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  background: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-band__button:hover {
+  background: var(--button-bg-hover);
+}
+
+.mm-updates .mm-update-band__button:focus-visible,
+.mm-updates .mm-update-fact a:focus-visible,
+.mm-updates .mm-update-release__link:focus-visible,
+.mm-updates .mm-update-openall:focus-visible {
+  outline: 2px solid var(--checkbox-focus-outline);
+  outline-offset: 2px;
+}
+
+.mm-updates .mm-update-fact dt,
+.mm-updates .mm-update-extras,
+.mm-updates .mm-update-release__label,
+.mm-updates .mm-update-release__date,
+.mm-updates .mm-update-release__compat {
+  color: var(--muted-color);
+  font-size: 0.8125rem;
+}
+
+.mm-updates .mm-update-fact dd {
+  color: var(--text-color);
+}
+
+.mm-updates .mm-update-fact a,
+.mm-updates .mm-update-release__link {
+  color: var(--accent-color);
+}
+
+.mm-updates .mm-update-fact--security dt .mm-i,
+.mm-updates .mm-update-fact--security dd {
+  color: var(--mm-sev);
+}
+
+.mm-updates .mm-update-fact--security dd {
+  font-weight: 600;
+}
+
+.mm-updates .mm-update-fact--security .mm-update-release__label,
+.mm-updates .mm-update-fact--security .mm-update-release__date {
+  color: inherit;
+}
+
+/* Open all / Collapse all: the pill of "More filters". */
+.mm-updates .mm-update-openall {
+  color: var(--text-color);
+  border: 1px solid var(--ctl-color, var(--text-color));
+  border-radius: 999px;
+  background: none;
+  box-shadow: none;
+  font-family: inherit;
+}
+
+.mm-updates .mm-update-openall:hover {
+  background: var(--filter-bg);
+}
+
+.mm-updates .project-not-secure,
+.mm-updates .project-revoked,
+.mm-updates .project-not-supported {
+  color: var(--mm-sev);
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  .mm-updates .mm-update-pill,
+  .mm-updates .mm-update-rows {
+    border-color: CanvasText;
+  }
+}
+
+/*
+ * Admin-theme isolation: no admin theme may paint these pages (owner,
+ * 2026-12-01). Every disclosure on the report shows the row ground in all
+ * states. Gin gives a summary a translucent gray ground (measured on Gin:
+ * rgba(230, 228, 223, 0.2)); Claro adds a hover ground and an arrow image.
+ * The shorthand clears background-image as well. Selectors carry the open and
+ * state classes so they outrank the theme's state rules without !important.
+ */
+.mm-updates details > summary,
+.mm-updates details[open] > summary,
+.mm-updates details > summary:is(:hover, :focus, :focus-visible, :active),
+.mm-updates details[open] > summary:is(:hover, :focus, :focus-visible, :active) {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mm-updates details,
+.mm-updates details[open] {
+  box-shadow: none;
+}
+
+/* The Composer box keeps its panel ground (--details-bg) when opened. */
+.mm-updates details:not(.mm-update-composer),
+.mm-updates details[open]:not(.mm-update-composer) {
+  background: none;
+}
+
+/*
+ * Gin paints the open-state disclosure arrow in its own text color
+ * (measured on Gin, light: rgb(34, 35, 48) on every opened Compatible
+ * summary). The arrow follows the summary text color in every state.
+ */
+.mm-updates details > summary::before,
+.mm-updates details[open] > summary::before,
+.mm-updates details[open] > summary:is(:hover, :focus, :focus-visible)::before {
+  background-color: currentColor;
+}
+
+/*
+ * Owner 2026-12-02: the list column matches the rail panel (accent file,
+ * .module-matrix-sidebar), and the notes + Last checked group matches the
+ * filter bar panel. Same tokens, no new colours.
+ */
+.mm-updates .mm-update-list {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--package-bg);
+}
+
+.mm-updates .mm-update-panel {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--details-bg);
+  box-shadow: var(--main-shadow);
+}

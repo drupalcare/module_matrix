@@ -11,11 +11,16 @@
  * focus). Green means on, red means a problem, amber needs attention.
  * --accent-color must equal the dark value for "teal" in
  * ModuleMatrixSettingsForm::ACCENTS.
+ * The same tokens also scope to .mm-updates, the wrapper of the Available
+ * updates report and the Update Status settings page, so those pages inherit
+ * Style Mode and Accent Color from this one file.
  */
 form#system-modules,
 form#system-modules *,
 form#system-modules-uninstall,
-form#system-modules-uninstall * {
+form#system-modules-uninstall *,
+.mm-updates,
+.mm-updates * {
   --accent-color: #7cc9bf;
   --on-accent: #14171a;
   --border-color: #2a2e33;
@@ -39,8 +44,9 @@ form#system-modules-uninstall * {
   --package-color: var(--text-color);
   --package-bg-hover: #1a2f30;
   --icon-color-open: var(--link-color);
-  --main-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --focus-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color) 22%, transparent);
+  --main-shadow: 0 1px 2px rgb(0, 0, 0, 0.45);
+  --focus-shadow: 0 0 0 4px
+    color-mix(in sRGB, var(--accent-color) 22%, transparent);
   --checkbox-focus-outline: var(--accent-color);
   --checkbox-border: var(--ctl-color);
   --checkbox-bg: var(--details-bg);

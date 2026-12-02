@@ -1,0 +1,324 @@
+{#
+/**
+ * @file
+ * Module Matrix layout for the Available updates report.
+ *
+ * Used through the update_report__module_matrix theme suggestion, only on the
+ * update.status route and only while the Update pages switch is on. Prints
+ * core's own data; nothing is read or changed here.
+ *
+ * Variables from core (update_report):
+ * - last_checked: The "Last checked" element and its "Check manually" link.
+ * - no_updates_message: Shown when core has no project data.
+ * - project_types: Core's project types, each with label and table. Used as
+ *   the fallback when mm_groups is not set.
+ *
+ * Variables from Module Matrix (preprocess):
+ * - visibility: style_mode and accent_color, as on the Extend page.
+ * - last_checked.mm_filter: The search and status filter form (1.2.0).
+ * - last_checked.core: Core's "Last checked" element.
+ * - mm_rail: The rail numbers.
+ *   - attention: A list of items with bucket, label and count (projects).
+ *   - all: current and total (projects) over every type.
+ *   - types: A list of id, label, current and total, one per project type.
+ * - mm_health: The numbers for the report top: the heading line, the count
+ *   switch, the three tiles, the bar, the Not installed line (projects).
+ *   - tiles: Keyed attention (red: security or unsupported), update (amber)
+ *     and ok (green). Each has installed and not_installed counts.
+ *   - installed_total: Installed projects, whatever their status.
+ *   - all_total: Every project listed, installed or not.
+ *   - not_checked: Projects with no tile (status not checked or unknown).
+ *   - has_not_installed: TRUE when any uninstalled module or theme is
+ *     listed; core lists them only when set to check disabled extensions.
+ * - mm_health.labels: The three tile labels, from UpdateStatus::tileLabels().
+ * - mm_health.off_attention: Not installed projects that need attention
+ *   (security, unsupported or update): the Show these count.
+ * - mm_commands: commands (project name => the Composer command, only for
+ *   projects that pass the Composer rule in ComposerCommand), core_needs_update
+ *   (TRUE shows the core guide link, never a command) and core_url.
+ * - mm_groups: One entry per project type, in core's order. Each has id,
+ *   label, is_core (the Drupal core group, printed without a heading),
+ *   total, current_count, attention_count (every bucket but up to date), and
+ *   two lists of rows: attention and current, printed in that order as one
+ *   flat list of collapsed items. A row has attributes (an Attribute object, core's row classes
+ *   and the data-mm-* filter attributes, data-mm-tile and
+ *   data-mm-installed too), bucket, installed (FALSE for an uninstalled
+ *   module or theme) and status (the update_project_status render array).
+ *
+ * The report top (section.mm-update-health) is markup only. Its buttons carry
+ * data marks for the script: data-mm-scope (installed or all) on the count
+ * switch, data-mm-tile (attention, update, ok) on each tile and
+ * data-mm-show="not-installed" on the Show these button. Each tile also
+ * carries data-mm-count-installed and data-mm-count-all, the numbers the
+ * script prints in the tile under each count switch setting. Without the script
+ * they do nothing and nothing is hidden. The count switch, the sub-lines and
+ * the Not installed line print only when mm_health.has_not_installed is TRUE.
+ *
+ * The "No projects match your filters." line is hidden on load; the filter
+ * script shows it while the search text and status boxes match no project.
+ *
+ * A tile's accessible name is its visible content plus a visually hidden
+ * "Show these projects.", never an aria-label. Every rail link filters:
+ * a bucket, all, or a project type (type-<id>). Without the script they stay
+ * plain links to #mm-update-list or #mm-update-type-<id>; with it the script
+ * filters, then moves focus to the list (tabindex="-1"). The
+ * "Everything is up to date" box prints only when no installed project needs
+ * attention or an update and mm_health.not_checked is 0.
+ *
+ * @see template_preprocess_update_report()
+ * @see \Drupal\update\Hook\UpdateThemeHooks::preprocessUpdateReport()
+ */
+#}
+{% if visibility.style_mode is defined and visibility.style_mode != 'none' and visibility.accent_color %}
+  {{ attach_library('module_matrix/matrix-style-updates') }}
+  {{ attach_library('module_matrix/matrix-style-' ~ visibility.style_mode ~ '-' ~ visibility.accent_color) }}
+{% endif %}
+{{ attach_library('module_matrix/update-report') }}
+{% set rail_icons = {security: 'security', not_current: 'warning', unsupported: 'error'} %}
+{% set mm_no_match %}
+  <p class="mm-update-empty" data-mm-nomatch hidden>{{ 'No projects match your filters.'|t }}</p>
+{% endset %}
+
+{# "Last checked" and its "Check manually" link: one markup, used in the
+   status panel or, without summary data, on its own. #}
+{% set mm_last_checked %}
+  <div class="mm-update-lastchecked">
+    {% if last_checked.core is defined %}
+      {{ last_checked.core }}
+    {% else %}
+      {{ last_checked }}
+    {% endif %}
+  </div>
+{% endset %}
+
+<div class="mm-updates mm-updates--report">
+  {% if mm_layout_bar %}
+    {{ mm_layout_bar }}
+  {% endif %}
+  {% if mm_health and mm_health.all_total %}
+    {% set inst = mm_health.installed_total %}
+    {% set ok_n = mm_health.tiles.ok.installed %}
+    {% set upd_n = mm_health.tiles.update.installed %}
+    {% set att_n = mm_health.tiles.attention.installed %}
+    {% set all_n = mm_health.all_total %}
+    {% set off_n = all_n - inst %}
+    {# The three labels come from UpdateStatus::tileLabels(), the one home. #}
+    {% set tile_defs = [
+      {key: 'attention', mod: 'sec', icon: 'security'},
+      {key: 'update', mod: 'upd', icon: 'arrow_circle_up'},
+      {key: 'ok', mod: 'ok', icon: 'check_circle'},
+    ] %}
+    <section class="mm-update-health" aria-labelledby="mm-update-health-title">
+      {# The heading is for screen readers only. #}
+      <h2 id="mm-update-health-title" class="mm-update-health__title visually-hidden">{{ 'Update status'|t }}</h2>
+
+      <div class="mm-update-tiles">
+        {% for def in tile_defs %}
+          {% set n = mm_health.tiles[def.key].installed %}
+          {% set ni = mm_health.tiles[def.key].not_installed %}
+          {% set tile_label = mm_health.labels[def.key] %}
+          {# No aria-label: the name comes from the visible content in reading
+             order (number, label, sub-line), so it starts with what is seen
+             (WCAG 2.5.3) and follows the number the script prints for the
+             count switch (WCAG 4.1.2). The action is visually hidden text. #}
+          <button type="button" class="mm-update-tile mm-update-tile--{{ def.mod }}" data-mm-tile="{{ def.key }}" data-mm-count-installed="{{ n }}" data-mm-count-all="{{ n + ni }}" aria-pressed="false">
+            <span class="mm-i mm-i--{{ def.icon }} mm-update-tile__icon" aria-hidden="true"></span>
+            <span class="mm-update-tile__n">{{ n }}</span>
+            <span class="mm-update-tile__l">{{ tile_label }}</span>
+            {% if mm_health.has_not_installed %}
+              <span class="mm-update-tile__s">{% trans %}+{{ ni }} not installed{% plural ni %}+{{ ni }} not installed{% endtrans %}</span>
+            {% endif %}
+            <span class="visually-hidden">{{ 'Show these projects.'|t }}</span>
+          </button>
+        {% endfor %}
+      </div>
+
+      {% if inst %}
+        {% set bar_text -%}
+          {%- trans %}{{ ok_n }} of {{ inst }} installed project is up to date: {{ upd_n }} with updates, {{ att_n }} security or unsupported.{% plural inst %}{{ ok_n }} of {{ inst }} installed projects are up to date: {{ upd_n }} with updates, {{ att_n }} security or unsupported.{% endtrans -%}
+          {%- if mm_health.not_checked %} {% trans %}{{ mm_health.not_checked }} not checked.{% endtrans %}{% endif -%}
+        {%- endset %}
+        <div class="mm-update-bar" role="img" aria-label="{{ bar_text }}">
+          {% if att_n %}<i class="mm-update-bar__seg mm-update-bar__seg--sec" style="inline-size: {{ (att_n * 100 / inst)|round(2) }}%"></i>{% endif %}
+          {% if upd_n %}<i class="mm-update-bar__seg mm-update-bar__seg--upd" style="inline-size: {{ (upd_n * 100 / inst)|round(2) }}%"></i>{% endif %}
+          {% if ok_n %}<i class="mm-update-bar__seg mm-update-bar__seg--ok" style="inline-size: {{ (ok_n * 100 / inst)|round(2) }}%"></i>{% endif %}
+        </div>
+      {% endif %}
+
+      {# Status panel: the notes line, then Last checked with the count switch. #}
+      <div class="mm-update-panel">
+        <div class="mm-update-summary">
+          {% if mm_health.has_not_installed %}
+            <p class="mm-update-ondisk">
+              <span><strong>{{ 'Not installed:'|t }}</strong> {% trans %}{{ off_n }} project on disk. Update it or remove code you do not use.{% plural off_n %}{{ off_n }} projects on disk. Update them or remove code you do not use.{% endtrans %}</span>
+              {% if mm_health.off_attention %}
+                <button type="button" class="mm-update-ondisk__show" data-mm-show="not-installed">{{ 'Show these @count'|t({'@count': mm_health.off_attention}) }}</button>
+              {% endif %}
+            </p>
+          {% endif %}
+          {% if inst %}
+            <p class="mm-update-bar__text">{{ bar_text }}</p>
+          {% else %}
+            <p class="mm-update-health__lede">{{ 'No installed projects were found.'|t }}</p>
+          {% endif %}
+        </div>
+
+        {# Only when nothing needs work and every project was checked: an
+           unchecked project may still need an update. #}
+        {% if inst and att_n + upd_n == 0 and not mm_health.not_checked %}
+          <div class="mm-update-calm">
+            <span class="mm-i mm-i--check_circle" aria-hidden="true"></span>
+            <div>
+              <strong>{{ 'Everything is up to date'|t }}</strong>
+              <span>{% trans %}Every installed project is on its recommended release.{% endtrans %}</span>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="mm-update-meta">
+          {{ mm_last_checked }}
+          {% if mm_health.has_not_installed %}
+            <div class="mm-update-scope" role="group" aria-label="{{ 'Count projects'|t }}">
+              <span class="mm-update-scope__label">{{ 'Count:'|t }}</span>
+              <button type="button" class="mm-update-scope__seg" data-mm-scope="installed" aria-pressed="true">{{ 'Installed only (@count)'|t({'@count': inst}) }}</button>
+              <button type="button" class="mm-update-scope__seg" data-mm-scope="all" aria-pressed="false">{{ 'All @count'|t({'@count': all_n}) }}</button>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if mm_commands.commands %}
+        <details class="mm-update-composer">
+          <summary class="mm-update-project__summary">
+            <span class="mm-i mm-i--expand_more mm-update-project__chevron" aria-hidden="true"></span>
+            <span class="mm-update-project__name">{{ 'Command for Composer sites'|t }}</span>
+          </summary>
+          <div class="mm-update-composer__body">
+            {# Owner 2026-12-02: both sentences on one line, above the commands. #}
+            <p class="mm-update-composer__note">{{ 'Run these in the project root of your site. Each project is managed by Composer here.'|t }} {{ 'Then run database updates (update.php or drush updatedb) and clear caches.'|t }}</p>
+            <ul class="mm-update-composer__list">
+              {% for project_name, command in mm_commands.commands %}
+                <li class="mm-update-composer__item">
+                  <code class="mm-update-composer__cmd">{{ command }}</code>
+                  <button type="button" class="mm-update-composer__copy" data-mm-copy="{{ command }}" aria-label="{{ 'Copy the command for @project'|t({'@project': project_name}) }}">{{ 'Copy'|t }}</button>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </details>
+      {% endif %}
+      {% if mm_commands.core_needs_update %}
+        {% set core_url = mm_commands.core_url %}
+        <p class="mm-update-composer__core">{% trans %}Drupal core needs an update. Follow <a href="{{ core_url }}">Updating Drupal core via Composer</a>; Module Matrix offers no command for core.{% endtrans %}</p>
+      {% endif %}
+    </section>
+  {% else %}
+    {{ mm_last_checked }}
+  {% endif %}
+
+  {% if last_checked.mm_filter is defined %}
+    <div class="module-matrix-filters mm-update-filterbar">
+      {{ last_checked.mm_filter }}
+    </div>
+  {% endif %}
+
+  {% if mm_groups %}
+    <div class="mm-update-layout">
+      {% if mm_rail %}
+        <aside class="module-matrix-sidebar mm-update-rail" aria-label="{{ 'Project types'|t }}">
+          {# The aside stretches with the list; this wrapper stays in view. #}
+          <div class="mm-update-rail__inner">
+            {% if mm_rail.attention %}
+              <h2>{{ 'Needs attention'|t }}</h2>
+              {% for item in mm_rail.attention %}
+                <a href="#mm-update-list" data-mm-jump="{{ item.bucket }}">
+                  <span class="mm-update-rail__dot mm-update-rail__dot--{{ item.bucket }}"><span class="mm-i mm-i--{{ rail_icons[item.bucket]|default('info') }}" aria-hidden="true"></span></span>
+                  <span class="mm-update-rail__label">{{ item.label }}</span>
+                  <span class="mm-update-rail__count">{% trans %}{{ item.count }} project{% plural item.count %}{{ item.count }} projects{% endtrans %}</span>
+                </a>
+              {% endfor %}
+              <hr>
+            {% endif %}
+            <h2>{{ 'Project types'|t }}</h2>
+            <p class="mm-update-rail__legend">{{ 'Up to date / total projects'|t }}</p>
+            {% if mm_rail.all %}
+              <a href="#mm-update-list" class="active" data-mm-jump="all">
+                <span class="mm-i mm-i--folder_open" aria-hidden="true"></span>
+                <span class="mm-update-rail__label">{{ 'All projects'|t }}</span>
+                <span class="mm-update-rail__count"><b>{{ mm_rail.all.current }}</b>/{{ mm_rail.all.total }}<span class="visually-hidden"> {{ 'projects up to date'|t }}</span></span>
+                <progress class="mm-update-ratio" value="{{ mm_rail.all.current }}" max="{{ mm_rail.all.total }}" aria-hidden="true"></progress>
+              </a>
+            {% endif %}
+            {% for type in mm_rail.types %}
+              <a href="#mm-update-type-{{ type.id }}" data-mm-jump="type-{{ type.id }}">
+                <span class="mm-i mm-i--folder" aria-hidden="true"></span>
+                <span class="mm-update-rail__label">{{ type.label }}</span>
+                <span class="mm-update-rail__count"><b>{{ type.current }}</b>/{{ type.total }}<span class="visually-hidden"> {{ 'projects up to date'|t }}</span></span>
+                <progress class="mm-update-ratio" value="{{ type.current }}" max="{{ type.total }}" aria-hidden="true"></progress>
+              </a>
+            {% endfor %}
+          </div>
+        </aside>
+      {% endif %}
+
+      {# tabindex="-1": a rail filter link moves focus here after filtering. #}
+      <div class="mm-update-list" id="mm-update-list" tabindex="-1">
+        {{ mm_no_match }}
+        {% for group in mm_groups %}
+          {# Core has no heading: its item opens the list. The section keeps
+             its id, so the rail link to core still lands on it. #}
+          {% if group.is_core %}
+            <section class="mm-update-group mm-update-group--core" id="mm-update-type-{{ group.id }}" data-mm-group aria-label="{{ group.label }}">
+          {% else %}
+            <section class="mm-update-group" id="mm-update-type-{{ group.id }}" data-mm-group aria-labelledby="mm-update-type-{{ group.id }}-title">
+              <div class="mm-update-group__head">
+                <h2 id="mm-update-type-{{ group.id }}-title">{{ group.label }}</h2>
+                {% if group.total %}
+                  <p class="mm-update-group__status mm-update-group__status--{{ group.attention_count ? 'attention' : 'ok' }}">
+                    {%- if not group.attention_count -%}
+                      {{ 'All up to date'|t }}
+                    {%- else -%}
+                      {%- if group.current_count -%}
+                        {% trans %}{{ group.current_count }} up to date{% plural group.current_count %}{{ group.current_count }} up to date{% endtrans %}<span aria-hidden="true"> · </span><span class="visually-hidden">, </span>
+                      {%- endif -%}
+                      {% trans %}{{ group.attention_count }} needs attention{% plural group.attention_count %}{{ group.attention_count }} need attention{% endtrans %}
+                    {%- endif -%}
+                  </p>
+                {% endif %}
+              </div>
+          {% endif %}
+            <div class="mm-update-rows">
+              {% for row in group.attention %}
+                <div{{ row.attributes.addClass('mm-update-row', 'mm-update-row--' ~ row.bucket) }}>
+                  {{ row.status }}
+                </div>
+              {% endfor %}
+              {% for row in group.current %}
+                <div{{ row.attributes.addClass('mm-update-row', 'mm-update-row--' ~ row.bucket) }}>
+                  {{ row.status }}
+                </div>
+              {% endfor %}
+            </div>
+          </section>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    {# No grouped data (or none at all): keep every core item. #}
+    <div class="mm-update-list" id="mm-update-list">
+      {% if project_types %}
+        {{ mm_no_match }}
+      {% endif %}
+      {% for project_type in project_types %}
+        <section class="mm-update-group">
+          <h2>{{ project_type.label }}</h2>
+          <div class="mm-update-rows">
+            {{ project_type.table }}
+          </div>
+        </section>
+      {% else %}
+        <p class="mm-update-empty">{{ no_updates_message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

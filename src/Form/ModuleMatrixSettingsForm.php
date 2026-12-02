@@ -163,10 +163,29 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
     // =========================================================================
     $col['color_theme'] = [
       '#type' => 'details',
-      '#title' => $this->sectionTitle('colors', (string) $this->t('Colors'), (string) $this->t('Style mode and accent for the Extend and Uninstall pages')),
+      '#title' => $this->sectionTitle('colors', (string) $this->t('Colors'), (string) $this->t('Style mode and accent for the Extend, Uninstall, Available updates and Update Status settings pages')),
       '#open' => TRUE,
       '#weight' => 10,
       '#attributes' => ['class' => ['mm-section']],
+    ];
+
+    $col['color_theme']['update_pages'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Apply Module Matrix to the Update pages'),
+      '#default_value' => module_matrix_update_pages_enabled($config),
+      '#description' => $this->t('Available updates and Update Status settings use this layout, style mode and accent color.'),
+      // A message-style box: green with the switch on, red with it off, drawn
+      // by CSS from the checkbox state. The On and Off words are text, so the
+      // state is never colour alone; CSS shows the one that matches.
+      '#wrapper_attributes' => ['class' => ['mm-tile', 'mm-switch']],
+      '#field_suffix' => [
+        '#type' => 'inline_template',
+        '#template' => '<span class="mm-switch__state mm-switch__state--on">{{ on }}</span><span class="mm-switch__state mm-switch__state--off">{{ off }}</span>',
+        '#context' => [
+          'on' => $this->t('On'),
+          'off' => $this->t('Off'),
+        ],
+      ],
     ];
 
     $col['color_theme']['style_mode'] = [
@@ -255,7 +274,7 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
     $col['module_fields']['mm_intro'] = [
       '#type' => 'html_tag',
       '#tag' => 'p',
-      '#value' => $this->t('Choose which information fields to display for each module. These settings apply to the <a href=":modules_url" target="_blank">module administration page</a>. The <a href=":uninstall_url" target="_blank">uninstall page</a> has a fixed layout showing only Name, Description, and Required By.', [
+      '#value' => $this->t('Choose which information fields to display for each module. These settings apply to the <a href=":modules_url" target="_blank" rel="noopener">module administration page</a>. The <a href=":uninstall_url" target="_blank" rel="noopener">uninstall page</a> has a fixed layout showing only Name, Description, and Required By.', [
         ':modules_url' => $extend_url,
         ':uninstall_url' => $uninstall_url,
       ]),
@@ -293,6 +312,7 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
           'module_lifecycle' => $this->t('Lifecycle'),
           'module_stability' => $this->t('Stability'),
           'module_mtime' => $this->t('Last Modified'),
+          'module_schema_version' => $this->t('Schema version'),
         ],
       ],
       'links' => [
@@ -433,7 +453,8 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
       ->set('compact_layout', $form_state->getValue('compact_layout'));
 
     // Save color theme settings.
-    $config->set('style_mode', $form_state->getValue('style_mode'))
+    $config->set('update_pages', (bool) $form_state->getValue('update_pages'))
+      ->set('style_mode', $form_state->getValue('style_mode'))
       ->set('accent_color', $form_state->getValue('accent_color'));
 
     // Save module field settings.
@@ -451,6 +472,7 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
       'module_links',
       'module_issue_link',
       'module_usage_link',
+      'module_schema_version',
     ];
 
     foreach ($fields as $field) {

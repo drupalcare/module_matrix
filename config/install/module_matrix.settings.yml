@@ -11,6 +11,8 @@ module_stability: false
 module_links: false
 module_issue_link: false
 module_usage_link: false
+module_schema_version: false
+update_pages: true
 scrollable_sidebar: false
 grid_layout: false
 compact_layout: false

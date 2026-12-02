@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * Module Matrix layout for one release line of an Available updates row.
+ *
+ * Used through the update_version__module_matrix theme suggestion. Prints the
+ * same variables as core's update-version.html.twig, as one flat line of
+ * text: label, version with date, and the core compatibility as written text.
+ * Nothing is folded: core's compatibility details element is not printed.
+ * The project template prints the recommended release itself, in the action
+ * band, and uses this line for the other releases and the security release.
+ *
+ * Available variables (all from core):
+ * - attributes: HTML attributes for the wrapper.
+ * - title: The label ("Latest version:", "Also available:", ...).
+ * - version: Release data (version, date, release_link, core_compatible,
+ *   core_compatibility_message).
+ * - core_compatibility_details: Not printed here.
+ *
+ * @see template_preprocess_update_version()
+ * @see \Drupal\update\Hook\UpdateThemeHooks::preprocessUpdateVersion()
+ */
+#}
+{% set label = title|render|striptags|trim(':', 'right') %}
+<span{{ attributes.addClass('mm-update-release') }}>
+  <span class="mm-update-release__label">{{ label }}</span>
+  <a href="{{ version.release_link }}" class="mm-update-release__link">{{ version.version }}</a>
+  <span class="mm-update-release__date">{{ version.date|date('j M Y') }}</span>
+  {% if version.core_compatibility_message %}
+    <span class="mm-update-release__compat">
+      {%- if version.core_compatible -%}
+        {{ 'Compatible.'|t }}
+      {%- else -%}
+        {{ 'Not compatible.'|t }}
+      {%- endif %}
+      {{ version.core_compatibility_message }}
+    </span>
+  {% endif %}
+</span>

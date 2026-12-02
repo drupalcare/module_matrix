@@ -6,7 +6,6 @@
 window.ModuleMatrix = window.ModuleMatrix || {};
 
 window.ModuleMatrix.ModuleUnifier = {
-
   /**
    * Unify multiple module matrix wrappers into single interface
    */
@@ -17,15 +16,25 @@ window.ModuleMatrix.ModuleUnifier = {
     if (!systemModules) return null;
 
     const wrappers = Array.from(document.querySelectorAll(wrapperSelector));
-    if (wrappers.length === 0) return null;
+    if (wrappers.length === 0) {
+      // The first run removed the package wrappers and left one unified
+      // wrapper in the form. refresh() runs again and reuses it.
+      const unified = systemModules.querySelector(
+        `:scope > ${SELECTORS.moduleWrapper}`,
+      );
+      return unified && this.validateUnifiedWrapper(unified) ? unified : null;
+    }
 
-    const allModuleWrappers = this.extractModuleWrappers(wrappers, systemModules);
+    const allModuleWrappers = this.extractModuleWrappers(
+      wrappers,
+      systemModules,
+    );
     const mainWrapper = allModuleWrappers[0];
 
     if (!mainWrapper) return null;
 
     // Remove original wrappers
-    wrappers.forEach(wrapper => wrapper.remove());
+    wrappers.forEach((wrapper) => wrapper.remove());
 
     const mainSidebar = mainWrapper.querySelector(SELECTORS.sidebarSelector);
     const mainList = mainWrapper.querySelector(SELECTORS.listSelector);
@@ -33,7 +42,11 @@ window.ModuleMatrix.ModuleUnifier = {
     if (!mainSidebar || !mainList) return null;
 
     // Merge additional wrappers into main wrapper
-    this.mergeAdditionalWrappers(allModuleWrappers.slice(1), mainSidebar, mainList);
+    this.mergeAdditionalWrappers(
+      allModuleWrappers.slice(1),
+      mainSidebar,
+      mainList,
+    );
 
     return mainWrapper;
   },
@@ -45,7 +58,7 @@ window.ModuleMatrix.ModuleUnifier = {
     const { SELECTORS } = window.ModuleMatrix.Constants;
     const moduleWrappers = [];
 
-    wrappers.forEach(wrapper => {
+    wrappers.forEach((wrapper) => {
       const moduleWrapper = wrapper.querySelector(SELECTORS.moduleWrapper);
       if (moduleWrapper) {
         systemModules.appendChild(moduleWrapper);
@@ -60,7 +73,7 @@ window.ModuleMatrix.ModuleUnifier = {
    * Merge additional wrappers into main wrapper
    */
   mergeAdditionalWrappers(additionalWrappers, mainSidebar, mainList) {
-    additionalWrappers.forEach(wrapper => {
+    additionalWrappers.forEach((wrapper) => {
       this.mergeWrapperElements(wrapper, mainSidebar, mainList);
       wrapper.remove();
     });
@@ -73,7 +86,9 @@ window.ModuleMatrix.ModuleUnifier = {
     const { SELECTORS } = window.ModuleMatrix.Constants;
     const { Utils } = window.ModuleMatrix;
 
-    const sourceSidebar = sourceWrapper.querySelector(SELECTORS.sidebarSelector);
+    const sourceSidebar = sourceWrapper.querySelector(
+      SELECTORS.sidebarSelector,
+    );
     const sourceList = sourceWrapper.querySelector(SELECTORS.listSelector);
 
     if (sourceSidebar) {
@@ -93,11 +108,11 @@ window.ModuleMatrix.ModuleUnifier = {
 
     const requiredElements = [
       SELECTORS.sidebarSelector,
-      SELECTORS.listSelector
+      SELECTORS.listSelector,
     ];
 
-    return requiredElements.every(selector =>
-      wrapper.querySelector(selector) !== null
+    return requiredElements.every(
+      (selector) => wrapper.querySelector(selector) !== null,
     );
   },
 
@@ -116,7 +131,7 @@ window.ModuleMatrix.ModuleUnifier = {
     const { SELECTORS } = window.ModuleMatrix.Constants;
     const packageSet = new Set();
 
-    wrapper.querySelectorAll(SELECTORS.namePackage).forEach(element => {
+    wrapper.querySelectorAll(SELECTORS.namePackage).forEach((element) => {
       if (element.dataset.package) {
         packageSet.add(element.dataset.package);
       }
@@ -131,5 +146,5 @@ window.ModuleMatrix.ModuleUnifier = {
   hasModules(wrapper) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
     return wrapper.querySelectorAll(SELECTORS.moduleItem).length > 0;
-  }
+  },
 };

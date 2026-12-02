@@ -1,0 +1,429 @@
+/**
+ * @file
+ * Update Status settings page (/admin/reports/updates/settings).
+ *
+ * Wrapper: the settings form, classes .mm-updates .mm-updates--settings.
+ * Layout is loaded in every style mode. The look (colors, borders, radii)
+ * sits under .mm-updates--styled, which the form carries only when Style Mode
+ * is not "none", and uses only the tokens from the
+ * matrix-style-<mode>-<accent> libraries: the page inherits Style Mode and
+ * Accent Color, nothing is stored for it. State is also written as text
+ * (labels, descriptions), never color alone.
+ */
+
+.mm-updates--settings {
+  box-sizing: border-box;
+  max-inline-size: 55rem;
+  /* Centred in the content area; Claro's title and tabs stay where they are. */
+  margin-inline: auto;
+}
+
+/* Layout bar: the Module Matrix logo leads the link, as on the Extend page. */
+.mm-updates--settings .intro-message-class {
+  margin-block: 0 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.mm-updates--settings .intro-message-class p {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 0.375rem 0.75rem 0.375rem 0.5rem;
+}
+
+/* The icon map's selector leads with an id, so this one does too. */
+form#update-settings.mm-updates--settings .intro-message-class .mm-i--tune {
+  inline-size: 2rem;
+  block-size: 2rem;
+  flex: none;
+  background: url(../images/logo.svg) center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+
+.mm-updates--settings .mm-update-panel {
+  margin-block: 0 1.25rem;
+}
+
+.mm-updates--settings .mm-update-panel__title {
+  margin: 0;
+  padding: 0.875rem 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.mm-updates--settings .mm-update-panel__body {
+  display: grid;
+  gap: 1.375rem;
+  padding: 1.125rem 1.25rem;
+}
+
+.mm-updates--settings .mm-update-panel__body > .form-item,
+.mm-updates--settings .mm-update-panel__body > fieldset {
+  margin-block: 0;
+  margin-inline: 0;
+  padding: 0;
+}
+
+/* Admin themes style legends and fieldsets (Olivero: a band and a frame);
+   here a group is a plain labelled block. */
+.mm-updates--settings .mm-update-panel__body fieldset {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mm-updates--settings .mm-update-panel__body legend,
+.mm-updates--settings .mm-update-panel__body .fieldset__legend {
+  display: block;
+  float: none;
+  inline-size: auto;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Field names: one block above the control, same left edge as the control. */
+.mm-updates--settings .mm-update-panel__body .fieldset__label,
+.mm-updates--settings .mm-update-panel__body .form-item__label:not(.option) {
+  display: block;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.mm-updates--settings
+  .mm-update-panel__body
+  fieldset.fieldset
+  > .fieldset__wrapper,
+.mm-updates--settings
+  .mm-update-panel__body
+  .fieldset__wrapper.fieldset__wrapper--group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mm-updates--settings .mm-update-panel__body .description,
+.mm-updates--settings .mm-update-panel__body .form-item__description,
+.mm-updates--settings .mm-update-panel__body .fieldset__description {
+  max-inline-size: 80ch;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.mm-updates--settings .mm-update-panel__body textarea {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-block-size: 7rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font:
+    0.875rem/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+/* Radios: equal-width option cards across the panel. The whole card is the
+   click target (the label stretches over it); the radio stays the control. */
+.mm-updates--settings .mm-update-panel__body .form-radios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.625rem;
+}
+
+.mm-updates--settings .mm-update-panel__body .form-type--radio,
+.mm-updates--settings .mm-update-panel__body .form-type-radio {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-block-size: 2.5rem;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  cursor: pointer;
+}
+
+.mm-updates--settings .mm-update-panel__body .form-type--radio input,
+.mm-updates--settings .mm-update-panel__body .form-type-radio input {
+  position: static;
+  flex: none;
+  margin: 0;
+  inset-block-start: 0;
+}
+
+.mm-updates--settings .mm-update-panel__body .form-type--radio label,
+.mm-updates--settings .mm-update-panel__body .form-type-radio label {
+  margin: 0;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.mm-updates--settings .mm-update-panel__body .form-type--radio label::after,
+.mm-updates--settings .mm-update-panel__body .form-type-radio label::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+
+/* The uninstalled-projects switch lines up with the field names above it. */
+.mm-updates--settings .mm-update-panel__body > .form-type--checkbox,
+.mm-updates--settings .mm-update-panel__body > .form-type-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mm-updates--settings .mm-update-panel__body > .form-type--checkbox input,
+.mm-updates--settings .mm-update-panel__body > .form-type-checkbox input {
+  flex: none;
+  margin: 0;
+}
+
+.mm-updates--settings .mm-update-panel__body > .form-type--checkbox label,
+.mm-updates--settings .mm-update-panel__body > .form-type-checkbox label {
+  margin: 0;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Save: its own row under the panels. */
+.mm-updates--settings .form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding-block: 0.5rem 0;
+}
+
+.mm-updates--settings .form-actions .button {
+  box-sizing: border-box;
+  min-block-size: 2.5rem;
+  block-size: auto;
+  padding: 0.375rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@media (forced-colors: active) {
+  form#update-settings.mm-updates--settings .intro-message-class .mm-i--tune {
+    background-color: transparent;
+  }
+
+  .mm-updates--settings
+    .mm-update-panel__body
+    .form-type--radio:has(input:checked),
+  .mm-updates--settings
+    .mm-update-panel__body
+    .form-type-radio:has(input:checked) {
+    border-width: 2px;
+  }
+}
+
+/* Look: only with a Module Matrix style mode, only from the tokens. */
+
+/* One surface, as on the Extend page: the form carries the frame color
+   (var(--background-color), set for .mm-updates in style.accent.css) and the
+   panels sit on it in the panel color. */
+.mm-updates--styled.mm-updates--settings {
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* The switch's "on" tone (the Extend rules define it for their own wrappers). */
+.mm-updates--styled {
+  --mm-tg-on: var(--accent-color);
+}
+.mm-updates--styled .intro-message-class p {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--details-bg);
+}
+
+.mm-updates--styled .mm-update-panel {
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--details-bg);
+}
+
+.mm-updates--styled .mm-update-panel__title {
+  border-block-end: 1px solid var(--border-color);
+}
+
+.mm-updates--styled .mm-update-panel__body legend,
+.mm-updates--styled .mm-update-panel__body .fieldset__label,
+.mm-updates--styled .mm-update-panel__body .form-item > label {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.mm-updates--styled .mm-update-panel__body .description,
+.mm-updates--styled .mm-update-panel__body .form-item__description,
+.mm-updates--styled .mm-update-panel__body .fieldset__description {
+  color: var(--muted-color);
+}
+
+.mm-updates--styled .mm-update-panel__body a {
+  color: var(--accent-color);
+}
+
+.mm-updates--styled .mm-update-panel__body textarea {
+  color: var(--text-color);
+  border: 1px solid var(--ctl-color);
+  border-radius: 8px;
+  background: var(--input-bg);
+}
+
+.mm-updates--styled .mm-update-panel__body .form-type--radio,
+.mm-updates--styled .mm-update-panel__body .form-type-radio {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--input-bg);
+}
+
+.mm-updates--styled .mm-update-panel__body .form-type--radio:hover,
+.mm-updates--styled .mm-update-panel__body .form-type-radio:hover {
+  border-color: var(--ctl-color);
+}
+
+/* Selected card: neutral raised fill, strong neutral border, bold text.
+   Accent only marks the radio dot and the focus ring, so a coral accent never
+   reads as an error. */
+.mm-updates--styled .mm-update-panel__body .form-type--radio input,
+.mm-updates--styled .mm-update-panel__body .form-type-radio input {
+  accent-color: var(--accent-color);
+}
+
+.mm-updates--styled .mm-update-panel__body .form-type--radio:has(input:checked),
+.mm-updates--styled .mm-update-panel__body .form-type-radio:has(input:checked) {
+  border-color: var(--text-color);
+  background: color-mix(in sRGB, var(--text-color) 9%, var(--input-bg));
+  box-shadow: inset 0 0 0 1px var(--text-color);
+}
+
+.mm-updates--styled
+  .mm-update-panel__body
+  .form-type--radio:has(input:checked)
+  label,
+.mm-updates--styled
+  .mm-update-panel__body
+  .form-type-radio:has(input:checked)
+  label {
+  font-weight: 800;
+}
+
+.mm-updates--styled
+  .mm-update-panel__body
+  .form-type--radio:has(input:focus-visible),
+.mm-updates--styled
+  .mm-update-panel__body
+  .form-type-radio:has(input:focus-visible) {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.mm-updates--styled .mm-update-panel__body input:focus-visible,
+.mm-updates--styled .mm-update-panel__body textarea:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/*
+ * Admin-theme isolation (owner, 2026-12-01): the settings form keeps the
+ * frame ground and the field labels keep the text token under any admin
+ * theme. Measured on Gin: the form got a white ground and a box-shadow, and
+ * the switch label got a dark text color (rgb(34, 35, 48)) on the dark panel.
+ * The form id lifts each selector above the theme's own form rules; no
+ * !important is needed.
+ */
+form#update-settings.mm-updates--styled.mm-updates--settings {
+  background: var(--background-color);
+  box-shadow: none;
+}
+
+form#update-settings.mm-updates--styled
+  .mm-update-panel__body
+  .form-item
+  .form-item__label,
+form#update-settings.mm-updates--styled
+  .mm-update-panel__body
+  .form-item
+  > label,
+form#update-settings.mm-updates--styled
+  .mm-update-panel__body
+  .form-type--radio
+  label,
+form#update-settings.mm-updates--styled
+  .mm-update-panel__body
+  .form-type-radio
+  label {
+  color: var(--text-color);
+}
+
+form#update-settings.mm-updates--styled .mm-update-panel__body .description,
+form#update-settings.mm-updates--styled
+  .mm-update-panel__body
+  .form-item__description,
+form#update-settings.mm-updates--styled
+  .mm-update-panel__body
+  .fieldset__description {
+  color: var(--muted-color);
+}
+
+form#update-settings.mm-updates--styled .mm-update-panel__body textarea {
+  color: var(--text-color);
+  background: var(--input-bg);
+  box-shadow: none;
+}
+
+form#update-settings.mm-updates--styled
+  .mm-update-panel__body
+  textarea:is(:hover, :focus) {
+  background: var(--input-bg);
+  box-shadow: none;
+}
+
+form#update-settings.mm-updates--styled .mm-update-panel {
+  background: var(--details-bg);
+  box-shadow: none;
+}
+
+form#update-settings.mm-updates--styled .mm-update-panel__title {
+  color: var(--text-color);
+  background: none;
+}
+
+/*
+ * Save button: the Module Matrix accent under any admin theme. Measured on
+ * Gin (light): the button was Gin blue, rgb(5, 80, 230), with a blue ring.
+ */
+form#update-settings.mm-updates--styled .form-actions .button--primary,
+form#update-settings.mm-updates--styled
+  .form-actions
+  .button--primary:is(:hover, :focus, :active) {
+  color: var(--button-color, var(--on-accent, Canvas));
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+  box-shadow: none;
+}

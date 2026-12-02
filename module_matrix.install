@@ -54,6 +54,30 @@ function module_matrix_install(): void {
 }
 
 /**
+ * Add the schema version setting, off by default.
+ */
+function module_matrix_update_10101(): string {
+  $config = \Drupal::configFactory()->getEditable('module_matrix.settings');
+  // Keep the value when a site already has the key.
+  if ($config->get('module_schema_version') === NULL) {
+    $config->set('module_schema_version', FALSE)->save();
+  }
+  return (string) t('The Schema version setting was added and is off by default.');
+}
+
+/**
+ * Turn on the Module Matrix layout for the Update pages.
+ */
+function module_matrix_update_10102(): string {
+  $config = \Drupal::configFactory()->getEditable('module_matrix.settings');
+  // Keep the value when a site already has the key.
+  if ($config->get('update_pages') === NULL) {
+    $config->set('update_pages', TRUE)->save();
+  }
+  return (string) t('The Update pages setting was added and is on by default.');
+}
+
+/**
  * Implements hook_uninstall().
  */
 function module_matrix_uninstall(): void {

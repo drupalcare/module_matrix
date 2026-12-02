@@ -29,8 +29,42 @@ main:
     js/module-matrix/main.js: {}
   dependencies:
     - core/drupal
+    - core/drupal.debounce
     - core/drupalSettings
     - core/once
+    - module_matrix/icons
+    - module_matrix/url-state
+
+# Address-bar state shared by the Extend page and the Available updates
+# report. Only defines window.ModuleMatrix.UrlState.
+url-state:
+  js:
+    js/module-matrix/url-state.js: {}
+
+# This is /admin/reports/updates
+update-report:
+  css:
+    theme:
+      css/module-matrix.filter.css: { weight: -30}
+      css/module-matrix.update-report.css: {}
+  js:
+    js/module-matrix.update-report.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/drupal.debounce
+    - core/once
+    - module_matrix/url-state
+    - module_matrix/icons
+
+# This is /admin/reports/updates/settings. The page layout lives in
+# matrix-style-updates; this library carries only what the page needs in
+# every style mode.
+update-settings:
+  css:
+    theme:
+      css/module-matrix.update-settings.css: {}
+  dependencies:
     - module_matrix/icons
 
 main-uninstall:
@@ -56,6 +90,15 @@ matrix-style-uninstall:
     theme:
       css/style/module-matrix.style.uninstall.css: { weight: -10}
       css/style/module-matrix.style.accent.css: { weight: -10}
+
+# Shared look for the Available updates report and the Update Status settings
+# page (wrapper .mm-updates). The colour tokens come from the same
+# matrix-style-<mode>-<accent> libraries as the Extend page.
+matrix-style-updates:
+  css:
+    theme:
+      css/style/module-matrix.style.accent.css: { weight: -10}
+      css/style/module-matrix.style.updates.css: { weight: -10}
 
 matrix-style-light-teal:
   css:

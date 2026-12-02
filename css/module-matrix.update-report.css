@@ -1,0 +1,905 @@
+/**
+ * @file
+ * Layout for the Available updates report filters.
+ *
+ * Layout only: colors, fonts and borders come from the admin theme.
+ */
+
+/*
+ * Same grid as the Extend page filter bar. Row 1: search (fills the width)
+ * and Reset at the end. Row 2: the count, small, under the search. Row 3:
+ * Filter by status, with Open all at the end under Reset, bottom-aligned
+ * with the switches (like More filters on the Extend page). Grid areas place
+ * the items, so the DOM order (and the keyboard order) is unchanged.
+ */
+.mm-update-filters {
+  display: grid;
+  grid-template-areas:
+    "search reset"
+    "count count"
+    "status openall";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 1.25rem;
+  margin-block-end: 1rem;
+}
+
+.mm-update-filters > .form-item,
+.mm-update-filters > fieldset {
+  margin-block: 0;
+}
+
+.mm-update-filters > .form-item {
+  grid-area: search;
+  min-inline-size: 0;
+}
+
+/* Like the Extend page: the search label stays for screen readers only. */
+.mm-update-filters > .form-item > label {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mm-update-filters > fieldset.mm-update-status {
+  grid-area: status;
+  margin-block-start: 0.875rem;
+}
+
+.mm-update-filters .mm-update-status .form-checkboxes,
+.mm-update-filters fieldset .fieldset__wrapper,
+.mm-update-filters fieldset .fieldset-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.mm-update-filters .mm-update-status .form-item {
+  margin: 0;
+}
+
+.mm-updates .mm-update-filters .mm-update-reset {
+  grid-area: reset;
+  align-self: center;
+  /*
+   * The column is as wide as the wider of Reset and Open all. Reset fills it,
+   * so the gap to the search field is the filter bar's own 1.25rem (as on the
+   * Extend page), not 1.25rem plus the width difference of the two buttons.
+   */
+  justify-self: stretch;
+  box-sizing: border-box;
+  margin: 0;
+  line-height: 1;
+  block-size: 2.5rem;
+  min-block-size: 0;
+  padding-block: 0;
+  padding-inline: 1rem;
+}
+
+/* Open all / Collapse all: the end of the status row, under Reset, level
+   with the last line of switches. The column gap keeps it off the text. */
+.mm-updates .mm-update-filters .mm-update-openall {
+  grid-area: openall;
+  align-self: end;
+  justify-self: end;
+}
+
+/* The pill sets display; hidden (until the script runs) must win. */
+.mm-updates .mm-update-filters .mm-update-openall[hidden] {
+  display: none;
+}
+
+/* The count line: the Extend page's status line (.mm-filter-status). */
+.mm-update-filters .mm-update-count {
+  display: block;
+  grid-area: count;
+  min-block-size: 1.25rem;
+  padding-block-start: 0.25rem;
+  color: var(--muted-color, inherit);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* The empty-state line (no updates, or no project matches the filters). */
+.mm-updates .mm-update-empty {
+  margin-block: 0 1rem;
+}
+
+/* Some admin themes set display on rows and tables; hidden must win. */
+.mm-updates tr[data-mm-update][hidden],
+.mm-updates table.update[hidden],
+.mm-update-filters ~ [hidden] {
+  display: none;
+}
+
+/*
+ * Takeover layout (.mm-updates), loaded in every style mode. Layout only:
+ * grids, spacing and placement. Colors, borders and radii live in
+ * css/style/module-matrix.style.updates.css.
+ */
+.mm-updates {
+  /* The filter panel's inner padding; the lines around it share it. */
+  --mm-pad: 0.75rem;
+
+  /* One size for every icon on the report (the core mood face is not one). */
+  --mm-update-icon: 1.4rem;
+}
+
+/*
+ * Every .mm-i icon is a mask on an empty span sized 1em by the shared icon map,
+ * whose selector (an id inside :is()) outranks any class rule, so the size is
+ * set through font-size, which that map never sets, and also by inline-size
+ * and block-size for the cases where a class rule does win.
+ */
+.mm-updates .mm-i {
+  inline-size: var(--mm-update-icon);
+  block-size: var(--mm-update-icon);
+  font-size: var(--mm-update-icon);
+}
+
+/*
+ * The rail's folder icons match the Extend page rail (1rem, owner
+ * 2026-12-02; css/style/module-matrix.style.accent.css). The extra class
+ * outranks the rule above; font-size is set because the icon map sizes 1em.
+ */
+.mm-updates.mm-updates .module-matrix-sidebar a .mm-i {
+  inline-size: 1rem;
+  block-size: 1rem;
+  font-size: 1rem;
+}
+
+/* Same outer spacing as the Extend page (form#system-modules, 1rem on every
+   side: css/style/module-matrix.style.css). */
+.mm-updates--report {
+  padding: 1rem;
+}
+
+@media (max-width: 640px) {
+  .mm-updates--report {
+    padding: 0.75rem;
+  }
+}
+
+.mm-updates--report .intro-message-class {
+  margin-block-end: 0.75rem;
+}
+
+.mm-updates .mm-update-lastchecked {
+  margin-block: 0 1rem;
+}
+
+/* "Adjust layout and options": the Extend page's rules style it (logo, size,
+   font: css/module-matrix.main.css and css/module-matrix.icons.css). */
+
+/*
+ * Admin themes give the content column very different widths (Claro and Gin
+ * are wide, Olivero is narrow). The layout therefore answers to the width of
+ * the report itself (container queries), never to the window or a fixed
+ * pixel width. The report top spans the full width above both columns.
+ * Wide: rail beside the list. Narrow: rail above the list.
+ */
+.mm-updates {
+  container: mm-upd / inline-size;
+}
+
+.mm-updates .mm-update-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  /* Owner 2026-12-02: both columns reach the bottom of the report. */
+  align-items: stretch;
+}
+
+@container mm-upd (min-width: 56rem) {
+  .mm-updates .mm-update-layout {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}
+
+.mm-updates .mm-update-rail {
+  position: static;
+}
+
+/* The rail panel stretches with the list; its content stays in view. */
+@container mm-upd (min-width: 56rem) {
+  .mm-updates .mm-update-rail__inner {
+    position: sticky;
+    inset-block-start: calc(var(--drupal-displace-offset-top, 0px) + 1rem);
+  }
+}
+
+/* The narrow strip (shared rail rules under 992px) needs the links as direct
+   flex items, so the wrapper steps out of the box tree there. */
+@media (max-width: 991px) {
+  .mm-updates .mm-update-rail__inner {
+    display: contents;
+  }
+}
+
+/* The list column is a panel like the rail beside it. */
+.mm-updates .mm-update-list {
+  box-sizing: border-box;
+  padding: 0.75rem;
+}
+
+/* Owner 2026-12-02: the notes line and the Last checked row share one panel. */
+.mm-updates .mm-update-panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+/*
+ * Narrow report (480px and under): the shared sidebar rules turn the rail
+ * into a sideways scroll strip below 992px of window width. On the report the
+ * rail stacks instead, so every link stays in view without side scrolling.
+ */
+@container mm-upd (max-width: 30rem) {
+  .mm-updates .module-matrix-sidebar.mm-update-rail {
+    display: block;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+}
+
+/* Labels wrap, never cut: no ellipsis at any width or at 200% zoom. The
+   count stays beside the first line of the label. */
+.mm-updates .mm-update-rail .mm-update-rail__label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mm-updates .mm-update-rail .mm-update-rail__count {
+  flex: none;
+  align-self: flex-start;
+}
+
+.mm-updates .mm-update-rail hr {
+  margin-block: 0.375rem;
+  margin-inline: 0.5rem;
+}
+
+.mm-updates .mm-update-ratio {
+  position: absolute;
+  inset-inline: 0.625rem;
+  inset-block-end: 0.1875rem;
+  inline-size: calc(100% - 1.25rem);
+  block-size: 3px;
+}
+
+/*
+ * Report top: heading, count line, count switch, three tiles, bar, Not
+ * installed line, Last checked. Tiles stack on a narrow report and sit in a
+ * row from 760px (47.5rem).
+ */
+.mm-updates .mm-update-health {
+  display: grid;
+  gap: 0.875rem;
+  /* No side inset: the summary lines up with the filter bar and columns. */
+  margin-block-end: 1.5rem;
+}
+
+.mm-updates .mm-update-health__title,
+.mm-updates .mm-update-health__lede,
+.mm-updates .mm-update-bar__text,
+.mm-updates .mm-update-health .mm-update-lastchecked {
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Owner 2026-12-02 (layout): the notes under the bar share one line, and
+ * "Last checked" shares one row with the count switch. Both wrap when the
+ * report is narrow.
+ */
+.mm-updates .mm-update-summary,
+.mm-updates .mm-update-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.mm-updates .mm-update-summary > p,
+.mm-updates .mm-update-meta > .mm-update-lastchecked {
+  margin: 0;
+}
+
+.mm-updates .mm-update-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mm-updates .mm-update-scope__seg {
+  box-sizing: border-box;
+  min-block-size: 1.5rem;
+  padding-block: 0.375rem;
+  padding-inline: 0.75rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.mm-updates .mm-update-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+@container mm-upd (min-width: 47.5rem) {
+  .mm-updates .mm-update-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mm-updates .mm-update-tile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  box-sizing: border-box;
+  gap: 0.25rem 0.75rem;
+  min-block-size: 2.75rem;
+  margin: 0;
+  padding: 1rem;
+  cursor: pointer;
+  text-align: start;
+  font: inherit;
+}
+
+.mm-updates .mm-update-tile__icon {
+  grid-row: 1 / span 3;
+  margin-block-start: 0.375rem;
+}
+
+.mm-updates .mm-update-tile__n {
+  grid-column: 2;
+  letter-spacing: -0.02em;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-updates .mm-update-tile__l,
+.mm-updates .mm-update-tile__s {
+  grid-column: 2;
+}
+
+/* Sub-line: one line (clipped, never wrapped) once the tiles sit in a row. */
+@container mm-upd (min-width: 47.5rem) {
+  .mm-updates .mm-update-tile__s {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.mm-updates .mm-update-bar {
+  display: flex;
+  overflow: hidden;
+  block-size: 0.75rem;
+}
+
+.mm-updates .mm-update-bar__seg {
+  display: block;
+  block-size: 100%;
+}
+
+.mm-updates .mm-update-calm {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+}
+
+.mm-updates .mm-update-calm strong {
+  display: block;
+}
+
+.mm-updates .mm-update-ondisk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+}
+
+.mm-updates .mm-update-ondisk__show {
+  box-sizing: border-box;
+  min-block-size: 2rem;
+  padding-block: 0.375rem;
+  padding-inline: 0.75rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.mm-updates .mm-update-composer {
+  margin-block: 0.75rem 0;
+  padding: 0;
+}
+
+/* The summary is the project rows' summary (.mm-update-project__summary). */
+.mm-updates .mm-update-composer__body {
+  display: grid;
+  gap: 0.75rem;
+  padding-block: 0.875rem 1rem;
+  padding-inline: 2.5rem 1rem;
+}
+
+.mm-updates .mm-update-composer__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mm-updates .mm-update-composer__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+}
+
+.mm-updates .mm-update-composer__cmd {
+  display: block;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.mm-updates .mm-update-composer__copy {
+  box-sizing: border-box;
+  min-block-size: 2.25rem;
+  padding-block: 0.375rem;
+  padding-inline: 0.875rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.mm-updates .mm-update-composer__note {
+  margin: 0;
+}
+
+.mm-updates .mm-update-composer__core {
+  margin-block: 0.5rem 0;
+}
+
+.mm-updates .mm-update-group {
+  margin-block: 0 1.75rem;
+}
+
+.mm-updates .mm-update-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  margin-block: 0 0.625rem;
+}
+
+.mm-updates .mm-update-group__head > h2 {
+  margin: 0;
+}
+
+/* Fallback template: the group heading is a direct child, with no head. */
+.mm-updates .mm-update-group > h2 {
+  margin: 0 0 0.625rem;
+}
+
+.mm-updates .mm-update-group__status {
+  margin: 0;
+  padding: 0.125rem 0.625rem;
+  line-height: 1.4;
+}
+
+/* Each row is its own container: the project item answers to the width of
+   the list, which is what the narrow admin themes squeeze. */
+.mm-updates .mm-update-row {
+  display: block;
+  container: mm-row / inline-size;
+}
+
+/*
+ * Project item: a native details element, folded on load. The summary is one
+ * line (chevron, name and versions, status at the end) that wraps on a narrow
+ * list. The body holds the action band and the flat facts.
+ */
+.mm-updates .mm-update-project {
+  display: block;
+}
+
+.mm-updates .mm-update-project__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 0.375rem 1rem;
+  min-block-size: 2.75rem;
+  margin: 0;
+  padding-block: 0.5rem;
+  padding-inline: 0.625rem 0.875rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.mm-updates .mm-update-project__summary::-webkit-details-marker {
+  display: none;
+}
+
+.mm-updates .mm-update-project__summary::marker {
+  content: "";
+}
+
+/* The chevron below is the only arrow; admin themes draw theirs here. */
+.mm-updates .mm-update-project__summary::before,
+.mm-updates .mm-update-project__summary::after {
+  content: none;
+}
+
+/* The chevron keeps its own size (owner 2026-12-02), not --mm-update-icon;
+   this rule comes after the shared .mm-i size rule with the same weight. */
+.mm-updates .mm-update-project__chevron {
+  inline-size: 1rem;
+  block-size: 1rem;
+  font-size: 1rem;
+  /* The Extend page's chevron timing (module-matrix.details.css). */
+  transition: transform 0.3s ease-in-out;
+  transform: rotate(-90deg);
+}
+
+/* While the script closes an item ([data-mm-anim="closing"]) [open] stays
+   until the body has shrunk; the chevron turns back at the click, as on
+   the Extend page. */
+.mm-updates .mm-update-project[open]:not([data-mm-anim="closing"]) > summary .mm-update-project__chevron,
+.mm-updates .mm-update-composer[open]:not([data-mm-anim="closing"]) > summary .mm-update-project__chevron {
+  transform: none;
+}
+
+[dir="rtl"] .mm-updates .mm-update-project__chevron {
+  transform: rotate(90deg);
+}
+
+[dir="rtl"] .mm-updates .mm-update-project[open]:not([data-mm-anim="closing"]) > summary .mm-update-project__chevron,
+[dir="rtl"] .mm-updates .mm-update-composer[open]:not([data-mm-anim="closing"]) > summary .mm-update-project__chevron {
+  transform: none;
+}
+
+.mm-updates .mm-update-project__who {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+  min-inline-size: 0;
+}
+
+.mm-updates .mm-update-project__arrow {
+  margin-inline: 0.375rem;
+}
+
+.mm-updates .mm-update-project__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+/* Text for screen readers only (the summary reads "Installed version ..."). */
+.mm-updates .mm-update-sr {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * The Drupal core item only (.mm-update-project--core): a mood face in the
+ * summary, and one speech line under it. 40px face folded, 64px opened.
+ * Colours are in
+ * css/style/module-matrix.style.updates.css.
+ */
+.mm-updates .mm-update-core__speaker {
+  position: relative;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-inline-end: 0.75rem;
+  transition-duration: 200ms;
+  transition-property: inline-size, block-size;
+}
+
+.mm-updates .mm-update-core__speaker .mm-core-face {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Folded, features stay at least 2px wide (3.4 units of 64 is 2.1px). */
+.mm-updates .mm-update-project--core:not([open]) [stroke] {
+  stroke-width: 3.4;
+}
+
+.mm-updates .mm-update-project--core[open] .mm-update-core__speaker {
+  inline-size: 4rem;
+  block-size: 4rem;
+  margin-inline-end: 1.125rem;
+}
+
+.mm-updates .mm-update-core__say {
+  position: relative;
+
+  /* The margin below is part of the line: basis plus margin is 100%. */
+  flex: 0 1 calc(100% - 34px);
+  box-sizing: border-box;
+  max-inline-size: min(62ch, calc(100% - 34px));
+  min-inline-size: 0;
+  margin-block: 0.375rem 0.125rem;
+  margin-inline-start: 34px;
+  overflow-wrap: anywhere;
+  padding: 0.5625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* The tail points at the speaker. */
+.mm-updates .mm-update-core__say::before {
+  position: absolute;
+  content: "";
+  inset-block-start: -6px;
+  inset-inline-start: 15px;
+  inline-size: 10px;
+  block-size: 10px;
+  transform: rotate(45deg);
+}
+
+[dir="rtl"] .mm-updates .mm-update-core__say::before {
+  transform: rotate(-45deg);
+}
+
+.mm-updates .mm-update-project--core[open] .mm-update-core__say::before {
+  inset-inline-start: 27px;
+}
+
+/* Short motion, two cycles at most; none under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .mm-updates .mm-update-project--mood-happy .spark {
+    animation: mm-core-fade 2.8s ease-in-out 2;
+  }
+
+  .mm-updates .mm-update-project--mood-alert .eyes {
+    animation: mm-core-glance 3.2s ease-in-out 2;
+  }
+
+  .mm-updates .mm-update-project--mood-alert .bang {
+    animation: mm-core-fade 2.4s ease-in-out 2;
+  }
+
+  .mm-updates .mm-update-project--mood-panic .burst {
+    animation: mm-core-fade 1.6s ease-in-out 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-updates .mm-update-core__speaker {
+    transition: none;
+  }
+}
+
+@keyframes mm-core-fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes mm-core-glance {
+  0%,
+  30%,
+  100% {
+    transform: translateX(0);
+  }
+
+  45%,
+  85% {
+    transform: translateX(1.8px);
+  }
+}
+
+.mm-updates .mm-update-project__body {
+  display: grid;
+  gap: 0.875rem;
+  padding-block: 0.875rem 1rem;
+  padding-inline: 2.5rem 1rem;
+}
+
+/* Action band: the release to install, then its button. The flex gap keeps
+   the text off the button on every width. */
+.mm-updates .mm-update-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.mm-updates .mm-update-band__text {
+  display: flex;
+  flex: 1 1 17rem;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-inline-size: 0;
+}
+
+.mm-updates .mm-update-band__text > div {
+  display: grid;
+}
+
+.mm-updates .mm-update-band__icon {
+  margin-block-start: 0.125rem;
+}
+
+.mm-updates .mm-update-band__message {
+  max-inline-size: 60ch;
+}
+
+.mm-updates .mm-update-band__button {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 0.375rem;
+  min-block-size: 2.25rem;
+  padding-inline: 0.875rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.mm-updates .mm-update-extras p {
+  margin: 0;
+}
+
+/* Facts: one column, two from a 900px (56.25rem) report; Includes spans both. */
+.mm-updates .mm-update-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem 1.75rem;
+  margin: 0;
+}
+
+@container mm-upd (min-width: 56.25rem) {
+  .mm-updates .mm-update-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mm-updates .mm-update-fact--includes {
+    grid-column: 1 / -1;
+  }
+}
+
+.mm-updates .mm-update-fact {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.mm-updates .mm-update-fact dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.mm-updates .mm-update-fact dd {
+  min-inline-size: 0;
+  margin: 0;
+  padding-inline-start: calc(var(--mm-update-icon) + 0.375rem);
+  overflow-wrap: anywhere;
+}
+
+.mm-updates .mm-update-fact dd p {
+  margin: 0;
+}
+
+.mm-updates .mm-update-fact ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One release line (update-version twig): label, version, date, compatibility. */
+.mm-updates .mm-update-release {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+}
+
+/* Open all / Collapse all: the pill of "More filters". It is placed in the
+   filter bar grid (top of this file); this is its own look and size. */
+.mm-updates .mm-update-openall {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+  block-size: 2rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mm-updates .mm-update-openall .mm-i {
+  /* The size of the row chevrons (.mm-update-project__chevron), not
+     --mm-update-icon (owner 2026-12-02). */
+  inline-size: 1rem;
+  block-size: 1rem;
+  font-size: 1rem;
+  transition: transform 150ms ease;
+}
+
+.mm-updates .mm-update-openall[data-mm-all="open"] .mm-i {
+  transform: rotate(180deg);
+}
+
+/* Item and Composer box motion, the Extend page's timing
+   (module-matrix.details.css .matrix-details-content). The script sets
+   height, padding and opacity inline only while it opens or closes. */
+.mm-updates .mm-update-project__body,
+.mm-updates .mm-update-composer__body {
+  transition:
+    height 0.3s ease,
+    opacity 0.3s ease,
+    padding 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-updates .mm-update-project__chevron,
+  .mm-updates .mm-update-openall .mm-i,
+  .mm-updates .mm-update-project__body,
+  .mm-updates .mm-update-composer__body {
+    transition: none;
+  }
+}
+
+.mm-updates .mm-update-lastcheck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+}
+
+.mm-updates .mm-update-lastcheck__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.mm-updates .mm-update-row[hidden],
+.mm-updates .mm-update-group[hidden] {
+  display: none;
+}

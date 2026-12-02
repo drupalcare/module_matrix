@@ -15,25 +15,14 @@ form#system-modules * {
 .block-system::before,
 .block-system .solo-clear::after,
 .block-system .solo-clear::before {
-  content: none !important;
   display: none !important;
+  content: none !important;
 }
 
+/* The rest of the "Adjust layout" row is shared with the report:
+   css/module-matrix.icons.css. */
 form#system-modules .intro-message-class {
-  display: flex;
-  width: 100%;
-  justify-content: start;
   margin: 0;
-  padding: 0;
-  max-height: 58px;
-}
-
-form#system-modules .intro-message-class * {
-  margin: 0;
-  padding: 0;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  text-decoration: none;
 }
 
 form#system-modules .module-matrix-filters {
@@ -42,21 +31,21 @@ form#system-modules .module-matrix-filters {
 
 form#system-modules .module-matrix-list,
 form#system-modules .module-matrix-sidebar {
-  padding: 16px;
   min-width: 0;
+  padding: 16px;
 }
 
-@keyframes fadeSlideUp {
+@keyframes mm-fade-slide-up {
   from {
-    opacity: 0;
     transform: translateY(20px) scale(0.98);
+    opacity: 0;
   }
   to {
-    opacity: 1;
     transform: translateY(0) scale(1);
+    opacity: 1;
   }
 }
 
 form#system-modules .matrix-animate-combined {
-  animation: fadeSlideUp 0.25s ease-out;
+  animation: mm-fade-slide-up 0.25s ease-out;
 }

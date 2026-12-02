@@ -41,7 +41,7 @@ class HookClassResolutionTest extends TestCase {
   /**
    * The number of #[LegacyHook] wrappers that resolve the Hook class.
    */
-  private const EXPECTED_WRAPPERS = 7;
+  private const EXPECTED_WRAPPERS = 15;
 
   /**
    * Procedural module files: the .module, .install and any .inc in the root.

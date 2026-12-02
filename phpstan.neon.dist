@@ -4,7 +4,7 @@
 # the acceptance bar's second measurement was not zero here -- it was NOT TAKEN.
 # A missing config is not a passing one, and the lane's status page said so.
 #
-# Level 6 matches the other analysed projects in this lane. No baseline file is
+# Level 6 matches the other analyzed projects in this lane. No baseline file is
 # generated: a baseline would record today's findings as acceptable and hide the
 # very count this config exists to produce.
 parameters:
@@ -20,6 +20,39 @@ parameters:
     # error and analyses nothing, so without the (?) optional marker the job
     # aborts everywhere the directory is absent, which is everywhere. That is
     # not hypothetical: selectify carried the unguarded form and had never
-    # analysed a single file.
+    # analyzed a single file.
     - vendor/ (?)
     - node_modules/ (?)
+  ignoreErrors:
+    # The constructor reads a missing argument from the container because a
+    # container compiled for release 1.1.1 builds the Hook service with no
+    # arguments until the cache is rebuilt. Remove with the fallback when
+    # support for 1.1.x ends.
+    -
+      message: '#^\\Drupal calls should be avoided in classes, use dependency injection instead$#'
+      path: src/Hook/ModuleMatrixHooks.php
+      count: 9
+    # UpdateManagerInterface gained getAvailable() and calculateProjectData()
+    # in Drupal 11.5; the calls sit in the branch DeprecationHelper takes only
+    # on 11.5 and later. The analysed core is older.
+    -
+      message: '#^Call to an undefined method Drupal\\update\\UpdateManagerInterface::(getAvailable|calculateProjectData)\(\)\.$#'
+      path: src/Hook/ModuleMatrixHooks.php
+      count: 2
+      # Unmatched on core 11.5 and later, which declares both methods.
+      reportUnmatched: false
+    # update_get_available() and update_calculate_project_data() are deprecated
+    # from 11.5. The calls sit in the closure DeprecationHelper runs only below
+    # 11.5, so they are correct there. The analysed core decides whether the
+    # deprecation is reported at all.
+    -
+      identifier: function.deprecated
+      path: src/Hook/ModuleMatrixHooks.php
+      count: 2
+      reportUnmatched: false
+    # Extension::$requires and ::$required_by are set at runtime by the
+    # extension list and not declared on the class.
+    -
+      message: '#^Access to an undefined property Drupal\\Core\\Extension\\Extension::\$(requires|required_by)\.$#'
+      path: tests/src/Kernel/SourceAndDependencyTest.php
+      count: 2

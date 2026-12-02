@@ -1,0 +1,293 @@
+{#
+/**
+ * @file
+ * Module Matrix layout for one project row of the Available updates report.
+ *
+ * Used through the update_project_status__module_matrix theme suggestion.
+ * Prints the same variables as core's update-project-status.html.twig, and
+ * keeps core's status classes. One native details element per project, folded
+ * on load. The summary holds the name, the installed version, the target
+ * version (only when work is needed) and the status as icon and word; it has
+ * no link, because a link inside a summary breaks the toggle. Inside, in this
+ * order: the action band (release to install, its date, Release notes),
+ * then flat facts: Compatibility, Security release, Other releases, Includes
+ * (hidden when the project includes only itself), Project page, Installed
+ * date (development releases only). Nothing inside is folded.
+ *
+ * Available variables (all from core):
+ * - title: The project title.
+ * - url: The project link, if any.
+ * - status: label or reason of the status. Core's icon is not used.
+ * - existing_version: The installed version.
+ * - versions: Render arrays of update_version, each with #version (release
+ *   data: version, date, release_link, core_compatible and
+ *   core_compatibility_message), #title and #attributes. The first one is the
+ *   release to install.
+ * - datestamp: Date of a dev release.
+ * - install_type: "dev" for a development release.
+ * - extras: Extra items, each with label, data and attributes.
+ * - includes: Names of the installed modules and themes of this project.
+ * - disabled: Names of the uninstalled ones, when there are any.
+ * - project: The project data, including its status code and project type.
+ *
+ * Variables from Module Matrix (preprocess):
+ * - mm_bucket: The UpdateStatus bucket of the project's status code.
+ * - mm_kind: The row kind (sec, uns, upd, ok, off, unk) from that bucket and
+ *   the installed state; tiles, rail and row all read the same bucket.
+ *
+ * The Drupal core item alone speaks (1.2.0): a mood face in the summary, and
+ * one speech line under it. The mood follows the
+ * status: up to date is happy, a newer release is alert, a security release,
+ * an unsupported or a revoked release is panic. Not checked has no mood, so
+ * that row stays like every other. The faces are decorative
+ * (aria-hidden); the status word and the versions carry the
+ * meaning. The face files are inlined so their stroke follows the row colour.
+ *
+ * @see template_preprocess_update_project_status()
+ */
+#}
+{% set manager = 'Drupal\\update\\UpdateManagerInterface::' %}
+{% set status_code = project.status %}
+{% set not_installed = project.project_type in ['module-uninstalled', 'theme-uninstalled'] %}
+{# One mapping: UpdateStatus::bucket() and ::kind(), set in the preprocess. #}
+{% set kind = mm_kind %}
+{% set status_icon = {sec: 'security', uns: 'error', upd: 'arrow_circle_up', ok: 'check_circle', off: 'extension_off', unk: 'help'}[kind] %}
+{%
+  set status_classes = [
+    status_code == constant(manager ~ 'NOT_SECURE') ? 'project-update__status--security-error',
+    status_code == constant(manager ~ 'REVOKED') ? 'project-update__status--revoked',
+    status_code == constant(manager ~ 'NOT_SUPPORTED') ? 'project-update__status--not-supported',
+    status_code == constant(manager ~ 'NOT_CURRENT') ? 'project-update__status--not-current',
+    status_code == constant(manager ~ 'CURRENT') ? 'project-update__status--current',
+  ]
+%}
+{%
+  set extra_classes = [
+    status_code == constant(manager ~ 'NOT_SECURE') ? 'project-not-secure',
+    status_code == constant(manager ~ 'REVOKED') ? 'project-revoked',
+    status_code == constant(manager ~ 'NOT_SUPPORTED') ? 'project-not-supported',
+  ]
+%}
+{% if kind == 'off' %}
+  {% set status_word = 'Not installed'|t %}
+{% elseif kind == 'unk' %}
+  {% set status_word = 'Not checked'|t %}
+{% else %}
+  {% set status_word = status.label %}
+{% endif %}
+{# The release to install is the first version line; the rest are sorted. #}
+{% set pick = versions ? (versions|first) : null %}
+{% set pick_release = pick ? pick['#version'] : null %}
+{% set security_lines = [] %}
+{% set other_lines = [] %}
+{% for line in versions %}
+  {% if not loop.first %}
+    {% if 'version-security' in line['#attributes']['class'] %}
+      {% set security_lines = security_lines|merge([line]) %}
+    {% else %}
+      {% set other_lines = other_lines|merge([line]) %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% set show_target = pick and status_code != constant(manager ~ 'CURRENT') %}
+{% set installed_count = includes|length %}
+{% set uninstalled_count = disabled|length %}
+{% set show_includes = installed_count or uninstalled_count %}
+{% if installed_count == 1 and not uninstalled_count and (includes|first) == title %}
+  {% set show_includes = false %}
+{% endif %}
+{# The core item only: the mood, from the same kind the status uses. #}
+{% set is_core = project.name == 'drupal' %}
+{% set mood = is_core ? ({ok: 'happy', upd: 'alert', sec: 'panic', uns: 'panic'}[kind]|default('')) : '' %}
+{% set installed_names = includes|join(', ') %}
+{% set uninstalled_names = disabled|join(', ') %}
+<details class="mm-update-project mm-update-project--{{ kind }}{% if mood %} mm-update-project--core mm-update-project--mood-{{ mood }}{% endif %}" id="mm-update-project-{{ (project.name ?: title)|clean_id }}">
+  <summary class="mm-update-project__summary">
+    <span class="mm-i mm-i--expand_more mm-update-project__chevron" aria-hidden="true"></span>
+    {% if mood %}
+      <span class="mm-update-core__speaker" aria-hidden="true">
+        {{ source('@module_matrix/icons/core-face-' ~ mood ~ '.svg') }}
+      </span>
+    {% endif %}
+    <span class="project-update__title mm-update-project__who">
+      <span class="mm-update-project__name">{{ title }}</span>
+      <span class="mm-update-project__installed">
+        {%- if show_target -%}
+          <span class="mm-update-sr">{{ 'Installed version @installed, update to @target'|t({'@installed': existing_version, '@target': pick_release.version}) }}</span>
+          <span aria-hidden="true">
+            {{- existing_version -}}
+            <span class="mm-update-project__arrow">&rarr;</span>
+            <strong class="mm-update-project__target">{{ pick_release.version }}</strong>
+          </span>
+        {%- else -%}
+          <span class="mm-update-sr">{{ 'Installed version'|t }}</span>
+          {{ existing_version }}
+        {%- endif -%}
+      </span>
+    </span>
+    <span class="project-update__status mm-update-project__status mm-update-project__status--{{ kind }} {{ status_classes|join(' ') }}">
+      <span class="mm-i mm-i--{{ status_icon }}" aria-hidden="true"></span>
+      <span>{{ status_word }}</span>
+    </span>
+    {% if mood %}
+      {# The speech lines; the source strings carry no HTML, versions are placeholders. #}
+      {% set core_line %}
+        {%- if mood == 'happy' -%}
+          {{ 'I am up to date at @installed and feeling great. Nothing to do today.'|t({'@installed': existing_version}) }}
+        {%- elseif status_code == constant(manager ~ 'REVOKED') -%}
+          {{ 'My version @installed was withdrawn by its maintainers. Please move me to a current release now.'|t({'@installed': existing_version}) }}
+        {%- elseif kind == 'uns' -%}
+          {{ 'My version @installed is no longer supported. Please move me to a supported release now.'|t({'@installed': existing_version}) }}
+        {%- elseif pick_release and mood == 'alert' -%}
+          {{ 'Heads up: release @target is ready for me. Please update from @installed when you have a moment.'|t({'@target': pick_release.version, '@installed': existing_version}) }}
+        {%- elseif pick_release -%}
+          {{ 'Please update me now: security release @target is out and I am still on @installed.'|t({'@target': pick_release.version, '@installed': existing_version}) }}
+        {%- endif -%}
+      {% endset %}
+      {% if core_line %}
+        <span class="mm-update-core__say"><span class="mm-update-sr">{{ 'Drupal core says:'|t }}</span> {{ core_line }}</span>
+      {% endif %}
+    {% endif %}
+  </summary>
+
+  <div class="mm-update-project__body">
+    {% if pick %}
+      <div class="mm-update-band mm-update-band--{{ kind }}">
+        <div class="mm-update-band__text">
+          <span class="mm-i mm-i--upgrade mm-update-band__icon" aria-hidden="true"></span>
+          <div>
+            <span class="mm-update-band__label">{{ pick['#title']|render|striptags|trim(':', 'right') }}</span>
+            <span class="mm-update-band__version">{{ pick_release.version }}</span>
+            <span class="mm-update-band__sub">{{ 'Released @date'|t({'@date': pick_release.date|date('j M Y')}) }}</span>
+          </div>
+        </div>
+        {% if pick_release.release_link %}
+          <a href="{{ pick_release.release_link }}" class="mm-update-band__button" aria-label="{{ 'Release notes for @project @version'|t({'@project': title, '@version': pick_release.version}) }}"><span class="mm-i mm-i--open_in_new" aria-hidden="true"></span><span>{{ 'Release notes'|t }}</span></a>
+        {% endif %}
+      </div>
+    {% elseif extras %}
+      <div class="mm-update-band mm-update-band--{{ kind }}">
+        <div class="mm-update-band__text">
+          <span class="mm-i mm-i--{{ status_icon }} mm-update-band__icon" aria-hidden="true"></span>
+          <div>
+            {% for extra in extras %}
+              <span class="mm-update-band__label">{{ extra.label }}</span>
+              <span{{ extra.attributes.addClass('mm-update-band__message', extra_classes) }}>{{ extra.data }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    {% elseif kind == 'ok' %}
+      <div class="mm-update-band mm-update-band--ok">
+        <div class="mm-update-band__text">
+          <span class="mm-i mm-i--check_circle mm-update-band__icon" aria-hidden="true"></span>
+          <div>
+            <span class="mm-update-band__label">{{ 'Installed release is current'|t }}</span>
+            <span class="mm-update-band__version">{{ existing_version }}</span>
+            <span class="mm-update-band__sub">{{ 'No newer release for this site'|t }}</span>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="mm-update-band mm-update-band--{{ kind }}">
+        <div class="mm-update-band__text">
+          <span class="mm-i mm-i--{{ status_icon }} mm-update-band__icon" aria-hidden="true"></span>
+          <div>
+            <span class="mm-update-band__label">{{ status_word }}</span>
+            {% if status.reason %}
+              <span class="mm-update-band__message">{{ status.reason }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {# Core's own manual check route (update.routing.yml), back to the report. #}
+    {% if kind == 'unk' %}
+      <p class="mm-update-checkmanual"><a href="{{ path('update.manual_status', {}, {query: {destination: path('update.status')}}) }}">{{ 'Check manually'|t }}</a></p>
+    {% endif %}
+
+    {% if pick and extras %}
+      <div class="mm-update-extras">
+        {% for extra in extras %}
+          <p{{ extra.attributes.addClass(extra_classes) }}>{{ extra.label }}: {{ extra.data }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <dl class="mm-update-facts">
+      {% if pick_release and pick_release.core_compatibility_message %}
+        <div class="mm-update-fact mm-update-fact--compat">
+          <dt><span class="mm-i mm-i--verified" aria-hidden="true"></span>{{ 'Compatibility'|t }}</dt>
+          <dd>
+            {%- if pick_release.core_compatible -%}
+              {{ 'Compatible.'|t }}
+            {%- else -%}
+              {{ 'Not compatible.'|t }}
+            {%- endif %}
+            {{ pick_release.core_compatibility_message }}
+          </dd>
+        </div>
+      {% endif %}
+      {% if security_lines %}
+        <div class="mm-update-fact mm-update-fact--security">
+          <dt><span class="mm-i mm-i--security" aria-hidden="true"></span>{{ 'Security release'|t }}</dt>
+          <dd>
+            {% for line in security_lines %}
+              <p>{{ line }}</p>
+            {% endfor %}
+          </dd>
+        </div>
+      {% endif %}
+      {% if other_lines %}
+        <div class="mm-update-fact mm-update-fact--releases">
+          <dt><span class="mm-i mm-i--label" aria-hidden="true"></span>{{ 'Other releases'|t }}</dt>
+          <dd>
+            <ul>
+              {% for line in other_lines %}
+                <li>{{ line }}</li>
+              {% endfor %}
+            </ul>
+          </dd>
+        </div>
+      {% endif %}
+      {% if show_includes %}
+        <div class="mm-update-fact mm-update-fact--includes">
+          <dt><span class="mm-i mm-i--extension" aria-hidden="true"></span>{{ 'Includes'|t }}</dt>
+          <dd>
+            {# For a project that is not installed, core lists its uninstalled names in includes. #}
+            {% if installed_count and not_installed %}
+              <p>
+                <strong>{% trans %}Uninstalled ({{ installed_count }}):{% endtrans %}</strong>
+                {{ installed_names }}
+              </p>
+            {% elseif installed_count %}
+              <p>
+                <strong>{% trans %}Installed ({{ installed_count }}):{% endtrans %}</strong>
+                {{ installed_names }}
+              </p>
+            {% endif %}
+            {% if uninstalled_count %}
+              <p>
+                <strong>{% trans %}Uninstalled ({{ uninstalled_count }}):{% endtrans %}</strong>
+                {{ uninstalled_names }}
+              </p>
+            {% endif %}
+          </dd>
+        </div>
+      {% endif %}
+      {% if url %}
+        <div class="mm-update-fact mm-update-fact--page">
+          <dt><span class="mm-i mm-i--link" aria-hidden="true"></span>{{ 'Project page'|t }}</dt>
+          <dd><a href="{{ url }}">{{ url|replace({'https://www.': '', 'https://': ''}) }}</a></dd>
+        </div>
+      {% endif %}
+      {% if install_type == 'dev' and datestamp %}
+        <div class="mm-update-fact mm-update-fact--date">
+          <dt><span class="mm-i mm-i--schedule" aria-hidden="true"></span>{{ 'Installed date'|t }}</dt>
+          <dd>{{ datestamp }}</dd>
+        </div>
+      {% endif %}
+    </dl>
+  </div>
+</details>

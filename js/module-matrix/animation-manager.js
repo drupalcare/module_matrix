@@ -6,15 +6,16 @@
 window.ModuleMatrix = window.ModuleMatrix || {};
 
 window.ModuleMatrix.AnimationManager = {
-
   /**
    * Animate visible modules in the list
    */
   animateVisibleModules(mainList) {
     const { SELECTORS, CLASSES } = window.ModuleMatrix.Constants;
-    const visibleModules = mainList.querySelectorAll(`${SELECTORS.moduleItem}:not(.${CLASSES.hidden})`);
+    const visibleModules = mainList.querySelectorAll(
+      `${SELECTORS.moduleItem}:not(.${CLASSES.hidden})`,
+    );
 
-    visibleModules.forEach(module => {
+    visibleModules.forEach((module) => {
       this.animateModule(module);
     });
   },
@@ -27,9 +28,13 @@ window.ModuleMatrix.AnimationManager = {
 
     module.classList.add(CLASSES.animate);
 
-    module.addEventListener('animationend', () => {
-      module.classList.remove(CLASSES.animate);
-    }, { once: true });
+    module.addEventListener(
+      'animationend',
+      () => {
+        module.classList.remove(CLASSES.animate);
+      },
+      { once: true },
+    );
   },
 
   /**
@@ -37,9 +42,15 @@ window.ModuleMatrix.AnimationManager = {
    */
   initializeDetailsAnimation() {
     const { SELECTORS } = window.ModuleMatrix.Constants;
-    const detailsElements = document.querySelectorAll(SELECTORS.moduleDetails);
+    const found = document.querySelectorAll(SELECTORS.moduleDetails);
+    // refresh() runs this again: wire each panel once, or two click
+    // listeners would open and close it in one click.
+    const detailsElements =
+      typeof window.once === 'function'
+        ? window.once('mm-details', found)
+        : Array.from(found);
 
-    detailsElements.forEach(details => {
+    detailsElements.forEach((details) => {
       this.setupDetailsElement(details);
     });
   },
@@ -58,11 +69,15 @@ window.ModuleMatrix.AnimationManager = {
       this.toggleDetailsElement(details, header, content);
     });
 
-    // A div with role="button" gets no keyboard behaviour from the browser, so
+    // A div with role="button" gets no keyboard behavior from the browser, so
     // Enter and Space have to be handled here or the panel is mouse-only.
     // preventDefault on Space stops the page scrolling instead of opening.
     header.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+      if (
+        event.key === 'Enter' ||
+        event.key === ' ' ||
+        event.key === 'Spacebar'
+      ) {
         event.preventDefault();
         this.toggleDetailsElement(details, header, content);
       }
@@ -89,7 +104,7 @@ window.ModuleMatrix.AnimationManager = {
    * Expand details content with smooth animation
    */
   expandDetails(content) {
-    content.style.height = content.scrollHeight + 'px';
+    content.style.height = `${content.scrollHeight}px`;
 
     content.addEventListener('transitionend', function onExpand() {
       content.style.height = 'auto';
@@ -101,7 +116,7 @@ window.ModuleMatrix.AnimationManager = {
    * Collapse details content with smooth animation
    */
   collapseDetails(content) {
-    content.style.height = content.scrollHeight + 'px';
+    content.style.height = `${content.scrollHeight}px`;
 
     requestAnimationFrame(() => {
       content.style.height = '0px';
@@ -116,8 +131,9 @@ window.ModuleMatrix.AnimationManager = {
     const modules = mainList.querySelectorAll(SELECTORS.moduleItem);
 
     // Add transition class to all modules
-    modules.forEach(module => {
-      module.style.transition = 'opacity 0.2s ease-in-out, transform 0.2s ease-in-out';
+    modules.forEach((module) => {
+      module.style.transition =
+        'opacity 0.2s ease-in-out, transform 0.2s ease-in-out';
     });
 
     // Execute callback after brief delay
@@ -126,7 +142,7 @@ window.ModuleMatrix.AnimationManager = {
 
       // Remove transition after animation
       setTimeout(() => {
-        modules.forEach(module => {
+        modules.forEach((module) => {
           module.style.transition = '';
         });
       }, 200);
@@ -139,7 +155,7 @@ window.ModuleMatrix.AnimationManager = {
   fadeIn(elements, duration = 300) {
     const elementsArray = Array.isArray(elements) ? elements : [elements];
 
-    elementsArray.forEach(element => {
+    elementsArray.forEach((element) => {
       element.style.opacity = '0';
       element.style.transition = `opacity ${duration}ms ease-in-out`;
 
@@ -159,7 +175,7 @@ window.ModuleMatrix.AnimationManager = {
   fadeOut(elements, duration = 300) {
     const elementsArray = Array.isArray(elements) ? elements : [elements];
 
-    return new Promise(resolve => {
+    return new Promise((resolve) => {
       elementsArray.forEach((element, index) => {
         element.style.transition = `opacity ${duration}ms ease-in-out`;
         element.style.opacity = '0';
@@ -183,7 +199,7 @@ window.ModuleMatrix.AnimationManager = {
     element.style.transition = `height ${duration}ms ease-in-out`;
 
     requestAnimationFrame(() => {
-      element.style.height = element.scrollHeight + 'px';
+      element.style.height = `${element.scrollHeight}px`;
     });
 
     setTimeout(() => {
@@ -197,7 +213,7 @@ window.ModuleMatrix.AnimationManager = {
    * Slide up animation
    */
   slideUp(element, duration = 300) {
-    element.style.height = element.offsetHeight + 'px';
+    element.style.height = `${element.offsetHeight}px`;
     element.style.overflow = 'hidden';
     element.style.transition = `height ${duration}ms ease-in-out`;
 
@@ -229,7 +245,10 @@ window.ModuleMatrix.AnimationManager = {
    */
   supportsAnimations() {
     const testElement = document.createElement('div');
-    return 'animationName' in testElement.style || 'webkitAnimationName' in testElement.style;
+    return (
+      'animationName' in testElement.style ||
+      'webkitAnimationName' in testElement.style
+    );
   },
 
   /**
@@ -245,5 +264,5 @@ window.ModuleMatrix.AnimationManager = {
       }
     `;
     document.head.appendChild(style);
-  }
+  },
 };

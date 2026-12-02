@@ -11,16 +11,21 @@
  * focus). Green means on, red means a problem, amber needs attention.
  * --accent-color must equal the light value for "coral" in
  * ModuleMatrixSettingsForm::ACCENTS.
+ * The same tokens also scope to .mm-updates, the wrapper of the Available
+ * updates report and the Update Status settings page, so those pages inherit
+ * Style Mode and Accent Color from this one file.
  */
 form#system-modules,
 form#system-modules *,
 form#system-modules-uninstall,
-form#system-modules-uninstall * {
+form#system-modules-uninstall *,
+.mm-updates,
+.mm-updates * {
   --accent-color: #a8473f;
-  --on-accent: #ffffff;
+  --on-accent: #fff;
   --border-color: #e3e6ea;
   --background-color: #f4f5f7;
-  --input-bg: #ffffff;
+  --input-bg: #fff;
   --text-color: #1b1f24;
   --muted-color: #5a636d;
   --ctl-color: #7d8690;
@@ -33,14 +38,16 @@ form#system-modules-uninstall * {
   --button-bg: var(--accent-color);
   --button-color: var(--on-accent);
   --button-color-hover: var(--on-accent);
-  --details-bg: #ffffff;
+  --details-bg: #fff;
   --filter-bg: #eef0f2;
-  --package-bg: #ffffff;
+  --package-bg: #fff;
   --package-color: var(--text-color);
   --package-bg-hover: #fbeeec;
   --icon-color-open: var(--link-color);
-  --main-shadow: 0 1px 2px rgba(27, 31, 36, 0.05), 0 4px 12px rgba(27, 31, 36, 0.04);
-  --focus-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color) 22%, transparent);
+  --main-shadow:
+    0 1px 2px rgb(27, 31, 36, 0.05), 0 4px 12px rgb(27, 31, 36, 0.04);
+  --focus-shadow: 0 0 0 4px
+    color-mix(in sRGB, var(--accent-color) 22%, transparent);
   --checkbox-focus-outline: var(--accent-color);
   --checkbox-border: var(--ctl-color);
   --checkbox-bg: var(--details-bg);

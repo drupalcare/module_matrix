@@ -79,7 +79,12 @@
      data-package="{{ module_package }}"
      data-project="{{ module_project }}"
      data-name="{{ module_name }}"
-     data-status="{{ module.status ? 1 : 0 }}"
+     data-status="{{ module.unavailable ? 'unavailable' : (module.status ? 1 : 0) }}"
+     data-source="{{ module.source }}"
+     data-update="{{ module.update }}"
+     data-not-required="{{ module.not_required ? 1 : 0 }}"
+     data-requires="{{ module.requires_names }}"
+     data-required-by="{{ module.required_by_names }}"
      data-date="{{ module_mtime }}"
      data-stability="{{ module_stability }}"
      data-version="{{ module_version }}"
@@ -177,7 +182,7 @@
           {% set show_status = visibility.module_status %}
           {% set show_stability = visibility.module_stability and module_stability %}
           {% set show_chips = show_status or show_stability %}
-          {% set show_facts = (visibility.module_project and module_project) or (visibility.module_version and module_version) or (visibility.module_mtime and module_mtime) or (visibility.module_lifecycle and module_lifecycle) or (visibility.module_machine_name and module_machine_name) or (visibility.module_subpath and module_subpath) %}
+          {% set show_facts = (visibility.module_project and module_project) or (visibility.module_schema_version and module.schema_version is defined and module.schema_version is not null) or (visibility.module_version and module_version) or (visibility.module_mtime and module_mtime) or (visibility.module_lifecycle and module_lifecycle) or (visibility.module_machine_name and module_machine_name) or (visibility.module_subpath and module_subpath) %}
           {% set show_deps = (visibility.module_requires and module.requires) or (visibility.module_required_by and module.required_by) %}
           {% set show_admin_links = visibility.module_links and module.links and (module.links['help'] is defined or module.links['permissions'] is defined or module.links['configure'] is defined) %}
           {% set show_links = show_admin_links or (visibility.module_issue_link and module.issue_link) or (visibility.module_usage_link and module.usage_link) %}
@@ -232,6 +237,13 @@
                 </div>
                 {% endif %}
 
+                {% if visibility.module_schema_version and module.schema_version is defined and module.schema_version is not null %}
+                <div class="mm-fact admin-requirements schema-version">
+                  <dt><span class="mm-i mm-i--code" aria-hidden="true"></span>{{ 'Schema version'|t }}</dt>
+                  <dd class="details-option mm-mono">{{ module.schema_version }}</dd>
+                </div>
+                {% endif %}
+
                 {% if visibility.module_machine_name and module_machine_name %}
                 <div class="mm-fact admin-requirements machine-name">
                   <dt><span class="mm-i mm-i--code" aria-hidden="true"></span>{{ 'Machine name'|t }}</dt>
@@ -257,6 +269,9 @@
                 <div class="mm-dep admin-requirements requires">
                   <div class="mm-label"><span class="mm-i mm-i--link" aria-hidden="true"></span>{{ 'Requires'|t }}</div>
                   <div class="details-option">{{ module.requires }}</div>
+                  {% if module.missing_links is not empty %}
+                  <div class="details-option mm-missing-links">{{ 'Find on drupal.org:'|t }} {{ module.missing_links }}</div>
+                  {% endif %}
                 </div>
                 {% endif %}
 

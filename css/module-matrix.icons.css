@@ -1,14 +1,14 @@
 /**
  * @file
- * The one icon map for both pages (Install and Uninstall).
+ * The one icon map for all four pages (Extend, Uninstall and the Update pages).
  *
- * Decorative Material Symbols (Apache-2.0) drawn as masks, so the colour is
- * the text colour. A template or script writes
+ * Decorative Material Symbols (Apache-2.0) drawn as masks, so the color is
+ * the text color. A template or script writes
  * <span class="mm-i mm-i--NAME" aria-hidden="true"></span>; the file for NAME
  * lives in ../icons/. Loaded in every style mode, including "None".
  */
 
-:is(form#system-modules, form#system-modules-uninstall) .mm-i {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i {
   display: inline-block;
   flex: none;
   inline-size: 1em;
@@ -18,47 +18,163 @@
   mask: var(--mm-icon) center / contain no-repeat;
 }
 
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--autorenew { --mm-icon: url(../icons/autorenew.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--bar_chart { --mm-icon: url(../icons/bar_chart.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--bug_report { --mm-icon: url(../icons/bug_report.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--check_circle { --mm-icon: url(../icons/check_circle.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--code { --mm-icon: url(../icons/code.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--expand_more { --mm-icon: url(../icons/expand_more.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--extension_off { --mm-icon: url(../icons/extension-off.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--folder { --mm-icon: url(../icons/folder.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--folder_open { --mm-icon: url(../icons/folder_open.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--help { --mm-icon: url(../icons/help.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--info { --mm-icon: url(../icons/info.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--inbox { --mm-icon: url(../icons/inbox.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--label { --mm-icon: url(../icons/label.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--link { --mm-icon: url(../icons/link.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--link_off { --mm-icon: url(../icons/link_off.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--lock { --mm-icon: url(../icons/lock.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--open_in_new { --mm-icon: url(../icons/open_in_new.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--schedule { --mm-icon: url(../icons/schedule.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--search { --mm-icon: url(../icons/search.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--settings { --mm-icon: url(../icons/settings.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--tune { --mm-icon: url(../icons/tune.svg); }
-:is(form#system-modules, form#system-modules-uninstall) .mm-i--verified { --mm-icon: url(../icons/verified.svg); }
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--arrow_circle_up {
+  --mm-icon: url(../icons/arrow_circle_up.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--autorenew {
+  --mm-icon: url(../icons/autorenew.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--bar_chart {
+  --mm-icon: url(../icons/bar_chart.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--bug_report {
+  --mm-icon: url(../icons/bug_report.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--check_circle {
+  --mm-icon: url(../icons/check_circle.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--code {
+  --mm-icon: url(../icons/code.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--error {
+  --mm-icon: url(../icons/error.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--expand_more {
+  --mm-icon: url(../icons/expand_more.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--extension {
+  --mm-icon: url(../icons/extension.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--extension_off {
+  --mm-icon: url(../icons/extension-off.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--filter_list {
+  --mm-icon: url(../icons/filter_list.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--folder {
+  --mm-icon: url(../icons/folder.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--folder_open {
+  --mm-icon: url(../icons/folder_open.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--help {
+  --mm-icon: url(../icons/help.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--inbox {
+  --mm-icon: url(../icons/inbox.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--info {
+  --mm-icon: url(../icons/info.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--label {
+  --mm-icon: url(../icons/label.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--link {
+  --mm-icon: url(../icons/link.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--link_off {
+  --mm-icon: url(../icons/link_off.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--lock {
+  --mm-icon: url(../icons/lock.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--mail {
+  --mm-icon: url(../icons/mail.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--open_in_new {
+  --mm-icon: url(../icons/open_in_new.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--schedule {
+  --mm-icon: url(../icons/schedule.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--search {
+  --mm-icon: url(../icons/search.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--security {
+  --mm-icon: url(../icons/security.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--settings {
+  --mm-icon: url(../icons/settings.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--tune {
+  --mm-icon: url(../icons/tune.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--upgrade {
+  --mm-icon: url(../icons/upgrade.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--verified {
+  --mm-icon: url(../icons/verified.svg);
+}
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  .mm-i--warning {
+  --mm-icon: url(../icons/warning.svg);
+}
 
 /* Mask icons paint with background-color, which High Contrast mode would
-   reset; keep them visible in the system text colour. */
+   reset; keep them visible in the system text color. */
 @media (forced-colors: active) {
-  :is(form#system-modules, form#system-modules-uninstall) .mm-i {
+  :is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i {
     forced-color-adjust: none;
     background-color: CanvasText;
   }
 }
 
-/* On the Extend page the Module Matrix logo leads the "Adjust layout and
-   options" row, in place of the tune glyph. */
-form#system-modules .intro-message-class p {
+/* On the Extend page and the Available updates report the Module Matrix logo
+   leads the "Adjust layout and options" row, in place of the tune glyph. */
+/* "Adjust layout and options": one row, one font, on the Extend page and the
+   Available updates report. This file is the one both pages load. */
+:is(form#system-modules, .mm-updates--report) .intro-message-class {
+  display: flex;
+  justify-content: start;
+  width: 100%;
+  max-height: 58px;
+  padding: 0;
+}
+
+:is(form#system-modules, .mm-updates--report) .intro-message-class * {
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+:is(form#system-modules, .mm-updates--report) .intro-message-class p {
   display: flex;
   align-items: center;
   gap: 0.625rem;
 }
 
-form#system-modules .intro-message-class .mm-i--tune {
+:is(form#system-modules, .mm-updates--report) .intro-message-class .mm-i--tune {
   inline-size: 2rem;
   block-size: 2rem;
   background: url(../images/logo.svg) center / contain no-repeat;
@@ -66,10 +182,10 @@ form#system-modules .intro-message-class .mm-i--tune {
   mask: none;
 }
 
-/* High Contrast mode: the logo is an image, not a mask; keep its own colours
+/* High Contrast mode: the logo is an image, not a mask; keep its own colors
    instead of the solid CanvasText fill the glyphs get. */
 @media (forced-colors: active) {
-  form#system-modules .intro-message-class .mm-i--tune {
+  :is(form#system-modules, .mm-updates--report) .intro-message-class .mm-i--tune {
     background-color: transparent;
   }
 }

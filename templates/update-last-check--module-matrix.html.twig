@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Module Matrix layout for the "Last checked" line of the Available updates
+ * report.
+ *
+ * Used through the update_last_check__module_matrix theme suggestion. Prints
+ * the same variables as core's update-last-check.html.twig; the link is
+ * core's "Check manually" link, unchanged.
+ *
+ * Available variables (all from core):
+ * - last: The timestamp of the last check, or empty when never checked.
+ * - time: The time since the last check, formatted.
+ * - link: The "Check manually" link.
+ *
+ * @see template_preprocess_update_last_check()
+ */
+#}
+<p class="mm-update-lastcheck">
+  <span class="mm-i mm-i--schedule" aria-hidden="true"></span>
+  <span class="mm-update-lastcheck__text">
+    {% if last %}
+      {{ 'Last checked: @time ago'|t({'@time': time}) }}
+    {% else %}
+      {{ 'Last checked: never'|t }}
+    {% endif %}
+  </span>
+  <span class="mm-update-lastcheck__link">
+    <span class="mm-i mm-i--autorenew" aria-hidden="true"></span>{{ link }}
+  </span>
+</p>

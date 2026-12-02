@@ -6,18 +6,29 @@
 window.ModuleMatrix = window.ModuleMatrix || {};
 
 window.ModuleMatrix.DataManager = {
-
   /**
    * Initialize module data from unified wrapper
    */
   initializeModuleData(wrapper) {
-    const { SELECTORS, DEFAULTS, DATA_STRUCTURE } = window.ModuleMatrix.Constants;
-    const data = { ...DATA_STRUCTURE };
+    const { SELECTORS, DEFAULTS, DATA_STRUCTURE } =
+      window.ModuleMatrix.Constants;
+    // A fresh object per run: a spread copy would share the nested counts
+    // and the modules array with DATA_STRUCTURE, so refresh() would add
+    // every module a second time.
+    const data = {
+      ...DATA_STRUCTURE,
+      packageCounts: {},
+      packageDisabledCounts: {},
+      packageEnabledCounts: {},
+      modules: [],
+    };
 
     const moduleList = wrapper.querySelector(SELECTORS.listSelector);
     if (!moduleList) return data;
 
-    const moduleItems = Array.from(moduleList.querySelectorAll(SELECTORS.moduleItem));
+    const moduleItems = Array.from(
+      moduleList.querySelectorAll(SELECTORS.moduleItem),
+    );
 
     moduleItems.forEach((item) => {
       this.processModuleItem(item, data);
@@ -36,7 +47,8 @@ window.ModuleMatrix.DataManager = {
     if (!namePackage) return;
 
     const moduleInfo = this.extractModuleInfo(namePackage);
-    const isEnabled = parseInt(moduleInfo.status) === DEFAULTS.enabledStatus;
+    const isEnabled =
+      parseInt(moduleInfo.status, 10) === DEFAULTS.enabledStatus;
 
     this.updateModuleCounts(data, moduleInfo.packageName, isEnabled);
     this.addModuleToCollection(data, item, moduleInfo);
@@ -54,7 +66,7 @@ window.ModuleMatrix.DataManager = {
       status: namePackage.dataset.status || '',
       date: namePackage.dataset.date || '',
       stability: namePackage.dataset.stability || '',
-      lifecycle: namePackage.dataset.lifecycle || ''
+      lifecycle: namePackage.dataset.lifecycle || '',
     };
   },
 
@@ -63,14 +75,17 @@ window.ModuleMatrix.DataManager = {
    */
   updateModuleCounts(data, packageName, isEnabled) {
     data.totalModules++;
-    data.packageCounts[packageName] = (data.packageCounts[packageName] || 0) + 1;
+    data.packageCounts[packageName] =
+      (data.packageCounts[packageName] || 0) + 1;
 
     if (isEnabled) {
       data.totalEnabled++;
-      data.packageEnabledCounts[packageName] = (data.packageEnabledCounts[packageName] || 0) + 1;
+      data.packageEnabledCounts[packageName] =
+        (data.packageEnabledCounts[packageName] || 0) + 1;
     } else {
       data.totalDisabled++;
-      data.packageDisabledCounts[packageName] = (data.packageDisabledCounts[packageName] || 0) + 1;
+      data.packageDisabledCounts[packageName] =
+        (data.packageDisabledCounts[packageName] || 0) + 1;
     }
   },
 
@@ -84,7 +99,7 @@ window.ModuleMatrix.DataManager = {
       name: moduleInfo.name,
       date: moduleInfo.date,
       stability: moduleInfo.stability,
-      lifecycle: moduleInfo.lifecycle
+      lifecycle: moduleInfo.lifecycle,
     };
 
     data.modules.push(moduleData);
@@ -99,7 +114,7 @@ window.ModuleMatrix.DataManager = {
     return {
       totalModules: Utils.calculateTotal(data.packageCounts),
       totalEnabled: Utils.calculateTotal(data.packageEnabledCounts),
-      totalDisabled: Utils.calculateTotal(data.packageDisabledCounts)
+      totalDisabled: Utils.calculateTotal(data.packageDisabledCounts),
     };
   },
 
@@ -110,7 +125,7 @@ window.ModuleMatrix.DataManager = {
     return {
       total: data.packageCounts[packageName] || 0,
       enabled: data.packageEnabledCounts[packageName] || 0,
-      disabled: data.packageDisabledCounts[packageName] || 0
+      disabled: data.packageDisabledCounts[packageName] || 0,
     };
   },
 
@@ -124,7 +139,7 @@ window.ModuleMatrix.DataManager = {
       return data.modules;
     }
 
-    return data.modules.filter(module => module.packageName === packageName);
+    return data.modules.filter((module) => module.packageName === packageName);
   },
 
   /**
@@ -139,6 +154,6 @@ window.ModuleMatrix.DataManager = {
    */
   validateData(data) {
     const requiredKeys = ['totalModules', 'packageCounts', 'modules'];
-    return requiredKeys.every(key => data.hasOwnProperty(key));
-  }
+    return requiredKeys.every((key) => data.hasOwnProperty(key));
+  },
 };

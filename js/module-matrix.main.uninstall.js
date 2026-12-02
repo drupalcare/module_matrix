@@ -11,8 +11,6 @@
  */
 
 ((Drupal, once) => {
-  'use strict';
-
   const FORM = 'form#system-modules-uninstall';
 
   Drupal.behaviors.moduleMatrixUninstallFilter = {
@@ -25,22 +23,30 @@
         const searchInput = form.querySelector('#edit-text');
         const sidebar = form.querySelector('.module-matrix-sidebar');
         const rows = Array.from(
-          list.querySelectorAll('.module-matrix-list-inner:not(.empty-message)'),
+          list.querySelectorAll(
+            '.module-matrix-list-inner:not(.empty-message)',
+          ),
         );
         let activePackage = 'all';
 
         // Sort modules alphabetically on page load.
         const nameOf = (row) =>
-          (row.querySelector('.module-name')?.textContent || '').trim().toLowerCase();
+          (row.querySelector('.module-name')?.textContent || '')
+            .trim()
+            .toLowerCase();
         rows.sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
         rows.forEach((row) => list.appendChild(row));
 
         // A row shows when it matches both the search text and the package.
         const applyFilters = () => {
-          const searchText = searchInput ? searchInput.value.trim().toLowerCase() : '';
+          const searchText = searchInput
+            ? searchInput.value.trim().toLowerCase()
+            : '';
           rows.forEach((row) => {
-            const inPackage = activePackage === 'all' || row.dataset.package === activePackage;
-            const matches = !searchText || row.textContent.toLowerCase().includes(searchText);
+            const inPackage =
+              activePackage === 'all' || row.dataset.package === activePackage;
+            const matches =
+              !searchText || row.textContent.toLowerCase().includes(searchText);
             row.style.display = inPackage && matches ? '' : 'none';
           });
         };
@@ -62,8 +68,7 @@
               item.classList.toggle('active', isActive);
               if (isActive) {
                 item.setAttribute('aria-current', 'true');
-              }
-              else {
+              } else {
                 item.removeAttribute('aria-current');
               }
             });
@@ -76,8 +81,14 @@
 
   Drupal.behaviors.moduleMatrixUninstallAccordion = {
     attach(context) {
-      once('mm-uninstall-acc', `${FORM} .matrix-details-header`, context).forEach((header) => {
-        const panel = document.getElementById(header.getAttribute('aria-controls'));
+      once(
+        'mm-uninstall-acc',
+        `${FORM} .matrix-details-header`,
+        context,
+      ).forEach((header) => {
+        const panel = document.getElementById(
+          header.getAttribute('aria-controls'),
+        );
         if (!panel) {
           return;
         }

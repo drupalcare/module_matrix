@@ -16,8 +16,8 @@ form#system-modules-uninstall * {
 .block-system::before,
 .block-system .solo-clear::after,
 .block-system .solo-clear::before {
-  content: none !important;
   display: none !important;
+  content: none !important;
 }
 
 form#system-modules-uninstall .module-matrix-wrapper.uninstall {
@@ -51,43 +51,42 @@ form#system-modules-uninstall .module-matrix-list-inner > * {
 /* Checkbox and name section */
 form#system-modules-uninstall .module-matrix-list .name-package {
   display: flex;
-  align-items: center;
   flex: 1;
+  align-items: center;
   padding: 12px;
   gap: 6px;
 }
 
 /* Name formatting */
 form#system-modules-uninstall .module-matrix-list .name {
-  font-weight: normal;
   font-size: 1rem;
+  font-weight: normal;
 }
 
 /* Module description on the right */
 form#system-modules-uninstall .module-matrix-item-details {
   flex: 2;
-  font-size: 0.875rem;
   padding: 12px;
+  font-size: 0.875rem;
 }
 
 /* Empty message styling */
 form#system-modules-uninstall .empty-message {
+  padding: 16px;
   text-align: center;
   font-style: italic;
-  padding: 16px;
 }
 
 form#system-modules-uninstall .name-package .checkbox * {
   margin: 0;
 }
 
-@media (max-width:768px) {
+@media (max-width: 768px) {
   form#system-modules-uninstall .module-matrix-list-inner {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
-
 }
 
 /**

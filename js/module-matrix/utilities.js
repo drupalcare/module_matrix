@@ -6,7 +6,6 @@
 window.ModuleMatrix = window.ModuleMatrix || {};
 
 window.ModuleMatrix.Utils = {
-
   /**
    * Get current filter query from input
    */
@@ -27,9 +26,12 @@ window.ModuleMatrix.Utils = {
    * Sort modules alphabetically by name
    */
   sortModulesByName(modules) {
+    const { namePackage } = window.ModuleMatrix.Constants.SELECTORS;
     return modules.sort((a, b) => {
-      const nameA = a.querySelector('.name-package')?.dataset.name?.toLowerCase() || '';
-      const nameB = b.querySelector('.name-package')?.dataset.name?.toLowerCase() || '';
+      const nameA =
+        a.querySelector(namePackage)?.dataset.name?.toLowerCase() || '';
+      const nameB =
+        b.querySelector(namePackage)?.dataset.name?.toLowerCase() || '';
       return nameA.localeCompare(nameB);
     });
   },
@@ -38,9 +40,12 @@ window.ModuleMatrix.Utils = {
    * Sort module data objects alphabetically
    */
   sortModuleDataByName(moduleDataArray) {
+    const { namePackage } = window.ModuleMatrix.Constants.SELECTORS;
     return moduleDataArray.sort((a, b) => {
-      const nameA = a.element.querySelector('.name-package')?.dataset.name?.toLowerCase() || '';
-      const nameB = b.element.querySelector('.name-package')?.dataset.name?.toLowerCase() || '';
+      const nameA =
+        a.element.querySelector(namePackage)?.dataset.name?.toLowerCase() || '';
+      const nameB =
+        b.element.querySelector(namePackage)?.dataset.name?.toLowerCase() || '';
       return nameA.localeCompare(nameB);
     });
   },
@@ -80,7 +85,11 @@ window.ModuleMatrix.Utils = {
     if (!source || !target) return;
 
     Array.from(source.querySelectorAll(selector)).forEach((element) => {
-      if (!target.querySelector(`[data-package="${element.dataset.package}"]`)) {
+      if (
+        !target.querySelector(
+          `[data-package="${CSS.escape(element.dataset.package)}"]`,
+        )
+      ) {
         target.appendChild(element);
       }
     });
@@ -99,7 +108,7 @@ window.ModuleMatrix.Utils = {
    * Check if element matches multiple filter criteria
    */
   matchesAllFilters(tests) {
-    return tests.every(test => test === true);
+    return tests.every((test) => test === true);
   },
 
   /**
@@ -121,7 +130,9 @@ window.ModuleMatrix.Utils = {
    * Get module details from DOM element
    */
   getModuleDetails(moduleElement) {
-    const namePackage = moduleElement.querySelector('.name-package');
+    const namePackage = moduleElement.querySelector(
+      window.ModuleMatrix.Constants.SELECTORS.namePackage,
+    );
     if (!namePackage) return null;
 
     return {
@@ -131,7 +142,7 @@ window.ModuleMatrix.Utils = {
       status: namePackage.dataset.status || '',
       lifecycle: namePackage.dataset.lifecycle || '',
       stability: namePackage.dataset.stability || '',
-      date: namePackage.dataset.date || ''
+      date: namePackage.dataset.date || '',
     };
   },
 
@@ -156,5 +167,5 @@ window.ModuleMatrix.Utils = {
   updateActiveState(element, isActive) {
     const { CLASSES } = window.ModuleMatrix.Constants;
     element.classList.toggle(CLASSES.active, isActive);
-  }
+  },
 };

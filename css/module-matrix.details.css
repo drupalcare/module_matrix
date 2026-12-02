@@ -12,9 +12,9 @@ form#system-modules .module-matrix-list-inner a {
 }
 
 form#system-modules .module-matrix-list .module-matrix-item-details {
+  overflow: hidden;
   font-size: 0.875rem;
   line-height: 1.4;
-  overflow: hidden;
 }
 
 form#system-modules .module-matrix-list .admin-requirements,
@@ -61,13 +61,13 @@ form#system-modules .module-matrix-list .mm-fact dt,
 form#system-modules .module-matrix-list .mm-dep .mm-label {
   display: flex;
   align-items: center;
-  gap: 0.375rem;
   margin: 0;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
   line-height: 1rem;
-  text-transform: uppercase;
+  gap: 0.375rem;
 }
 
 form#system-modules .module-matrix-list .mm-fact dd {
@@ -80,11 +80,11 @@ form#system-modules .module-matrix-list .mm-fact dd {
 
 /* Machine names and paths: monospace, break only at the <wbr> after a slash. */
 form#system-modules .module-matrix-list .mm-mono {
+  word-break: normal;
+  hyphens: manual;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.75rem;
   overflow-wrap: normal;
-  word-break: normal;
-  hyphens: manual;
 }
 
 form#system-modules .module-matrix-list .mm-dep {
@@ -125,16 +125,16 @@ form#system-modules .module-matrix-list .mm-link .mm-i {
 form#system-modules .module-matrix-list .mm-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
   box-sizing: border-box;
-  min-block-size: 1.375rem;
   padding: 0 0.5rem;
+  white-space: nowrap;
   border: 1px solid currentColor;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
-  white-space: nowrap;
+  gap: 0.25rem;
+  min-block-size: 1.375rem;
 }
 
 form#system-modules .module-matrix-list .mm-chip .mm-i {
@@ -160,7 +160,9 @@ form#system-modules .module-matrix-list .module-matrix-item-details.count-1 {
 }
 
 form#system-modules .module-matrix-list .compact-top,
-form#system-modules .module-matrix-list .name-package:not(.compact .name-package) {
+form#system-modules
+  .module-matrix-list
+  .name-package:not(.compact .name-package) {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
@@ -173,22 +175,32 @@ form#system-modules .module-matrix-wrapper.right .compact-top {
   flex-direction: row-reverse;
 }
 
-form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list .name-package:not(.compact .name-package) {
+form#system-modules
+  .module-matrix-wrapper.grid-layout
+  .module-matrix-list
+  .name-package:not(.compact .name-package) {
   align-items: center;
 }
 
 form#system-modules .module-matrix-list .compact-top > *,
-form#system-modules .module-matrix-list .name-package > *:not(.compact .name-package > *) {
+form#system-modules
+  .module-matrix-list
+  .name-package
+  > *:not(.compact .name-package > *) {
   display: flex;
   align-items: center;
 }
 
-form#system-modules .module-matrix-list .name-package:not(.compact .name-package) {
+form#system-modules
+  .module-matrix-list
+  .name-package:not(.compact .name-package) {
   flex-direction: row;
   flex-wrap: nowrap;
 }
 
-form#system-modules .module-matrix-wrapper.right .name-package:not(.compact .name-package) {
+form#system-modules
+  .module-matrix-wrapper.right
+  .name-package:not(.compact .name-package) {
   flex-direction: row-reverse;
 }
 
@@ -203,9 +215,9 @@ form#system-modules .module-matrix-list .name-package .checkbox {
 form#system-modules .compact .module-matrix-list .compact-bottom {
   display: flex;
   flex-wrap: wrap;
+  margin-top: 12px;
   font-size: 0.875rem;
   line-height: 1.4;
-  margin-top: 12px;
   gap: 8px;
 }
 
@@ -216,33 +228,38 @@ form#system-modules .compact .module-matrix-list .compact-bottom > * {
   gap: 4px;
 }
 
-form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-content {
+form#system-modules
+  .module-matrix-list
+  .module-matrix-item-details
+  .matrix-details-content {
   display: block;
-  font-size: 0.875rem;
-  line-height: 1.4;
   overflow: hidden;
   height: 0;
-  opacity: 0;
   padding: 0;
-  transition: height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+  transition:
+    height 0.3s ease,
+    opacity 0.3s ease,
+    padding 0.3s ease;
+  opacity: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
 form#system-modules .module-matrix-list .name-package .package {
+  margin-left: auto;
   font-size: 0.875rem;
   line-height: 1.4;
-  margin-left: auto;
 }
 
 form#system-modules .module-matrix-wrapper.right .name-package .package {
-  margin-left: 0;
   margin-right: auto;
+  margin-left: 0;
 }
 
 form#system-modules .module-matrix-list .name-package .name {
-  font-weight: normal;
   font-size: 0.875rem;
-  line-height: 1.4;
   font-weight: normal;
+  line-height: 1.4;
 }
 
 form#system-modules .module-matrix-list .name-package a.name {
@@ -252,8 +269,8 @@ form#system-modules .module-matrix-list .name-package a.name {
 
 form#system-modules .module-matrix-list .name-package .state-indicator {
   margin-right: 5px;
-  font-weight: bold;
   color: inherit;
+  font-weight: bold;
 }
 
 form#system-modules .module-matrix-list .name-package .checkbox .form-item {
@@ -261,8 +278,8 @@ form#system-modules .module-matrix-list .name-package .checkbox .form-item {
 }
 
 form#system-modules .matrix-details-content {
-  height: 0;
   overflow: hidden;
+  height: 0;
   transition: height 0.3s ease;
 }
 
@@ -271,30 +288,43 @@ form#system-modules .module-matrix-item-description {
   line-height: 1.4;
 }
 
-form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list-inner:not(.module-matrix-wrapper.compact .module-matrix-list-inner) {
+form#system-modules
+  .module-matrix-wrapper.grid-layout
+  .module-matrix-list-inner:not(
+    .module-matrix-wrapper.compact .module-matrix-list-inner
+  ) {
   gap: 12px;
 }
 
-form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-header {
-  min-width: 0;
-  font-size: 0.875rem;
-  line-height: 1.4;
+form#system-modules
+  .module-matrix-list
+  .module-matrix-item-details
+  .matrix-details-header {
   display: flex;
+  flex-direction: row;
   align-items: start;
   justify-content: space-between;
-  gap: 8px;
+  min-width: 0;
   cursor: pointer;
-  flex-direction: row;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  gap: 8px;
 }
 
-form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-header-icon {
+form#system-modules
+  .module-matrix-list
+  .module-matrix-item-details
+  .matrix-details-header-icon {
+  margin-top: 4px;
   transition: transform 0.3s ease-in-out;
   font-size: 1.75rem;
   line-height: 14px;
-  margin-top: 4px;
 }
 
-form#system-modules .module-matrix-wrapper.right .module-matrix-list .matrix-details-header {
+form#system-modules
+  .module-matrix-wrapper.right
+  .module-matrix-list
+  .matrix-details-header {
   flex-direction: row-reverse;
   text-align: right;
 }
@@ -302,31 +332,49 @@ form#system-modules .module-matrix-wrapper.right .module-matrix-list .matrix-det
 /* The header owns its focus ring. Claro's global :focus ring was clipped by
    the overflow of the details block (a green line under the header), so the
    ring is drawn inside the header's own box where nothing can clip it. */
-form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-header:focus {
+form#system-modules
+  .module-matrix-list
+  .module-matrix-item-details
+  .matrix-details-header:focus {
   outline: 0;
   box-shadow: none;
 }
 
-form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-header:focus-visible {
+form#system-modules
+  .module-matrix-list
+  .module-matrix-item-details
+  .matrix-details-header:focus-visible {
   outline: 2px solid var(--checkbox-focus-outline, currentColor);
   outline-offset: -2px;
   box-shadow: none;
 }
 
-form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-content {
+form#system-modules
+  .module-matrix-list
+  .module-matrix-item-details
+  .matrix-details-content {
   overflow: hidden;
-  cursor: default;
   height: 0;
-  opacity: 0;
   padding: 0;
-  transition: height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+  cursor: default;
+  transition:
+    height 0.3s ease,
+    opacity 0.3s ease,
+    padding 0.3s ease;
+  opacity: 0;
 }
 
-form#system-modules .module-matrix-list .module-matrix-item-details.open .matrix-details-content {
+form#system-modules
+  .module-matrix-list
+  .module-matrix-item-details.open
+  .matrix-details-content {
   opacity: 1 !important;
 }
 
-form#system-modules .module-matrix-list .module-matrix-item-details.open .matrix-details-header-icon {
+form#system-modules
+  .module-matrix-list
+  .module-matrix-item-details.open
+  .matrix-details-header-icon {
   transform: rotate(180deg) !important;
 }
 

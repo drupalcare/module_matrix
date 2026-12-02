@@ -1,5 +1,19 @@
 
 services:
+  # Explicit arguments, not autowire: update.manager exists only while the
+  # update module is installed, so it is an optional reference. The same
+  # arguments, in the same order, are built by ModuleMatrixHooks::create() for
+  # a container compiled before this service existed.
   Drupal\module_matrix\Hook\ModuleMatrixHooks:
     class: Drupal\module_matrix\Hook\ModuleMatrixHooks
-    autowire: true
+    autowire: false
+    arguments:
+      - '@config.factory'
+      - '@current_route_match'
+      - '@module_handler'
+      - '@form_builder'
+      - '@extension.list.module'
+      - '@update.update_hook_registry'
+      - '@?update.manager'
+      - '@extension.list.theme'
+      - '%app.root%'

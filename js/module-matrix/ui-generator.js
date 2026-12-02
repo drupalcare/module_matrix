@@ -6,7 +6,6 @@
 window.ModuleMatrix = window.ModuleMatrix || {};
 
 window.ModuleMatrix.UIGenerator = {
-
   /**
    * Generate complete sidebar navigation
    */
@@ -26,7 +25,7 @@ window.ModuleMatrix.UIGenerator = {
       ['package-link', 'package-link-all', 'active'],
       stats.totalModules,
       stats.totalEnabled,
-      stats.totalDisabled
+      stats.totalDisabled,
     );
     sidebar.appendChild(allModulesLink);
 
@@ -40,7 +39,7 @@ window.ModuleMatrix.UIGenerator = {
         ['package-link'],
         packageCounts.total,
         packageCounts.enabled,
-        packageCounts.disabled
+        packageCounts.disabled,
       );
       sidebar.appendChild(link);
     });
@@ -54,7 +53,7 @@ window.ModuleMatrix.UIGenerator = {
     link.href = '#';
     link.dataset.package = packageName;
 
-    classList.forEach(className => link.classList.add(className));
+    classList.forEach((className) => link.classList.add(className));
     if (link.classList.contains('active')) {
       link.setAttribute('aria-current', 'true');
     }
@@ -85,7 +84,9 @@ window.ModuleMatrix.UIGenerator = {
 
     const icon = Utils.createElement(
       'span',
-      isAll ? CLASSES.mark : `${CLASSES.icon} ${CLASSES.icon}--${DEFAULTS.categoryIcon}`
+      isAll
+        ? CLASSES.mark
+        : `${CLASSES.icon} ${CLASSES.icon}--${DEFAULTS.categoryIcon}`,
     );
     icon.setAttribute('aria-hidden', 'true');
     const labelSpan = Utils.createElement('span', CLASSES.packageLabel, label);
@@ -121,10 +122,16 @@ window.ModuleMatrix.UIGenerator = {
 
     const fragment = document.createDocumentFragment();
 
-    const on = Utils.createElement('span', CLASSES.enabledCount, String(enabled));
+    const on = Utils.createElement(
+      'span',
+      CLASSES.enabledCount,
+      String(enabled),
+    );
     const separator = Utils.createElement('span', CLASSES.countSeparator, '/');
     const all = Utils.createElement('span', CLASSES.totalCount, String(total));
-    [on, separator, all].forEach((element) => element.setAttribute('aria-hidden', 'true'));
+    [on, separator, all].forEach((element) =>
+      element.setAttribute('aria-hidden', 'true'),
+    );
 
     const label = Utils.createElement(
       'span',
@@ -133,7 +140,7 @@ window.ModuleMatrix.UIGenerator = {
         '@enabled': enabled,
         '@disabled': disabled,
         '@total': total,
-      })
+      }),
     );
 
     fragment.append(on, separator, all, label);
@@ -153,7 +160,7 @@ window.ModuleMatrix.UIGenerator = {
     const sortedModules = Utils.sortModuleDataByName(modules);
 
     // Extract elements and populate container
-    const elements = sortedModules.map(module => module.element);
+    const elements = sortedModules.map((module) => module.element);
     Utils.clearAndAppend(container, elements);
   },
 
@@ -165,7 +172,11 @@ window.ModuleMatrix.UIGenerator = {
 
     const loader = Utils.createElement('div', 'module-matrix-loader');
     const spinner = Utils.createElement('div', 'spinner');
-    const text = Utils.createElement('span', 'loading-text', 'Loading modules...');
+    const text = Utils.createElement(
+      'span',
+      'loading-text',
+      'Loading modules...',
+    );
 
     loader.append(spinner, text);
     return loader;
@@ -179,7 +190,10 @@ window.ModuleMatrix.UIGenerator = {
 
     const emptyState = Utils.createElement('div', 'module-matrix-empty');
     const { CLASSES } = window.ModuleMatrix.Constants;
-    const icon = Utils.createElement('span', `${CLASSES.icon} ${CLASSES.icon}--inbox`);
+    const icon = Utils.createElement(
+      'span',
+      `${CLASSES.icon} ${CLASSES.icon}--inbox`,
+    );
     icon.setAttribute('aria-hidden', 'true');
     const text = Utils.createElement('p', 'empty-text', message);
 
@@ -194,9 +208,10 @@ window.ModuleMatrix.UIGenerator = {
     const { Utils } = window.ModuleMatrix;
 
     const summary = Utils.createElement('div', 'filter-summary');
-    const text = visibleCount === totalCount
-      ? `Showing all ${totalCount} modules`
-      : `Showing ${visibleCount} of ${totalCount} modules`;
+    const text =
+      visibleCount === totalCount
+        ? `Showing all ${totalCount} modules`
+        : `Showing ${visibleCount} of ${totalCount} modules`;
 
     summary.textContent = text;
     return summary;
@@ -230,8 +245,16 @@ window.ModuleMatrix.UIGenerator = {
     breadcrumb.appendChild(homeLink);
 
     if (activePackage !== DEFAULTS.activePackage) {
-      const separator = Utils.createElement('span', 'breadcrumb-separator', ' / ');
-      const currentPage = Utils.createElement('span', 'breadcrumb-current', activePackage);
+      const separator = Utils.createElement(
+        'span',
+        'breadcrumb-separator',
+        ' / ',
+      );
+      const currentPage = Utils.createElement(
+        'span',
+        'breadcrumb-current',
+        activePackage,
+      );
       breadcrumb.append(separator, currentPage);
     }
 
@@ -246,11 +269,19 @@ window.ModuleMatrix.UIGenerator = {
 
     const container = Utils.createElement('div', 'module-matrix-actions');
 
-    const resetButton = Utils.createElement('button', 'btn btn-secondary', 'Reset Filters');
+    const resetButton = Utils.createElement(
+      'button',
+      'btn btn-secondary',
+      'Reset Filters',
+    );
     resetButton.type = 'button';
     resetButton.id = 'reset-filters';
 
-    const exportButton = Utils.createElement('button', 'btn btn-outline-secondary', 'Export List');
+    const exportButton = Utils.createElement(
+      'button',
+      'btn btn-outline-secondary',
+      'Export List',
+    );
     exportButton.type = 'button';
 
     container.append(resetButton, exportButton);
@@ -284,8 +315,8 @@ window.ModuleMatrix.UIGenerator = {
    */
   showTooltip(tooltip, targetElement) {
     const rect = targetElement.getBoundingClientRect();
-    tooltip.style.left = rect.left + (rect.width / 2) + 'px';
-    tooltip.style.top = (rect.top - tooltip.offsetHeight - 5) + 'px';
+    tooltip.style.left = `${rect.left + rect.width / 2}px`;
+    tooltip.style.top = `${rect.top - tooltip.offsetHeight - 5}px`;
     tooltip.style.visibility = 'visible';
   },
 
@@ -328,5 +359,5 @@ window.ModuleMatrix.UIGenerator = {
     }
 
     return notification;
-  }
+  },
 };

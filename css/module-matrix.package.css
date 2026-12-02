@@ -7,13 +7,13 @@
  * Developer:    Alaa Haddad https://www.alaahaddad.com.
  */
 form#system-modules .module-matrix-sidebar a {
-  line-height: 1.8;
   display: flex;
-  font-weight: normal;
-  justify-content: space-between;
   align-items: center;
-  text-decoration: none;
+  justify-content: space-between;
   padding: 4px 8px;
+  text-decoration: none;
+  font-weight: normal;
+  line-height: 1.8;
 }
 
 form#system-modules .top .module-matrix-sidebar a {
@@ -58,24 +58,38 @@ form#system-modules .module-matrix-sidebar span {
 
 form#system-modules .module-matrix-sidebar .package-link-right {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
 form#system-modules .module-matrix-sidebar a .package-label {
   font-size: 0.875rem;
 }
 
-form#system-modules .module-matrix-wrapper.right .module-matrix-sidebar .package-link-left,
-form#system-modules .module-matrix-wrapper.right .module-matrix-sidebar .package-link-right {
+form#system-modules
+  .module-matrix-wrapper.right
+  .module-matrix-sidebar
+  .package-link-left,
+form#system-modules
+  .module-matrix-wrapper.right
+  .module-matrix-sidebar
+  .package-link-right {
   flex-direction: row-reverse;
 }
 
-form#system-modules .module-matrix-wrapper.right .module-matrix-sidebar a span.off {
+form#system-modules
+  .module-matrix-wrapper.right
+  .module-matrix-sidebar
+  a
+  span.off {
   padding: 3px 3px 3px 0;
 }
 
-form#system-modules .module-matrix-wrapper.right .module-matrix-sidebar a span.on {
+form#system-modules
+  .module-matrix-wrapper.right
+  .module-matrix-sidebar
+  a
+  span.on {
   padding: 3px 0 3px 3px;
 }
 

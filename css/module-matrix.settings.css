@@ -17,26 +17,26 @@
 .mm-settings {
   /* Text, lines and surfaces come from the admin theme. The accent is only
      for thin borders, icon color, a dot and the checked outline. */
-  --mx-ink: currentcolor;
-  --mx-muted: color-mix(in srgb, currentcolor 70%, transparent);
-  --mx-ctl: color-mix(in srgb, currentcolor 50%, transparent);
-  --mx-line: color-mix(in srgb, currentcolor 25%, transparent);
+  --mx-ink: currentColor;
+  --mx-muted: color-mix(in sRGB, currentColor 70%, transparent);
+  --mx-ctl: color-mix(in sRGB, currentColor 50%, transparent);
+  --mx-line: color-mix(in sRGB, currentColor 25%, transparent);
   --mx-accent: #936a30;
   --mx-r-form: 16px;
   --mx-r-card: 12px;
   --mx-r-ctl: 8px;
 
   display: block;
+  overflow: clip;
   box-sizing: border-box;
-  max-inline-size: 80rem;
   margin: 0 auto;
   padding: 0;
-  overflow: clip;
+  text-align: start;
   border: 1px solid var(--mx-line);
   border-radius: var(--mx-r-form);
   font-size: 14px;
   line-height: 1.5;
-  text-align: start;
+  max-inline-size: 80rem;
 }
 
 .dark-mode .mm-settings,
@@ -111,11 +111,11 @@
 
 .mm-settings .mm-mark i {
   display: block;
-  inline-size: 10px;
-  block-size: 10px;
+  opacity: 0.45;
   border-radius: 3px;
   background: var(--mx-accent);
-  opacity: 0.45;
+  inline-size: 10px;
+  block-size: 10px;
 }
 
 .mm-settings .mm-mark i:nth-child(3n + 1) {
@@ -125,10 +125,10 @@
 .mm-settings .mm-band h2 {
   margin: 0;
   padding: 0;
+  letter-spacing: -0.01em;
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.01em;
 }
 
 .mm-settings .mm-band p {
@@ -146,15 +146,15 @@
 
 .mm-settings .mm-pill {
   display: inline-flex;
-  gap: 0.4rem;
   align-items: center;
-  min-block-size: 36px;
   padding: 0.4rem 0.85rem;
+  text-decoration: none;
   border: 1px solid var(--mx-line);
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  text-decoration: none;
+  gap: 0.4rem;
+  min-block-size: 36px;
 }
 
 .mm-settings .mm-pill::before {
@@ -291,14 +291,14 @@
 
 .mm-settings .mm-section fieldset > legend {
   float: none;
-  inline-size: 100%;
   margin: 0 0 8px;
   padding: 0;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--mx-ink);
   font-size: 14px;
   font-weight: 600;
-  text-transform: none;
-  letter-spacing: normal;
+  inline-size: 100%;
 }
 
 .mm-settings .mm-section fieldset > legend > span {
@@ -331,15 +331,17 @@
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px 10px;
   align-items: start;
-  min-block-size: 44px;
   margin: 0;
   padding: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
   border: 1px solid var(--mx-line);
   border-radius: var(--mx-r-ctl);
-  cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  gap: 4px 10px;
+  min-block-size: 44px;
 }
 
 .mm-settings .mm-tile:hover {
@@ -352,8 +354,8 @@
 }
 
 .mm-settings .mm-tile > :is(.field-prefix, .form-item__prefix) {
-  grid-column: 1 / -1;
   display: block;
+  grid-column: 1 / -1;
   margin: 0 0 4px;
 }
 
@@ -366,27 +368,101 @@
 }
 
 .mm-settings .mm-tile > label {
-  grid-column: 2;
   display: block;
+  grid-column: 2;
   margin: 0;
   padding: 0;
+  cursor: pointer;
   color: var(--mx-ink);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.35;
-  cursor: pointer;
 }
 
 .mm-settings .mm-tile > label::after {
-  content: "";
   position: absolute;
-  inset: 0;
+  content: "";
   border-radius: inherit;
+  inset: 0;
 }
 
 .mm-settings .mm-tile > :is(.description, .form-item__description) {
   grid-column: 2;
   margin: 0;
+}
+
+/*
+ * Message-style switch box ("Apply Module Matrix to the Update pages"): the
+ * tile is green with the box checked and red with it unchecked, from :has()
+ * alone. The On and Off words carry the state in text; color is a second cue.
+ * Tones: text stays the admin theme's own color on a 10% tint, so contrast is
+ * the theme's; the border and the state word use the tone (6.5:1 red and 5.6:1
+ * green on white; lighter tones on the dark admin themes).
+ */
+.mm-settings {
+  --mx-on: #1e6b33;
+  --mx-off: #b3261e;
+}
+
+.dark-mode .mm-settings,
+.gin--dark-mode .mm-settings {
+  --mx-on: #7fd99a;
+  --mx-off: #ff9d94;
+}
+
+.mm-settings .mm-switch {
+  --mx-tone: var(--mx-off);
+
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  border-color: var(--mx-tone);
+  border-inline-start-width: 4px;
+  background: color-mix(in sRGB, var(--mx-tone) 10%, transparent);
+  box-shadow: none;
+}
+
+.mm-settings .mm-switch:has(input:checked) {
+  --mx-tone: var(--mx-on);
+}
+
+.mm-settings .mm-switch:hover,
+.mm-settings .mm-switch:has(input:checked) {
+  border-color: var(--mx-tone);
+  box-shadow: none;
+}
+
+.mm-settings .mm-switch:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.mm-settings .mm-switch > :is(.description, .form-item__description) {
+  grid-column: 2 / -1;
+}
+
+.mm-settings .mm-switch > :is(.field-suffix, .form-item__suffix) {
+  grid-row: 1;
+  grid-column: 3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mx-tone);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mm-settings .mm-switch .mm-switch__state {
+  display: none;
+}
+
+.mm-settings .mm-switch:has(input:checked) .mm-switch__state--on,
+.mm-settings .mm-switch:not(:has(input:checked)) .mm-switch__state--off {
+  display: inline;
+}
+
+@media (forced-colors: active) {
+  .mm-settings .mm-switch {
+    border-color: CanvasText;
+  }
 }
 
 /* Drawings on layout and style mode tiles (decorative, aria-hidden). */
@@ -401,14 +477,14 @@
 
 .mm-settings .mm-draw i {
   display: block;
+  opacity: 0.35;
   border-radius: 3px;
   background: var(--mx-ctl);
-  opacity: 0.35;
 }
 
 .mm-settings .mm-draw i.p {
-  background: var(--mx-accent);
   opacity: 0.9;
+  background: var(--mx-accent);
 }
 
 .mm-settings .mm-draw--left {
@@ -458,7 +534,11 @@
 }
 
 .mm-settings .mm-draw--mode-none {
-  background: repeating-linear-gradient(135deg, var(--mx-line) 0 6px, transparent 6px 12px);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--mx-line) 0 6px,
+    transparent 6px 12px
+  );
 }
 
 .mm-settings .mm-draw--mode-none i {
@@ -478,15 +558,15 @@
 .mm-settings .mm-swatch {
   position: relative;
   display: flex;
-  gap: 10px;
   align-items: center;
-  min-block-size: 44px;
   margin: 0;
   padding: 8px 12px;
-  border: 1px solid var(--mx-line);
-  border-radius: 999px;
   cursor: pointer;
   transition: border-color 0.15s ease;
+  border: 1px solid var(--mx-line);
+  border-radius: 999px;
+  gap: 10px;
+  min-block-size: 44px;
 }
 
 /* Visually hidden, still focusable and announced (never display:none).
@@ -495,20 +575,20 @@
    full-size toggle back inside each pill. */
 .mm-settings .mm-swatch input.form-radio {
   position: absolute !important;
+  display: block !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0;
+  border: 0 !important;
   inset-block-start: 50%;
   inset-inline-start: 12px;
-  display: block !important;
   inline-size: 1px !important;
   block-size: 1px !important;
   min-inline-size: 0 !important;
   min-block-size: 0 !important;
   max-inline-size: 1px !important;
   max-block-size: 1px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  opacity: 0;
   clip-path: inset(50%);
 }
 
@@ -527,12 +607,12 @@
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: 24px;
-  block-size: 24px;
+  color: #fff;
   border-radius: 50%;
   background: var(--sw-now);
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18);
-  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(0, 0, 0, 0.18);
+  inline-size: 24px;
+  block-size: 24px;
 }
 
 .dark-mode .mm-settings .mm-dot,
@@ -543,9 +623,9 @@
 }
 
 .mm-settings .mm-dot::after {
-  content: "";
   --mx-icon: url(../icons/check.svg);
 
+  content: "";
   inline-size: 13px;
   block-size: 10px;
   opacity: 0;
@@ -554,17 +634,17 @@
 .mm-settings .mm-swatch > label {
   margin: 0;
   padding: 0;
+  cursor: pointer;
   color: var(--mx-ink);
   font-size: 14px;
   font-weight: 600;
-  cursor: pointer;
 }
 
 .mm-settings .mm-swatch > label::after {
-  content: "";
   position: absolute;
-  inset: 0;
+  content: "";
   border-radius: inherit;
+  inset: 0;
 }
 
 .mm-settings .mm-swatch:hover {
@@ -582,8 +662,8 @@
 
 /* #states disabled while Style Mode is None (same rule as before). */
 .mm-settings .mm-swatch:has(input:disabled) {
-  opacity: 0.55;
   cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .mm-settings .mm-swatch:has(input:disabled) > label {
@@ -606,13 +686,13 @@
 }
 
 .mm-settings .mm-compact-note::before {
-  content: "";
   --mx-icon: url(../icons/info.svg);
 
+  margin-block-start: 1px;
+  content: "";
+  color: var(--mx-accent);
   inline-size: 18px;
   block-size: 18px;
-  margin-block-start: 1px;
-  color: var(--mx-accent);
 }
 
 .mm-settings .mm-intro {
@@ -637,19 +717,19 @@
 .mm-settings .mm-section fieldset.mm-fs > legend {
   float: left;
   margin: 0 0 6px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--mx-muted);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .mm-settings .mm-fs .fieldset-wrapper,
 .mm-settings .mm-fs .fieldset__wrapper {
-  clear: both;
   display: grid;
-  gap: 2px;
+  clear: both;
   padding: 0;
+  gap: 2px;
 }
 
 .mm-settings .mm-check {
@@ -670,10 +750,10 @@
 .mm-settings .mm-check > label {
   margin: 0;
   padding: 0;
+  cursor: pointer;
   color: var(--mx-ink);
   font-size: 14px;
   font-weight: 400;
-  cursor: pointer;
 }
 
 /* ==========================================================================
@@ -689,14 +769,14 @@
 
 .mm-settings .mm-pv-title {
   display: flex;
-  gap: 8px;
   align-items: center;
   margin: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--mx-muted);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  gap: 8px;
 }
 
 .mm-settings .mm-pv-title .mm-ico {
@@ -714,21 +794,21 @@
   --pon: #2e7d32;
 
   overflow: clip;
+  color: var(--pink);
   border: 1px solid var(--pline);
   border-radius: var(--mx-r-card);
   background: var(--pbg);
-  box-shadow: 0 10px 30px -12px rgb(16 24 40 / 0.25);
-  color: var(--pink);
+  box-shadow: 0 10px 30px -12px rgb(16, 24, 40, 0.25);
 }
 
 .mm-settings .mm-pv-bar {
   display: flex;
-  gap: 8px;
   align-items: center;
   padding: 10px 12px;
-  border-block-end: 1px solid var(--pline);
   color: var(--pmuted);
+  border-block-end: 1px solid var(--pline);
   font-size: 12px;
+  gap: 8px;
 }
 
 .mm-settings .mm-pv-bar span {
@@ -755,23 +835,23 @@
 .mm-settings .mm-pv-pkg {
   display: flex;
   justify-content: space-between;
-  gap: 6px;
   padding: 5px 7px;
-  border-radius: 5px;
   color: var(--pink);
+  border-radius: 5px;
+  gap: 6px;
 }
 
 .mm-settings .mm-pv-pkg.on {
+  color: var(--pa);
   background: var(--psoft);
   box-shadow: inset 3px 0 0 var(--pa);
-  color: var(--pa);
   font-weight: 700;
 }
 
 .mm-settings .mm-pv-pkg em {
   color: var(--pon);
-  font-style: normal;
   font-weight: 700;
+  font-style: normal;
 }
 
 .mm-settings .mm-pv-list {
@@ -801,13 +881,13 @@
 }
 
 .mm-settings .mm-pv-row .sw::after {
-  content: "";
   position: absolute;
+  content: "";
+  border-radius: 50%;
+  background: var(--pbg);
   inset-block: 2px;
   inset-inline-end: 2px;
   inline-size: 12px;
-  border-radius: 50%;
-  background: var(--pbg);
 }
 
 .mm-settings .mm-pv-row.off .sw {
@@ -849,8 +929,8 @@
 }
 
 .mm-settings .mm-pv-meta .mm-pv-link {
-  color: var(--pa);
   text-decoration: underline;
+  color: var(--pa);
 }
 
 .mm-settings .mm-pv-cap {
@@ -887,9 +967,11 @@
 
 /* The preview follows the field checkboxes and Compact Layout. */
 .mm-settings:has(input[name="module_version"]:not(:checked)) [data-k="version"],
-.mm-settings:has(input[name="module_machine_name"]:not(:checked)) [data-k="machine"],
+.mm-settings:has(input[name="module_machine_name"]:not(:checked))
+  [data-k="machine"],
 .mm-settings:has(input[name="module_status"]:not(:checked)) [data-k="status"],
-.mm-settings:has(input[name="module_requires"]:not(:checked)) [data-k="requires"],
+.mm-settings:has(input[name="module_requires"]:not(:checked))
+  [data-k="requires"],
 .mm-settings:has(input[name="module_project"]:not(:checked)) [data-k="project"],
 .mm-settings:has(input[name="module_links"]:not(:checked)) [data-k="links"],
 .mm-settings:has(input[name="compact_layout"]:checked) .mm-pv-meta {
@@ -905,12 +987,14 @@
   --pon: #81c784;
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked) .mm-pv-row .sw::after {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked)
+  .mm-pv-row
+  .sw::after {
   background: #111417;
 }
 
 .mm-settings:has(input[name="style_mode"][value="none"]:checked) .mm-pv {
-  --pa: #0000ee;
+  --pa: #00e;
   --psoft: #f0f0f0;
   --pbg: #fff;
   --pink: #000;
@@ -920,62 +1004,98 @@
   font-family: serif;
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="teal"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
+    input[name="accent_color"][value="teal"]:checked
+  )
+  .mm-pv {
   --pa: #2b6f69;
-  --psoft: color-mix(in srgb, var(--pa) 12%, #ffffff);
+  --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="coral"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
+    input[name="accent_color"][value="coral"]:checked
+  )
+  .mm-pv {
   --pa: #a8473f;
-  --psoft: color-mix(in srgb, var(--pa) 12%, #ffffff);
+  --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="indigo"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
+    input[name="accent_color"][value="indigo"]:checked
+  )
+  .mm-pv {
   --pa: #4a56a6;
-  --psoft: color-mix(in srgb, var(--pa) 12%, #ffffff);
+  --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="gold"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
+    input[name="accent_color"][value="gold"]:checked
+  )
+  .mm-pv {
   --pa: #7d5a14;
-  --psoft: color-mix(in srgb, var(--pa) 12%, #ffffff);
+  --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="slate"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
+    input[name="accent_color"][value="slate"]:checked
+  )
+  .mm-pv {
   --pa: #4b5f69;
-  --psoft: color-mix(in srgb, var(--pa) 12%, #ffffff);
+  --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="neutral"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
+    input[name="accent_color"][value="neutral"]:checked
+  )
+  .mm-pv {
   --pa: #4f555b;
-  --psoft: color-mix(in srgb, var(--pa) 12%, #ffffff);
+  --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="teal"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
+    input[name="accent_color"][value="teal"]:checked
+  )
+  .mm-pv {
   --pa: #7cc9bf;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="coral"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
+    input[name="accent_color"][value="coral"]:checked
+  )
+  .mm-pv {
   --pa: #f0a39a;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="indigo"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
+    input[name="accent_color"][value="indigo"]:checked
+  )
+  .mm-pv {
   --pa: #aab3ec;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="gold"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
+    input[name="accent_color"][value="gold"]:checked
+  )
+  .mm-pv {
   --pa: #e3c27a;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="slate"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
+    input[name="accent_color"][value="slate"]:checked
+  )
+  .mm-pv {
   --pa: #aebfc7;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="neutral"]:checked) .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
+    input[name="accent_color"][value="neutral"]:checked
+  )
+  .mm-pv {
   --pa: #c3c7cb;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
@@ -1006,13 +1126,13 @@
 
 .mm-settings .mm-actions .button--primary,
 .mm-settings .mm-actions input[type="submit"] {
-  min-block-size: 44px;
   margin: 0;
   padding: 0.65rem 1.4rem;
+  cursor: pointer;
   border-radius: var(--mx-r-ctl);
   font-size: 14px;
   font-weight: 650;
-  cursor: pointer;
+  min-block-size: 44px;
 }
 
 /* ==========================================================================

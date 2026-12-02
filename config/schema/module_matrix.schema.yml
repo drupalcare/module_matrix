@@ -41,6 +41,12 @@ module_matrix.settings:
     module_usage_link:
       type: boolean
       label: 'Usage Link'
+    module_schema_version:
+      type: boolean
+      label: 'Schema version'
+    update_pages:
+      type: boolean
+      label: 'Apply Module Matrix to the Update pages'
     scrollable_sidebar:
       type: boolean
       label: 'Enable Scrollable Sidebar'

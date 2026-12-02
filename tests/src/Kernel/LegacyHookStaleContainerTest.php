@@ -68,9 +68,14 @@ class LegacyHookStaleContainerTest extends KernelTestBase implements CompilerPas
    * The wrappers resolve the Hook class without the container service.
    */
   public function testWrappersRunWithoutTheHookService(): void {
-    // Control: without this, a green result would prove nothing.
-    $this->assertFalse(
-      $this->container->has(ModuleMatrixHooks::class),
+    // Control: without this, a green result would prove nothing. It reads the
+    // service ids rather than has(): phpstan-drupal answers has() with a
+    // literal id from module_matrix.services.yml, so it reported this runtime
+    // check as one that can never pass. The class resolver's own has() call
+    // reads the same definitions this lists.
+    $this->assertNotContains(
+      ModuleMatrixHooks::class,
+      $this->container->getServiceIds(),
       'The Hook class must be absent from the container, as on a site updated from 1.0.12 before a cache rebuild.'
     );
 
