@@ -9,7 +9,7 @@ drupal.org.
 
 ## [Unreleased]
 
-## [1.2.0] - 2026-12-DD
+## [1.2.0] - 2026-12-03
 
 Covers issue [#3643255](https://www.drupal.org/project/module_matrix/issues/3643255).
 
