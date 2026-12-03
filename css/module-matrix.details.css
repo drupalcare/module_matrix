@@ -211,11 +211,13 @@ form#system-modules .module-matrix-list .name-package .checkbox {
 
 form#system-modules .compact .module-matrix-list .compact-bottom {
   display: flex;
+  width: 100%;
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: 8px;
   font-size: 0.875rem;
   line-height: 1.4;
   gap: 8px;
+  justify-content: start;
 }
 
 form#system-modules .compact .module-matrix-list .compact-bottom > * {
