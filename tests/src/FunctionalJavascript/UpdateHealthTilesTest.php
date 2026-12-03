@@ -303,6 +303,12 @@ final class UpdateHealthTilesTest extends WebDriverTestBase {
    * listed, nothing is unchecked, and the box prints.
    */
   public function testCalmNeedsEveryProjectChecked(): void {
+    // Every project here shares one fetch URL, and core stops fetching from a
+    // URL after fetch.max_attempts failures (default 2, kept for 5 minutes).
+    // bbb's missing release file counts as a failure, so without this the
+    // control's second check fetches nothing and core and aaa stay "not
+    // checked" (pipeline 1081116). Core's UpdateContribTest does the same.
+    $this->config('update.settings')->set('fetch.max_attempts', 99999)->save();
     $this->config('update_test.settings')->set($this->updateTestInfoKey(), [
       '#all' => ['version' => '8.0.0'],
       'aaa_update_test' => [
