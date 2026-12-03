@@ -276,6 +276,24 @@ final class UpdateHealthTilesTest extends WebDriverTestBase {
   }
 
   /**
+   * Runs "Check manually" and waits until the batch is back on the report.
+   *
+   * In a WebDriver test the batch runs through JavaScript, not a meta refresh,
+   * so the report must not be read until the batch has redirected back to it.
+   * Reading it earlier shows projects whose data was cleared but not yet
+   * fetched (pipeline 1081016: drupal and aaa_update_test "not checked").
+   * The wait is on core's finish message (update_fetch_data_finished()),
+   * which only the report prints after the batch; the old report page and
+   * the batch progress page never carry it in the messages area.
+   */
+  private function checkManuallyAndWait(): void {
+    $this->drupalGet('admin/reports/updates');
+    $this->clickLink('Check manually');
+    $done = $this->assertSession()->waitForElement('xpath', '//*[@data-drupal-messages]//*[contains(., "available update data for")]', 30000);
+    $this->assertNotNull($done, 'The update status batch finished and returned to the report.');
+  }
+
+  /**
    * The "Everything is up to date" box needs every project checked.
    *
    * Fixture: core and aaa_update_test on their recommended release, and
@@ -303,20 +321,14 @@ final class UpdateHealthTilesTest extends WebDriverTestBase {
       'aaa_update_test' => '8.x-1.2',
       'bbb_update_test' => 'no-such-release-file',
     ])->save();
-    $this->drupalGet('admin/reports/updates');
-    $this->clickLink('Check manually');
-    $this->checkForMetaRefresh();
-    $this->drupalGet('admin/reports/updates');
+    $this->checkManuallyAndWait();
     $assert = $this->assertSession();
     $assert->elementTextContains('css', '.mm-update-bar__text', 'not checked');
     $assert->elementNotExists('css', '.mm-update-calm');
 
     // Control: nothing unchecked, nothing to do, the box prints.
     $this->config('update.settings')->set('check.disabled_extensions', FALSE)->save();
-    $this->drupalGet('admin/reports/updates');
-    $this->clickLink('Check manually');
-    $this->checkForMetaRefresh();
-    $this->drupalGet('admin/reports/updates');
+    $this->checkManuallyAndWait();
     $assert->elementTextNotContains('css', '.mm-update-bar__text', 'not checked');
     $assert->elementExists('css', '.mm-update-calm');
   }
