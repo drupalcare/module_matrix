@@ -32,6 +32,9 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return list<string>
+   *   The editable config names.
    */
   protected function getEditableConfigNames(): array {
     return ['module_matrix.settings'];
@@ -46,6 +49,14 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
 
   /**
    * Build the settings form.
+   *
+   * @param array<string, mixed> $form
+   *   The form render array.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
+   *
+   * @return array<string, mixed>
+   *   The form render array.
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     // Attach the CSS library.
@@ -176,7 +187,7 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
       '#description' => $this->t('Available updates and Update Status settings use this layout, style mode and accent color.'),
       // A message-style box: green with the switch on, red with it off, drawn
       // by CSS from the checkbox state. The On and Off words are text, so the
-      // state is never colour alone; CSS shows the one that matches.
+      // state is never color alone; CSS shows the one that matches.
       '#wrapper_attributes' => ['class' => ['mm-tile', 'mm-switch']],
       '#field_suffix' => [
         '#type' => 'inline_template',
@@ -427,10 +438,10 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
   /**
    * Adds data-accent attributes to each radio button for visual styling.
    *
-   * @param array $element
+   * @param array<string, mixed> $element
    *   The form element being processed.
    *
-   * @return array
+   * @return array<string, mixed>
    *   The modified form element with data attributes added.
    */
   public static function addDataAccent(array $element): array {
@@ -442,6 +453,11 @@ class ModuleMatrixSettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @param array<mixed> $form
+   *   The form render array.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The form state.
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $config = $this->config('module_matrix.settings');

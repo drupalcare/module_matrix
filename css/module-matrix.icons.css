@@ -18,124 +18,94 @@
   mask: var(--mm-icon) center / contain no-repeat;
 }
 
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--arrow_circle_up {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--arrow_circle_up {
   --mm-icon: url(../icons/arrow_circle_up.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--autorenew {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--autorenew {
   --mm-icon: url(../icons/autorenew.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--bar_chart {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--bar_chart {
   --mm-icon: url(../icons/bar_chart.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--bug_report {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--bug_report {
   --mm-icon: url(../icons/bug_report.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--check_circle {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--check_circle {
   --mm-icon: url(../icons/check_circle.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--code {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--code {
   --mm-icon: url(../icons/code.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--error {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--error {
   --mm-icon: url(../icons/error.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--expand_more {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--expand_more {
   --mm-icon: url(../icons/expand_more.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--extension {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--extension {
   --mm-icon: url(../icons/extension.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--extension_off {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--extension_off {
   --mm-icon: url(../icons/extension-off.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--filter_list {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--filter_list {
   --mm-icon: url(../icons/filter_list.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--folder {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--folder {
   --mm-icon: url(../icons/folder.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--folder_open {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--folder_open {
   --mm-icon: url(../icons/folder_open.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--help {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--help {
   --mm-icon: url(../icons/help.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--inbox {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--inbox {
   --mm-icon: url(../icons/inbox.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--info {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--info {
   --mm-icon: url(../icons/info.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--label {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--label {
   --mm-icon: url(../icons/label.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--link {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--link {
   --mm-icon: url(../icons/link.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--link_off {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--link_off {
   --mm-icon: url(../icons/link_off.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--lock {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--lock {
   --mm-icon: url(../icons/lock.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--mail {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--mail {
   --mm-icon: url(../icons/mail.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--open_in_new {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--open_in_new {
   --mm-icon: url(../icons/open_in_new.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--schedule {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--schedule {
   --mm-icon: url(../icons/schedule.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--search {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--search {
   --mm-icon: url(../icons/search.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--security {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--security {
   --mm-icon: url(../icons/security.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--settings {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--settings {
   --mm-icon: url(../icons/settings.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--tune {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--tune {
   --mm-icon: url(../icons/tune.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--upgrade {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--upgrade {
   --mm-icon: url(../icons/upgrade.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--verified {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--verified {
   --mm-icon: url(../icons/verified.svg);
 }
-:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
-  .mm-i--warning {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates) .mm-i--warning {
   --mm-icon: url(../icons/warning.svg);
 }
 

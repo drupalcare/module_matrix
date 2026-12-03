@@ -110,11 +110,7 @@ form#system-modules .module-matrix-wrapper.top .module-matrix-sidebar > a {
   white-space: nowrap;
 }
 
-[dir="rtl"]
-  form#system-modules
-  .module-matrix-wrapper.top
-  .module-matrix-sidebar
-  > a {
+[dir="rtl"] form#system-modules .module-matrix-wrapper.top .module-matrix-sidebar > a {
   flex-direction: row-reverse;
   margin-left: 0;
 }
@@ -133,50 +129,36 @@ form#system-modules .module-matrix-wrapper.grid-layout.top .module-matrix-list {
 }
 
 @media (max-width: 110px) {
-  form#system-modules
-    .module-matrix-wrapper.grid-layout.top
-    .module-matrix-list {
+  form#system-modules .module-matrix-wrapper.grid-layout.top .module-matrix-list {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   }
 }
 
-form#system-modules
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list-inner {
+form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list-inner {
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
-form#system-modules
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-item-details,
+form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list {
+  padding: 0;
+}
+
+form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-item-details,
 form#system-modules .module-matrix-wrapper.grid-layout.compact .name-package {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
 
-form#system-modules
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-item-details
-  details {
+form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-item-details details {
   flex-grow: 1;
 }
 
-form#system-modules
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list-inner:not(
-    .module-matrix-wrapper.compact .module-matrix-list-inner
-  ) {
+form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list-inner:not(.module-matrix-wrapper.compact .module-matrix-list-inner) {
   padding: 12px;
 }
 
-form#system-modules
-  .enabled-scroll.module-matrix-wrapper
-  .module-matrix-sidebar:not(
-    .top.module-matrix-wrapper .module-matrix-sidebar
-  ) {
+form#system-modules .enabled-scroll.module-matrix-wrapper .module-matrix-sidebar:not(.top.module-matrix-wrapper .module-matrix-sidebar) {
   overflow-y: auto;
   max-height: 80vh;
   padding-right: 10px;
@@ -184,11 +166,7 @@ form#system-modules
 }
 
 @media (max-width: 992px) {
-  form#system-modules
-    .enabled-scroll.module-matrix-wrapper
-    .module-matrix-sidebar:not(
-      .top.module-matrix-wrapper .module-matrix-sidebar
-    ) {
+  form#system-modules .enabled-scroll.module-matrix-wrapper .module-matrix-sidebar:not(.top.module-matrix-wrapper .module-matrix-sidebar) {
     max-height: 60vh;
   }
 

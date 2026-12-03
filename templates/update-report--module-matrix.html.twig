@@ -125,7 +125,7 @@
             <span class="mm-i mm-i--{{ def.icon }} mm-update-tile__icon" aria-hidden="true"></span>
             <span class="mm-update-tile__n">{{ n }}</span>
             <span class="mm-update-tile__l">{{ tile_label }}</span>
-            {% if mm_health.has_not_installed %}
+            {% if mm_health.has_not_installed and ni %}
               <span class="mm-update-tile__s">{% trans %}+{{ ni }} not installed{% plural ni %}+{{ ni }} not installed{% endtrans %}</span>
             {% endif %}
             <span class="visually-hidden">{{ 'Show these projects.'|t }}</span>

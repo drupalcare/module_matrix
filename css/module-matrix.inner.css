@@ -25,69 +25,41 @@ form#system-modules .module-matrix-list-inner.hidden {
   flex-direction: column;
 }
 
-form#system-modules
-  .module-matrix-list-inner:not(
-    .module-matrix-wrapper.grid-layout .module-matrix-list-inner
-  ) {
+form#system-modules .module-matrix-list-inner:not(.module-matrix-wrapper.grid-layout .module-matrix-list-inner) {
   padding-top: 2px;
   padding-bottom: 2px;
   gap: 12px;
 }
 
 @media (min-width: 992px) {
-  form#system-modules
-    .module-matrix-list-inner:not(
-      .module-matrix-wrapper.grid-layout .module-matrix-list-inner
-    ) {
+  form#system-modules .module-matrix-list-inner:not(.module-matrix-wrapper.grid-layout .module-matrix-list-inner) {
     flex-direction: row;
     align-items: center;
   }
 
-  form#system-modules
-    .module-matrix-wrapper.right
-    .module-matrix-list-inner
-    .name-package:not(.module-matrix-wrapper.grid-layout .name-package),
-  form#system-modules
-    .module-matrix-wrapper.right
-    .module-matrix-list-inner:not(
-      .module-matrix-wrapper.grid-layout .module-matrix-list-inner
-    ) {
+  form#system-modules .module-matrix-wrapper.right .module-matrix-list-inner .name-package:not(.module-matrix-wrapper.grid-layout .name-package),
+  form#system-modules .module-matrix-wrapper.right .module-matrix-list-inner:not(.module-matrix-wrapper.grid-layout .module-matrix-list-inner) {
     flex-direction: row-reverse;
   }
 
-  form#system-modules
-    .module-matrix-list-inner
-    .name-package:not(.module-matrix-wrapper.grid-layout .name-package) {
+  form#system-modules .module-matrix-list-inner .name-package:not(.module-matrix-wrapper.grid-layout .name-package) {
     flex: 0 0 42%;
     max-width: 42%;
   }
 
-  form#system-modules
-    .module-matrix-list-inner
-    .module-matrix-item-details:not(
-      .module-matrix-wrapper.grid-layout .module-matrix-item-details
-    ) {
+  form#system-modules .module-matrix-list-inner .module-matrix-item-details:not(.module-matrix-wrapper.grid-layout .module-matrix-item-details) {
     flex: 1 1 auto;
     flex-grow: 1;
   }
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
-  .admin-toolbar
-    ~ .dialog-off-canvas-main-canvas
-    form#system-modules
-    .module-matrix-list-inner:not(
-      .module-matrix-wrapper.grid-layout .module-matrix-list-inner
-    ) {
+  .admin-toolbar ~ .dialog-off-canvas-main-canvas form#system-modules .module-matrix-list-inner:not(.module-matrix-wrapper.grid-layout .module-matrix-list-inner) {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .admin-toolbar
-    ~ .dialog-off-canvas-main-canvas
-    form#system-modules
-    .module-matrix-list-inner
-    .name-package:not(.module-matrix-wrapper.grid-layout .name-package) {
+  .admin-toolbar ~ .dialog-off-canvas-main-canvas form#system-modules .module-matrix-list-inner .name-package:not(.module-matrix-wrapper.grid-layout .name-package) {
     flex: 0 0 auto;
     width: 100%;
     max-width: 100%;
@@ -95,18 +67,14 @@ form#system-modules
 }
 
 @media (min-width: 1200px) {
-  form#system-modules
-    .module-matrix-list-inner
-    .name-package:not(.module-matrix-wrapper.grid-layout .name-package) {
+  form#system-modules .module-matrix-list-inner .name-package:not(.module-matrix-wrapper.grid-layout .name-package) {
     flex: 0 0 40%;
     max-width: 40%;
   }
 }
 
 @media (min-width: 1400px) {
-  form#system-modules
-    .module-matrix-list-inner
-    .name-package:not(.module-matrix-wrapper.grid-layout .name-package) {
+  form#system-modules .module-matrix-list-inner .name-package:not(.module-matrix-wrapper.grid-layout .name-package) {
     flex: 0 0 38%;
     max-width: 38%;
   }

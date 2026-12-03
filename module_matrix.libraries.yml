@@ -2,7 +2,7 @@ matrix-settings:
   css:
     theme:
       css/module-matrix.settings.css: { weight: 0 }
- # This is /admin/modules
+# This is /admin/modules
 icons:
   css:
     theme:
@@ -92,7 +92,7 @@ matrix-style-uninstall:
       css/style/module-matrix.style.accent.css: { weight: -10}
 
 # Shared look for the Available updates report and the Update Status settings
-# page (wrapper .mm-updates). The colour tokens come from the same
+# page (wrapper .mm-updates). The color tokens come from the same
 # matrix-style-<mode>-<accent> libraries as the Extend page.
 matrix-style-updates:
   css:

@@ -115,11 +115,14 @@
 
       {% if visibility.compact_layout %}
       </div>
+      {% if module_version or module.links.help is defined or module.links.permissions is defined or module.links.configure is defined %}
       <div class="compact-bottom">
+        {% if module_version %}
         <div class="version">
           <span class="mm-i mm-i--label" aria-hidden="true"></span>
           {{ 'Version: @module-version'|t({'@module-version': module_version}) }}
         </div>
+        {% endif %}
 
         {% for link_type in ['help', 'permissions', 'configure'] %}
           {% if module.links[link_type] is defined %}
@@ -142,6 +145,7 @@
           {% endif %}
         {% endfor %}
       </div>
+      {% endif %}
        {% endif %}
       </div> {# end of compact mode #}
 
@@ -180,7 +184,8 @@
         </div>
 
           {% set show_status = visibility.module_status %}
-          {% set show_stability = visibility.module_stability and module_stability %}
+          {# 'unknown' means no version to read stability from: no label without a value. #}
+          {% set show_stability = visibility.module_stability and module_stability and module_stability != 'unknown' %}
           {% set show_chips = show_status or show_stability %}
           {% set show_facts = (visibility.module_project and module_project) or (visibility.module_schema_version and module.schema_version is defined and module.schema_version is not null) or (visibility.module_version and module_version) or (visibility.module_mtime and module_mtime) or (visibility.module_lifecycle and module_lifecycle) or (visibility.module_machine_name and module_machine_name) or (visibility.module_subpath and module_subpath) %}
           {% set show_deps = (visibility.module_requires and module.requires) or (visibility.module_required_by and module.required_by) %}

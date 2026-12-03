@@ -50,7 +50,7 @@ function _module_matrix_helper_render_readme(): string {
   $text = file_get_contents($readme_path);
 
   if ($text === FALSE) {
-    return t('README.md file not found.');
+    return (string) t('README.md file not found.');
   }
 
   if (!\Drupal::moduleHandler()->moduleExists('markdown')) {
@@ -78,7 +78,7 @@ function module_matrix_theme_registry_alter(array &$theme_registry): void {
 /**
  * Implements hook_preprocess_HOOK() for system_modules_details.
  *
- * @param array<string, mixed> $variables
+ * @param array<mixed> $variables
  *   The template variables.
  */
 #[LegacyHook]
@@ -89,7 +89,7 @@ function module_matrix_preprocess_system_modules_details(array &$variables): voi
 /**
  * Implements hook_preprocess_HOOK() for system_modules_uninstall.
  *
- * @param array<string, mixed> $variables
+ * @param array<mixed> $variables
  *   The template variables.
  */
 #[LegacyHook]
@@ -100,7 +100,7 @@ function module_matrix_preprocess_system_modules_uninstall(array &$variables): v
 /**
  * Implements hook_preprocess_HOOK() for update_report.
  *
- * @param array<string, mixed> $variables
+ * @param array<mixed> $variables
  *   The template variables.
  */
 #[LegacyHook]
@@ -203,12 +203,21 @@ function module_matrix_style_dependency_status(string|TranslatableMarkup $depend
     $list_string = preg_replace($pattern, $replacement, $list_string);
   }
 
-  // Return as Markup to allow HTML rendering.
-  return Markup::create($list_string);
+  // Return as Markup to allow HTML rendering. Markup::create() is declared
+  // to return MarkupInterface|string but always builds a Markup object.
+  /** @var \Drupal\Core\Render\Markup $markup */
+  $markup = Markup::create($list_string);
+  return $markup;
 }
 
 /**
  * Retrieves module options settings for templates.
+ *
+ * @param \Drupal\Core\Config\Config $config
+ *   The module settings.
+ *
+ * @return array<string, mixed>
+ *   The options keyed by setting name.
  */
 function module_matrix_get_modules_options($config): array {
   return [
@@ -252,6 +261,12 @@ function module_matrix_update_pages_enabled(Config $config): bool {
 
 /**
  * Retrieves visibility settings for the template.
+ *
+ * @param \Drupal\Core\Config\Config $config
+ *   The module settings.
+ *
+ * @return array<string, mixed>
+ *   The visibility settings keyed by setting name.
  */
 function module_matrix_get_visibility_settings($config): array {
   return [
@@ -268,6 +283,12 @@ function module_matrix_get_visibility_settings($config): array {
 
 /**
  * Categorizes modules into parent modules and submodules.
+ *
+ * @param array<string, \Drupal\Core\Extension\Extension> $extension_list
+ *   The extension list keyed by machine name.
+ *
+ * @return array{0: array<string, array<string, mixed>>, 1: array<string, array<string, mixed>>}
+ *   The parent modules and the submodules, each keyed by machine name.
  */
 function module_matrix_categorize_modules(array $extension_list): array {
   $parent_modules = [];
@@ -300,6 +321,17 @@ function module_matrix_categorize_modules(array $extension_list): array {
 
 /**
  * Enhances a single module with additional data, links, and submodule messages.
+ *
+ * @param array<string, mixed> $module
+ *   The module row, changed in place.
+ * @param \Drupal\Core\Extension\Extension $extension
+ *   The module's extension object.
+ * @param array<string, array<string, mixed>> $parent_modules
+ *   The parent modules keyed by machine name.
+ * @param array<string, array<string, mixed>> $sub_modules
+ *   The submodules keyed by machine name.
+ * @param array<string, \Drupal\Core\Extension\Extension> $extension_list
+ *   The extension list keyed by machine name.
  */
 function module_matrix_enhance_module(array &$module, $extension, array $parent_modules, array $sub_modules, array $extension_list = []): void {
   $subpath = $extension->getPath();
@@ -568,7 +600,7 @@ function module_matrix_form_system_modules_uninstall_alter(array &$form, FormSta
 /**
  * Implements hook_form_FORM_ID_alter() for update_settings.
  *
- * @param array<string, mixed> $form
+ * @param array<mixed> $form
  *   The form render array.
  * @param \Drupal\Core\Form\FormStateInterface $form_state
  *   The form state.

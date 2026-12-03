@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\module_matrix\FunctionalJavascript;
 
+use Drupal\Tests\module_matrix\Traits\UpdateTestInfoKeyTrait;
 use Drupal\Core\Url;
 use Drupal\FunctionalJavascriptTests\WebDriverTestBase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -33,6 +34,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[Group('module_matrix')]
 #[RunTestsInSeparateProcesses]
 final class UpdatePagesThemeIsolationTest extends WebDriverTestBase {
+
+  use UpdateTestInfoKeyTrait;
 
   /**
    * {@inheritdoc}
@@ -64,7 +67,7 @@ final class UpdatePagesThemeIsolationTest extends WebDriverTestBase {
       ->set('style_mode', 'dark')
       ->set('accent_color', 'coral')
       ->save();
-    $this->config('update_test.settings')->set('system_info', [
+    $this->config('update_test.settings')->set($this->updateTestInfoKey(), [
       '#all' => ['version' => '8.0.0'],
       'aaa_update_test' => [
         'project' => 'aaa_update_test',
@@ -149,9 +152,9 @@ final class UpdatePagesThemeIsolationTest extends WebDriverTestBase {
     // The panel behind the rows is the details ground token.
     $this->assertSame($this->token('--details-bg', 'backgroundColor'), $this->computed('.mm-updates .mm-update-rows', 'backgroundColor'), "Row panel ground is the token under $theme in $mode mode.");
 
-    // The pill: text token and a 2px border.
-    $this->assertSame($this->token('--text-color', 'color'), $this->computed('.mm-updates .mm-update-pill', 'color'), "Pill text color is the token under $theme in $mode mode.");
-
+    // No pill is checked here: the report renders none. The update pill
+    // (ModuleMatrixHooks::buildUpdateSummary()) is placed on the Extend page
+    // only, which UpdatePillTest covers.
     // Disclosure summaries: no ground, no image on the arrow, in every state.
     $this->assertSame('rgba(0, 0, 0, 0)', $this->computed('.mm-updates summary', 'backgroundColor'), "Summary has no ground under $theme in $mode mode.");
     // Compatibility is a flat fact now: no nested disclosure exists, so no

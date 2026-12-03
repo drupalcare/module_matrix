@@ -39,6 +39,9 @@ class StabilityTest extends UnitTestCase {
 
   /**
    * Data provider for testGetStability().
+   *
+   * @return array<string, array{string, string}>
+   *   Version string and expected stability, keyed by case name.
    */
   public static function versionProvider(): array {
     return [

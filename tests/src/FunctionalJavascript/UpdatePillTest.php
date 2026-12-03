@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\module_matrix\FunctionalJavascript;
 
+use Drupal\Tests\module_matrix\Traits\UpdateTestInfoKeyTrait;
 use Drupal\Core\Url;
 use Drupal\FunctionalJavascriptTests\WebDriverTestBase;
 use PHPUnit\Framework\Attributes\Group;
@@ -21,6 +22,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[Group('module_matrix')]
 #[RunTestsInSeparateProcesses]
 final class UpdatePillTest extends WebDriverTestBase {
+
+  use UpdateTestInfoKeyTrait;
 
   /**
    * {@inheritdoc}
@@ -46,7 +49,7 @@ final class UpdatePillTest extends WebDriverTestBase {
       'administer site configuration',
       'administer modules',
     ]));
-    $this->config('update_test.settings')->set('system_info', [
+    $this->config('update_test.settings')->set($this->updateTestInfoKey(), [
       '#all' => ['version' => '8.0.0'],
       'aaa_update_test' => [
         'project' => 'aaa_update_test',

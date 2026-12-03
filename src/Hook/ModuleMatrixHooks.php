@@ -219,7 +219,7 @@ class ModuleMatrixHooks implements ContainerInjectionInterface {
   /**
    * Implements hook_preprocess_HOOK() for system_modules_details.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_system_modules_details')]
@@ -280,7 +280,7 @@ class ModuleMatrixHooks implements ContainerInjectionInterface {
   /**
    * Implements hook_preprocess_HOOK() for system_modules_uninstall.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_system_modules_uninstall')]
@@ -325,7 +325,7 @@ class ModuleMatrixHooks implements ContainerInjectionInterface {
    * stays exactly as core builds it. Only the cache tag is added, so that
    * saving the switch refreshes the page either way.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The template variables.
    */
   #[Hook('preprocess_update_report')]
@@ -508,7 +508,7 @@ class ModuleMatrixHooks implements ContainerInjectionInterface {
    * counted as needing attention. The shape is the contract written in the
    * docblock of update-report--module-matrix.html.twig.
    *
-   * @param array<string, mixed> $variables
+   * @param array<mixed> $variables
    *   The update_report variables, changed in place.
    */
   protected function buildReportTriage(array &$variables): void {
@@ -944,9 +944,12 @@ class ModuleMatrixHooks implements ContainerInjectionInterface {
       '#type' => 'link',
       // A pill that leads the status line, before "N checked · Showing X of
       // Y modules". The security count is emphasized in the text itself.
-      '#title' => $this->formatPlural($total, '1 needs an update (<strong class="mm-update-security">@security security</strong>)', '@count need updates (<strong class="mm-update-security">@security security</strong>)', [
-        '@security' => $security,
-      ]),
+      // No "(0 security)": a count is shown only when there is one.
+      '#title' => $security > 0
+        ? $this->formatPlural($total, '1 needs an update (<strong class="mm-update-security">@security security</strong>)', '@count need updates (<strong class="mm-update-security">@security security</strong>)', [
+          '@security' => $security,
+        ])
+        : $this->formatPlural($total, '1 needs an update', '@count need updates'),
       '#url' => Url::fromRoute('update.status'),
       '#attributes' => [
         'class' => ['mm-update-pill'],
@@ -1261,7 +1264,7 @@ class ModuleMatrixHooks implements ContainerInjectionInterface {
    * process it. No #submit, #validate or #config_target is changed. With the
    * update_pages switch off nothing but the cache tag is added.
    *
-   * @param array<string, mixed> $form
+   * @param array<mixed> $form
    *   The form render array.
    * @param \Drupal\Core\Form\FormStateInterface $form_state
    *   The form state.

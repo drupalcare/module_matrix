@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\module_matrix\FunctionalJavascript;
 
+use Drupal\Tests\module_matrix\Traits\UpdateTestInfoKeyTrait;
 use Drupal\Core\Url;
 use Drupal\FunctionalJavascriptTests\WebDriverTestBase;
 use PHPUnit\Framework\Attributes\Group;
@@ -31,6 +32,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[Group('module_matrix')]
 #[RunTestsInSeparateProcesses]
 final class UpdateAccordionTest extends WebDriverTestBase {
+
+  use UpdateTestInfoKeyTrait;
 
   /**
    * The insecure project's accordion item.
@@ -72,7 +75,7 @@ final class UpdateAccordionTest extends WebDriverTestBase {
       'administer modules',
     ]));
     $this->config('module_matrix.settings')->set('update_pages', TRUE)->save();
-    $this->config('update_test.settings')->set('system_info', [
+    $this->config('update_test.settings')->set($this->updateTestInfoKey(), [
       '#all' => ['version' => '8.0.0'],
       'aaa_update_test' => [
         'project' => 'aaa_update_test',
@@ -194,19 +197,14 @@ final class UpdateAccordionTest extends WebDriverTestBase {
     $this->assertSession()->waitForElementVisible('css', self::BUTTON);
     $this->assertJsCondition("document.querySelector('.mm-update-row[data-mm-machine=\"drupal\"]').hidden", 5000);
     $summary = self::INSECURE_ITEM . ' > summary';
-    $this->getSession()->executeScript("document.querySelector('" . $summary . "').focus();");
 
     // Enter opens the item.
-    $this->getSession()->getPage()->find('css', $summary)->keyPress(13);
+    $this->sendKey($summary, "\u{E007}");
     $this->assertJsCondition($this->isOpen(self::INSECURE_ITEM), 5000);
     $this->assertJsCondition($this->labelIs('Collapse all'), 5000);
 
-    // Space closes it. keyPress() sends keypress only; the space activation
-    // of a summary needs keydown and keyup, so all three are sent.
-    $element = $this->getSession()->getPage()->find('css', $summary);
-    $element->keyDown(32);
-    $element->keyPress(32);
-    $element->keyUp(32);
+    // Space closes it.
+    $this->sendKey($summary, ' ');
     $this->assertJsCondition('!' . $this->isOpen(self::INSECURE_ITEM), 5000);
     $this->assertJsCondition($this->labelIs('Open all'), 5000);
   }
@@ -302,6 +300,30 @@ final class UpdateAccordionTest extends WebDriverTestBase {
    */
   private function labelIs(string $text): string {
     return "document.querySelector('" . self::BUTTON . " .mm-update-openall__label').textContent.trim() === '" . $text . "'";
+  }
+
+  /**
+   * Sends one real key press to an element through WebDriver.
+   *
+   * Mink's keyPress(), keyDown() and keyUp() dispatch synthetic events
+   * (syn.js). The browser does not treat them as user activation, so Enter
+   * or Space on a summary never toggles its details. The WebDriver element
+   * endpoint focuses the element and sends a trusted key press, as a user
+   * would.
+   *
+   * @param string $css
+   *   CSS selector of the element.
+   * @param string $key
+   *   The key: a character, or a WebDriver key code such as "\u{E007}"
+   *   (Enter).
+   */
+  private function sendKey(string $css, string $key): void {
+    $element = $this->getSession()->getPage()->find('css', $css);
+    $this->assertNotNull($element, "Element $css exists.");
+    $this->getSession()->getDriver()->getWebDriverSession()
+      ->element('xpath', $element->getXpath())
+      // W3C chromedriver reads "text"; the legacy protocol reads "value".
+      ->postValue(['text' => $key, 'value' => [$key]]);
   }
 
 }

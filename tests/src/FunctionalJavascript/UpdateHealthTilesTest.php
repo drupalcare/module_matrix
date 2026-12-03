@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\module_matrix\FunctionalJavascript;
 
+use Drupal\Tests\module_matrix\Traits\UpdateTestInfoKeyTrait;
 use Drupal\Core\Url;
 use Drupal\FunctionalJavascriptTests\WebDriverTestBase;
 use PHPUnit\Framework\Attributes\Group;
@@ -31,6 +32,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[RunTestsInSeparateProcesses]
 final class UpdateHealthTilesTest extends WebDriverTestBase {
 
+  use UpdateTestInfoKeyTrait;
+
   /**
    * {@inheritdoc}
    */
@@ -57,7 +60,7 @@ final class UpdateHealthTilesTest extends WebDriverTestBase {
     ]));
     $this->config('module_matrix.settings')->set('update_pages', TRUE)->save();
     $this->config('update.settings')->set('check.disabled_extensions', TRUE)->save();
-    $this->config('update_test.settings')->set('system_info', [
+    $this->config('update_test.settings')->set($this->updateTestInfoKey(), [
       '#all' => ['version' => '8.0.0'],
       'aaa_update_test' => [
         'project' => 'aaa_update_test',
@@ -94,8 +97,19 @@ final class UpdateHealthTilesTest extends WebDriverTestBase {
     $this->assertNotNull($red);
     $this->assertNotNull($green);
 
+    // The red tile covers every bucket its rows are in: security for
+    // aaa_update_test, and unsupported for bbb_update_test (its 1.0.0 is
+    // outside the fixture's supported branch 8.x-1.). The press ticks
+    // exactly those buckets, in the order of the status boxes.
+    $attention = $this->getSession()->evaluateScript(<<<JS
+      return Array.from(document.querySelectorAll('input[name^="update_status["]'))
+        .map((box) => box.value)
+        .filter((value) => document.querySelector('.mm-updates [data-mm-tile="attention"][data-mm-update="' + value + '"]'));
+      JS);
+    $this->assertContains('security', $attention);
+    $expected = implode(',', $attention);
     $red->click();
-    $this->assertJsCondition("new URLSearchParams(location.search).get('mm_update') === 'security'", 5000);
+    $this->assertJsCondition("new URLSearchParams(location.search).get('mm_update') === '$expected'", 5000);
     $this->assertSame('true', $red->getAttribute('aria-pressed'));
 
     // Pressing another tile moves the press; the red tile is released.
@@ -109,8 +123,11 @@ final class UpdateHealthTilesTest extends WebDriverTestBase {
     $this->assertJsCondition("!new URLSearchParams(location.search).has('mm_update')", 5000);
     $this->assertSame('false', $green->getAttribute('aria-pressed'));
 
-    // A status box ticked by hand presses the matching tile too.
-    $page->checkField('Security update');
+    // Status boxes ticked by hand press the matching tile too, once they
+    // cover exactly the tile's buckets.
+    foreach ($attention as $bucket) {
+      $page->find('css', 'input[name="update_status[' . $bucket . ']"]')->check();
+    }
     $this->assertJsCondition("document.querySelector('button[data-mm-tile=\"attention\"]').getAttribute('aria-pressed') === 'true'", 5000);
 
     // Reload keeps the filter and the press.
@@ -268,7 +285,7 @@ final class UpdateHealthTilesTest extends WebDriverTestBase {
    * listed, nothing is unchecked, and the box prints.
    */
   public function testCalmNeedsEveryProjectChecked(): void {
-    $this->config('update_test.settings')->set('system_info', [
+    $this->config('update_test.settings')->set($this->updateTestInfoKey(), [
       '#all' => ['version' => '8.0.0'],
       'aaa_update_test' => [
         'project' => 'aaa_update_test',
@@ -460,8 +477,7 @@ final class UpdateHealthTilesTest extends WebDriverTestBase {
       $this->markTestSkipped('No project in this fixture lists included modules.');
     }
     $this->assertFalse((bool) $this->getSession()->evaluateScript("return document.querySelector('$item').open;"), 'The item is folded on load.');
-    $this->getSession()->executeScript("document.querySelector('$item > summary').focus();");
-    $summary->keyPress('Enter');
+    $this->sendKey($item . ' > summary', "\u{E007}");
     $this->assertJsCondition("document.querySelector('$item').open", 5000);
     // The facts are flat text: visible, with no nested disclosure.
     $this->assertTrue($page->find('css', $item . ' .mm-update-fact--includes dd')->isVisible());
@@ -509,6 +525,29 @@ final class UpdateHealthTilesTest extends WebDriverTestBase {
     foreach ($this->getSession()->getPage()->findAll('css', 'button[data-mm-tile]') as $tile) {
       $this->assertSame($tile->getAttribute($attribute), $tile->find('css', '.mm-update-tile__n')->getText());
     }
+  }
+
+  /**
+   * Sends one real key press to an element through WebDriver.
+   *
+   * Mink's keyPress() dispatches a synthetic event (syn.js). The browser
+   * does not treat it as user activation, so Enter on a summary never
+   * toggles its details. The WebDriver element endpoint focuses the element
+   * and sends a trusted key press, as a user would.
+   *
+   * @param string $css
+   *   CSS selector of the element.
+   * @param string $key
+   *   The key: a character, or a WebDriver key code such as "\u{E007}"
+   *   (Enter).
+   */
+  private function sendKey(string $css, string $key): void {
+    $element = $this->getSession()->getPage()->find('css', $css);
+    $this->assertNotNull($element, "Element $css exists.");
+    $this->getSession()->getDriver()->getWebDriverSession()
+      ->element('xpath', $element->getXpath())
+      // W3C chromedriver reads "text"; the legacy protocol reads "value".
+      ->postValue(['text' => $key, 'value' => [$key]]);
   }
 
 }

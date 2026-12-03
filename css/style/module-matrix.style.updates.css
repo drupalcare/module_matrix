@@ -405,7 +405,7 @@
 
 /* The group message beside Modules and Themes: a pill in the status token,
    green when all are up to date, amber when any needs attention. The text
-   says the status, so the colour is never the only cue. The pill paints its
+   says the status, so the color is never the only cue. The pill paints its
    own ground (--details-bg, the panel ground the status tokens are tuned
    for), so contrast does not depend on the admin theme behind it. Computed
    from the tokens (WCAG formula): light 6.08:1 green and 5.73:1 amber on
@@ -551,11 +551,11 @@
 }
 
 /*
- * The Drupal core item: the mood colour is the status colour of the mood
+ * The Drupal core item: the mood color is the status color of the mood
  * (happy green, alert amber, panic red). The face stroke on its tint needs
  * 3:1 and the speech line on its wash 4.5:1; both need measuring at the
  * release gate. The logo stands alone: no disc, ring or shadow (owner,
- * 2026-12-02); it is a single blue mark that is never recoloured.
+ * 2026-12-02); it is a single blue mark that is never recolored.
  */
 .mm-updates .mm-update-project--mood-happy {
   --mm-core-c: var(--mm-ok);
@@ -746,7 +746,7 @@
 /*
  * Owner 2026-12-02: the list column matches the rail panel (accent file,
  * .module-matrix-sidebar), and the notes + Last checked group matches the
- * filter bar panel. Same tokens, no new colours.
+ * filter bar panel. Same tokens, no new colors.
  */
 .mm-updates .mm-update-list {
   border: 1px solid var(--border-color);

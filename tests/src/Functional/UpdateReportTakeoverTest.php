@@ -60,7 +60,11 @@ class UpdateReportTakeoverTest extends BrowserTestBase {
     $assert->elementExists('css', '.mm-update-row .project-update__status');
     // The status icon is the module's own icon inside core's status class.
     $assert->elementExists('css', '.mm-update-row .project-update__status .mm-i[aria-hidden="true"]');
-    $assert->elementExists('css', '.mm-update-row .project-update__title a');
+    // Core's title class is kept on the summary, without core's link: a link
+    // inside <summary> would compete with the disclosure toggle. The project
+    // page link sits in the facts list and needs fetched release data.
+    $assert->elementExists('css', '.mm-update-row summary .project-update__title .mm-update-project__name');
+    $assert->elementNotExists('css', '.mm-update-row summary a');
     $assert->elementExists('css', '.mm-update-row[data-mm-update]');
     // Core's row status class is kept.
     $assert->elementExists('css', '.mm-update-row.color-success, .mm-update-row.color-warning, .mm-update-row.color-error');

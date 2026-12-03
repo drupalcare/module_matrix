@@ -729,6 +729,7 @@ form#system-modules-uninstall
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.375rem;
   }
 
   form#system-modules-uninstall

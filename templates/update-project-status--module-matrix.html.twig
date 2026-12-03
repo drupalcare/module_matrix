@@ -41,7 +41,7 @@
  * an unsupported or a revoked release is panic. Not checked has no mood, so
  * that row stays like every other. The faces are decorative
  * (aria-hidden); the status word and the versions carry the
- * meaning. The face files are inlined so their stroke follows the row colour.
+ * meaning. The face files are inlined so their stroke follows the row color.
  *
  * @see template_preprocess_update_project_status()
  */
@@ -120,8 +120,10 @@
             <strong class="mm-update-project__target">{{ pick_release.version }}</strong>
           </span>
         {%- else -%}
-          <span class="mm-update-sr">{{ 'Installed version'|t }}</span>
-          {{ existing_version }}
+          {% if existing_version is not empty %}
+            <span class="mm-update-sr">{{ 'Installed version'|t }}</span>
+            {{ existing_version }}
+          {% endif %}
         {%- endif -%}
       </span>
     </span>

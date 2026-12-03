@@ -73,9 +73,13 @@ class LegacyHookStaleContainerTest extends KernelTestBase implements CompilerPas
     // literal id from module_matrix.services.yml, so it reported this runtime
     // check as one that can never pass. The class resolver's own has() call
     // reads the same definitions this lists.
+    // The test container is a builder; the Symfony interface it is typed as
+    // on newer core does not declare getServiceIds().
+    /** @var \Drupal\Core\DependencyInjection\ContainerBuilder $container */
+    $container = $this->container;
     $this->assertNotContains(
       ModuleMatrixHooks::class,
-      $this->container->getServiceIds(),
+      $container->getServiceIds(),
       'The Hook class must be absent from the container, as on a site updated from 1.0.12 before a cache rebuild.'
     );
 

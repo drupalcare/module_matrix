@@ -66,31 +66,10 @@ form#system-modules .module-matrix-sidebar a .package-label {
   font-size: 0.875rem;
 }
 
-form#system-modules
-  .module-matrix-wrapper.right
-  .module-matrix-sidebar
-  .package-link-left,
-form#system-modules
-  .module-matrix-wrapper.right
-  .module-matrix-sidebar
-  .package-link-right {
+/* Right layout mirrors the icon and label only. The count keeps reading
+   "on / total": reversing it showed "546 / 110". */
+form#system-modules .module-matrix-wrapper.right .module-matrix-sidebar .package-link-left {
   flex-direction: row-reverse;
-}
-
-form#system-modules
-  .module-matrix-wrapper.right
-  .module-matrix-sidebar
-  a
-  span.off {
-  padding: 3px 3px 3px 0;
-}
-
-form#system-modules
-  .module-matrix-wrapper.right
-  .module-matrix-sidebar
-  a
-  span.on {
-  padding: 3px 0 3px 3px;
 }
 
 form#system-modules .module-matrix-wrapper.right .module-matrix-sidebar a {

@@ -51,6 +51,7 @@ class FilterRegistryTest extends KernelTestBase {
    */
   public function testGroupsKeepTheirMarkup(): void {
     $form = $this->alteredForm();
+    /** @var array<string, array{0: bool, 1: string, 2: list<string>}> $expected */
     $expected = [
       'status' => [FALSE, 'enable-filter', ['1', '0', 'unavailable']],
       'source' => [FALSE, 'source-filter', ['core', 'contrib', 'custom']],

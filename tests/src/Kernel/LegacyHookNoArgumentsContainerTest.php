@@ -72,14 +72,19 @@ class LegacyHookNoArgumentsContainerTest extends KernelTestBase implements Compi
   public function testHookServiceBuiltWithNoArguments(): void {
     // Control: the service is present and has no arguments, as the compiled
     // 1.1.1 container defines it. Without this a green result proves nothing.
-    $definition = $this->container->getDefinition(ModuleMatrixHooks::class);
+    // The test container is a builder; the Symfony interface it is typed as
+    // on newer core does not declare getDefinition().
+    /** @var \Drupal\Core\DependencyInjection\ContainerBuilder $container */
+    $container = $this->container;
+    $definition = $container->getDefinition(ModuleMatrixHooks::class);
     $this->assertSame([], $definition->getArguments());
     $this->assertFalse($definition->isAutowired());
 
     // The class resolver takes the service, so the constructor runs with no
-    // arguments. An ArgumentCountError here is the HTTP 500 of the defect.
-    $hooks = $this->container->get('class_resolver')->getInstanceFromDefinition(ModuleMatrixHooks::class);
-    $this->assertInstanceOf(ModuleMatrixHooks::class, $hooks);
+    // arguments. An ArgumentCountError here is the HTTP 500 of the defect,
+    // so reaching the next line is the check: the resolver is typed to return
+    // the class it is given, which makes an instanceof assertion redundant.
+    $this->container->get('class_resolver')->getInstanceFromDefinition(ModuleMatrixHooks::class);
 
     $help = module_matrix_help('help.page.module_matrix', $this->container->get('current_route_match'));
     $this->assertIsString($help);

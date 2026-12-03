@@ -58,16 +58,24 @@ class UpdateFilterTest extends KernelTestBase {
    *   The altered form.
    */
   protected function alteredForm(array $buckets, array $no_row = []): array {
-    $hooks = new class($buckets) extends ModuleMatrixHooks {
+    // The parent constructor resolves every dependency the alter reads from
+    // the Kernel container. Only the update buckets are fixed, through a
+    // method, so the double keeps the parent's constructor signature.
+    $hooks = new class extends ModuleMatrixHooks {
 
-      public function __construct(array $buckets) {
-        // Initialise every dependency the alter reads; the real services
-        // resolve in a Kernel test. Only the update buckets are fixed.
-        parent::__construct();
+      /**
+       * Fixes the update buckets the alter reads.
+       *
+       * @param array<string, string> $buckets
+       *   Bucket names keyed by module machine name.
+       */
+      public function withBuckets(array $buckets): static {
         $this->updateBuckets = $buckets;
+        return $this;
       }
 
     };
+    $hooks->withBuckets($buckets);
     $form = ['modules' => ['Test' => []]];
     foreach (array_diff(array_keys($buckets), $no_row) as $module_name) {
       $form['modules']['Test'][$module_name] = ['name' => ['#markup' => $module_name]];
@@ -120,7 +128,7 @@ class UpdateFilterTest extends KernelTestBase {
   public function testSingularPill(): void {
     $this->setUpCurrentUser([], ['administer site configuration']);
     $form = $this->alteredForm(['a' => UpdateStatus::NOT_CURRENT]);
-    $this->assertSame('1 needs an update (0 security)', strip_tags((string) $form['filters']['status_line']['update_summary']['#title']));
+    $this->assertSame('1 needs an update', strip_tags((string) $form['filters']['status_line']['update_summary']['#title']));
   }
 
   /**

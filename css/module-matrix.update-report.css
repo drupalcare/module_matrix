@@ -555,12 +555,12 @@
 /* The chevron keeps its own size (owner 2026-12-02), not --mm-update-icon;
    this rule comes after the shared .mm-i size rule with the same weight. */
 .mm-updates .mm-update-project__chevron {
-  inline-size: 1rem;
-  block-size: 1rem;
-  font-size: 1rem;
   /* The Extend page's chevron timing (module-matrix.details.css). */
   transition: transform 0.3s ease-in-out;
   transform: rotate(-90deg);
+  font-size: 1rem;
+  inline-size: 1rem;
+  block-size: 1rem;
 }
 
 /* While the script closes an item ([data-mm-anim="closing"]) [open] stays
@@ -614,7 +614,7 @@
 /*
  * The Drupal core item only (.mm-update-project--core): a mood face in the
  * summary, and one speech line under it. 40px face folded, 64px opened.
- * Colours are in
+ * Colors are in
  * css/style/module-matrix.style.updates.css.
  */
 .mm-updates .mm-update-core__speaker {
@@ -853,12 +853,12 @@
 }
 
 .mm-updates .mm-update-openall .mm-i {
+  transition: transform 150ms ease;
+  font-size: 1rem;
   /* The size of the row chevrons (.mm-update-project__chevron), not
      --mm-update-icon (owner 2026-12-02). */
   inline-size: 1rem;
   block-size: 1rem;
-  font-size: 1rem;
-  transition: transform 150ms ease;
 }
 
 .mm-updates .mm-update-openall[data-mm-all="open"] .mm-i {

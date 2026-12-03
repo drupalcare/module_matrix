@@ -54,11 +54,7 @@ form#system-modules .module-matrix-filters > .fieldset-wrapper > :first-child {
   width: 100%;
 }
 
-form#system-modules
-  .module-matrix-filters
-  > .fieldset-wrapper
-  > :first-child
-  label {
+form#system-modules .module-matrix-filters > .fieldset-wrapper > :first-child label {
   display: none;
   width: 0;
   height: 0;
@@ -103,11 +99,7 @@ form#system-modules .module-matrix-filters fieldset.form-checkboxes legend,
   line-height: 1.75rem;
 }
 
-form#system-modules
-  .module-matrix-filters
-  fieldset.form-checkboxes
-  legend
-  span {
+form#system-modules .module-matrix-filters fieldset.form-checkboxes legend span {
   margin-right: 16px;
   margin-bottom: 12px;
 }
@@ -144,25 +136,17 @@ form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper {
   gap: 0 1.25rem;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper::before {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper::before {
   content: none;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > .form-item:has(input[type="text"]) {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .form-item:has(input[type="text"]) {
   grid-area: search;
   inline-size: auto;
   min-inline-size: 12rem;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > .mm-filter-status {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .mm-filter-status {
   grid-area: count;
   min-block-size: 1.25rem;
   padding-block-start: 0.25rem;
@@ -177,14 +161,8 @@ form#system-modules
  * text colors so it stays AA in Claro, Gin light and Gin dark:
  * #5c3d00 on #fff3d1 is about 9:1, #8a1c0f on #fff3d1 about 8:1.
  */
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  .mm-filter-status
-  > .mm-filter-count,
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  .mm-filter-status
-  > .mm-update-summary {
+form#system-modules .module-matrix-filters.mm-filter-bar .mm-filter-status > .mm-filter-count,
+form#system-modules .module-matrix-filters.mm-filter-bar .mm-filter-status > .mm-update-summary {
   display: inline;
 }
 
@@ -209,36 +187,26 @@ form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-pill:hover {
   text-decoration: underline;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  .mm-update-pill:focus-visible {
+form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-pill:focus-visible {
   outline: 2px solid #5c3d00;
   outline-offset: 2px;
   box-shadow: none;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  .mm-update-pill
-  .mm-update-security {
+form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-pill .mm-update-security {
   color: #8a1c0f;
   font-weight: 700;
 }
 
 @media (forced-colors: active) {
   form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-pill,
-  form#system-modules
-    .module-matrix-filters.mm-filter-bar
-    .mm-update-pill
-    .mm-update-security {
+  form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-pill .mm-update-security {
     color: LinkText;
     border-color: LinkText;
     background-color: Canvas;
   }
 
-  form#system-modules
-    .module-matrix-filters.mm-filter-bar
-    .mm-update-pill:focus-visible {
+  form#system-modules .module-matrix-filters.mm-filter-bar .mm-update-pill:focus-visible {
     outline-color: Highlight;
   }
 }
@@ -248,36 +216,21 @@ form#system-modules .module-matrix-filters.mm-filter-bar input#reset-filters {
   align-self: center;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > .mm-toggle {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .mm-toggle {
   grid-area: toggle;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > .module-matrix-status,
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > .module-matrix-source {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .module-matrix-status,
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .module-matrix-source {
   align-self: start;
   margin-block-start: 0.875rem;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > .module-matrix-status {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .module-matrix-status {
   grid-area: status;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > .module-matrix-source {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .module-matrix-source {
   grid-area: source;
   justify-self: start;
 }
@@ -300,10 +253,7 @@ form#system-modules .module-matrix-filters.mm-filter-bar {
   container: mm-filter-bar / inline-size;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > details.module-matrix-more {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > details.module-matrix-more {
   grid-area: more;
   align-self: end;
   justify-self: end;
@@ -314,30 +264,20 @@ form#system-modules
   box-shadow: none;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > details.module-matrix-more[open] {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > details.module-matrix-more[open] {
   position: relative;
   grid-area: drawer;
   align-self: start;
   justify-self: stretch;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  > .fieldset-wrapper
-  > details.module-matrix-more[open]
-  > summary {
+form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > details.module-matrix-more[open] > summary {
   position: absolute;
   inset-block-end: 100%;
   inset-inline-end: 0;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  details.module-matrix-more
-  > summary {
+form#system-modules .module-matrix-filters.mm-filter-bar details.module-matrix-more > summary {
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
@@ -358,17 +298,11 @@ form#system-modules
   block-size: var(--mm-more-size);
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  details.module-matrix-more
-  > summary::-webkit-details-marker {
+form#system-modules .module-matrix-filters.mm-filter-bar details.module-matrix-more > summary::-webkit-details-marker {
   display: none;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  details.module-matrix-more
-  > summary::marker {
+form#system-modules .module-matrix-filters.mm-filter-bar details.module-matrix-more > summary::marker {
   content: "";
 }
 
@@ -378,28 +312,16 @@ form#system-modules
  * opacity 0 until :focus or :active, Claro details.css:188-197, 307-310).
  * Both are removed; the :focus-visible outline below is the focus indicator.
  */
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  details.module-matrix-more
-  > summary::before,
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  details.module-matrix-more
-  > summary::after {
+form#system-modules .module-matrix-filters.mm-filter-bar details.module-matrix-more > summary::before,
+form#system-modules .module-matrix-filters.mm-filter-bar details.module-matrix-more > summary::after {
   content: none;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  details.module-matrix-more
-  > summary:hover {
+form#system-modules .module-matrix-filters.mm-filter-bar details.module-matrix-more > summary:hover {
   background: var(--filter-bg, transparent);
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  details.module-matrix-more
-  > summary:focus-visible {
+form#system-modules .module-matrix-filters.mm-filter-bar details.module-matrix-more > summary:focus-visible {
   outline: 2px solid var(--focus, currentColor);
   outline-offset: 2px;
 }
@@ -419,10 +341,7 @@ form#system-modules .module-matrix-filters.mm-filter-bar .mm-more-on[hidden] {
   display: none;
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  details.module-matrix-more
-  > :not(summary) {
+form#system-modules .module-matrix-filters.mm-filter-bar details.module-matrix-more > :not(summary) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.375rem;
@@ -431,10 +350,7 @@ form#system-modules
   border-block-start: 1px solid var(--border-color, currentColor);
 }
 
-form#system-modules
-  .module-matrix-filters.mm-filter-bar
-  details.module-matrix-more
-  .form-item {
+form#system-modules .module-matrix-filters.mm-filter-bar details.module-matrix-more .form-item {
   margin: 0;
 }
 
@@ -472,9 +388,7 @@ form#system-modules .module-matrix-filters .mm-toggle[aria-pressed="true"] {
   background: var(--accent-color, currentColor);
 }
 
-form#system-modules
-  .module-matrix-filters
-  .mm-toggle[aria-pressed="true"]::before {
+form#system-modules .module-matrix-filters .mm-toggle[aria-pressed="true"]::before {
   flex: none;
   content: "";
   background-color: currentColor;
@@ -499,26 +413,16 @@ form#system-modules
       "more more more more";
   }
 
-  form#system-modules
-    .module-matrix-filters.mm-filter-bar
-    > .fieldset-wrapper
-    > details.module-matrix-more {
+  form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > details.module-matrix-more {
     margin-block-start: 0.625rem;
   }
 
-  form#system-modules
-    .module-matrix-filters.mm-filter-bar
-    > .fieldset-wrapper
-    > details.module-matrix-more[open] {
+  form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > details.module-matrix-more[open] {
     position: static;
     grid-area: more;
   }
 
-  form#system-modules
-    .module-matrix-filters.mm-filter-bar
-    > .fieldset-wrapper
-    > details.module-matrix-more[open]
-    > summary {
+  form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > details.module-matrix-more[open] > summary {
     position: static;
     display: flex;
     inline-size: fit-content;
@@ -542,24 +446,15 @@ form#system-modules
     row-gap: 0.5rem;
   }
 
-  form#system-modules
-    .module-matrix-filters.mm-filter-bar
-    > .fieldset-wrapper
-    > .form-item:has(input[type="text"]) {
+  form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .form-item:has(input[type="text"]) {
     min-inline-size: 0;
   }
 
-  form#system-modules
-    .module-matrix-filters.mm-filter-bar
-    > .fieldset-wrapper
-    > .mm-filter-status {
+  form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .mm-filter-status {
     margin-block-start: -0.25rem;
   }
 
-  form#system-modules
-    .module-matrix-filters.mm-filter-bar
-    > .fieldset-wrapper
-    > .mm-toggle {
+  form#system-modules .module-matrix-filters.mm-filter-bar > .fieldset-wrapper > .mm-toggle {
     justify-self: start;
   }
 }
@@ -571,9 +466,7 @@ form#system-modules
     background: Highlight;
   }
 
-  form#system-modules
-    .module-matrix-filters
-    .mm-toggle[aria-pressed="true"]::before {
+  form#system-modules .module-matrix-filters .mm-toggle[aria-pressed="true"]::before {
     background-color: HighlightText;
   }
 }

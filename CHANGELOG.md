@@ -60,6 +60,10 @@ Covers issue [#3643255](https://www.drupal.org/project/module_matrix/issues/3643
 - Available updates report: after "Show these", a reload keeps the not installed view, because it is now kept in the address. After a side rail link filters the list, keyboard focus moves to the list.
 - Available updates report: side rail labels wrap onto a second line instead of being cut off, so they stay readable at large text sizes. The project status headings use the report's own background for better contrast.
 - Composer commands: the project name check is stricter. A name that ends in a line break no longer gets a command. Valid names are not affected.
+- The help page no longer fails with a type error when README.md is missing.
+- Extend page, packages on the right: the package counts read "110 / 546" again instead of "546 / 110".
+- Narrow screens: the package strip no longer rests scrolled 6px, so the first package keeps its inner spacing.
+- Labels with no value are hidden: the compact Version line and the empty row under it, the "Stability: Unknown" chip, the screen-reader "Installed version" text on the report when a project has no version, "(0 security)" in the Extend update pill, and "+0 not installed" on the health tiles.
 - Available updates report: "Compatible" and "Not compatible" are now translatable as whole strings, and the version summary for screen readers reads as one sentence. A site with its own translation of these needs to translate them again.
 
 ## [1.1.1] - 2026-11-27

@@ -534,11 +534,7 @@
 }
 
 .mm-settings .mm-draw--mode-none {
-  background: repeating-linear-gradient(
-    135deg,
-    var(--mx-line) 0 6px,
-    transparent 6px 12px
-  );
+  background: repeating-linear-gradient(135deg, var(--mx-line) 0 6px, transparent 6px 12px);
 }
 
 .mm-settings .mm-draw--mode-none i {
@@ -967,11 +963,9 @@
 
 /* The preview follows the field checkboxes and Compact Layout. */
 .mm-settings:has(input[name="module_version"]:not(:checked)) [data-k="version"],
-.mm-settings:has(input[name="module_machine_name"]:not(:checked))
-  [data-k="machine"],
+.mm-settings:has(input[name="module_machine_name"]:not(:checked)) [data-k="machine"],
 .mm-settings:has(input[name="module_status"]:not(:checked)) [data-k="status"],
-.mm-settings:has(input[name="module_requires"]:not(:checked))
-  [data-k="requires"],
+.mm-settings:has(input[name="module_requires"]:not(:checked)) [data-k="requires"],
 .mm-settings:has(input[name="module_project"]:not(:checked)) [data-k="project"],
 .mm-settings:has(input[name="module_links"]:not(:checked)) [data-k="links"],
 .mm-settings:has(input[name="compact_layout"]:checked) .mm-pv-meta {
@@ -987,9 +981,7 @@
   --pon: #81c784;
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked)
-  .mm-pv-row
-  .sw::after {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked) .mm-pv-row .sw::after {
   background: #111417;
 }
 
@@ -1004,98 +996,62 @@
   font-family: serif;
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
-    input[name="accent_color"][value="teal"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="teal"]:checked) .mm-pv {
   --pa: #2b6f69;
   --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
-    input[name="accent_color"][value="coral"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="coral"]:checked) .mm-pv {
   --pa: #a8473f;
   --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
-    input[name="accent_color"][value="indigo"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="indigo"]:checked) .mm-pv {
   --pa: #4a56a6;
   --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
-    input[name="accent_color"][value="gold"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="gold"]:checked) .mm-pv {
   --pa: #7d5a14;
   --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
-    input[name="accent_color"][value="slate"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="slate"]:checked) .mm-pv {
   --pa: #4b5f69;
   --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(
-    input[name="accent_color"][value="neutral"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="light"]:checked):has(input[name="accent_color"][value="neutral"]:checked) .mm-pv {
   --pa: #4f555b;
   --psoft: color-mix(in srgb, var(--pa) 12%, #fff);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
-    input[name="accent_color"][value="teal"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="teal"]:checked) .mm-pv {
   --pa: #7cc9bf;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
-    input[name="accent_color"][value="coral"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="coral"]:checked) .mm-pv {
   --pa: #f0a39a;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
-    input[name="accent_color"][value="indigo"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="indigo"]:checked) .mm-pv {
   --pa: #aab3ec;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
-    input[name="accent_color"][value="gold"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="gold"]:checked) .mm-pv {
   --pa: #e3c27a;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
-    input[name="accent_color"][value="slate"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="slate"]:checked) .mm-pv {
   --pa: #aebfc7;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }
 
-.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(
-    input[name="accent_color"][value="neutral"]:checked
-  )
-  .mm-pv {
+.mm-settings:has(input[name="style_mode"][value="dark"]:checked):has(input[name="accent_color"][value="neutral"]:checked) .mm-pv {
   --pa: #c3c7cb;
   --psoft: color-mix(in srgb, var(--pa) 18%, #121417);
 }

@@ -1162,6 +1162,9 @@ form#system-modules-uninstall input[type="radio"]:disabled:checked::after,
     gap: 0.25rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    /* Snap inside the padding: without it the strip rests scrolled 6px and
+       the first package touches the border. */
+    scroll-padding-inline: 0.375rem;
   }
 
   form#system-modules .module-matrix-sidebar a,
