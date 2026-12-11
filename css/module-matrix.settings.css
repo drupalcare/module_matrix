@@ -327,10 +327,13 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
 }
 
+/* Selectify sets flex on any form item holding its radio or checkbox, which
+   squashes the drawings; the tile keeps its grid. */
 .mm-settings .mm-tile {
   position: relative;
-  display: grid;
+  display: grid !important;
   grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
   align-items: start;
   margin: 0;
   padding: 12px;
