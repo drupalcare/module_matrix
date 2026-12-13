@@ -9,6 +9,10 @@ drupal.org.
 
 ## [Unreleased]
 
+### Fixed
+- Update Status settings: the selected radio no longer shows a stray check mark when the Selectify module is enabled.
+- Module Matrix settings: the preview drawings on the choice tiles are no longer squashed when the Selectify module is enabled.
+
 ## [1.2.0] - 2026-12-03
 
 Covers issue [#3643255](https://www.drupal.org/project/module_matrix/issues/3643255).

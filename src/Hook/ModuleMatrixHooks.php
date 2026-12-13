@@ -1327,6 +1327,15 @@ class ModuleMatrixHooks implements ContainerInjectionInterface {
     $form['#attributes']['class'][] = 'mm-updates';
     $form['#attributes']['class'][] = 'mm-updates--settings';
     if ($styled) {
+      // The style mode draws the radios and the switch, not Selectify.
+      foreach ($panels as $key => $panel) {
+        foreach ($panel['elements'] as $name) {
+          $type = $form[$key]['body'][$name]['#type'] ?? '';
+          if ($type === 'radios' || $type === 'checkbox') {
+            $form[$key]['body'][$name]['#attributes']['data-selectify-skip'] = 'true';
+          }
+        }
+      }
       $form['#attributes']['class'][] = 'mm-updates--styled';
       $form['#attached']['library'][] = 'module_matrix/matrix-style-updates';
       $form['#attached']['library'][] = 'module_matrix/matrix-style-' . $visibility['style_mode'] . '-' . $visibility['accent_color'];

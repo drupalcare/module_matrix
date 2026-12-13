@@ -1045,10 +1045,10 @@ form#system-modules-uninstall
   clip-path: inset(0 0 0 100%) !important;
 }
 
-/* C. Radio (none rendered today; shipped so any radio matches the family). */
-form#system-modules input[type="radio"],
-form#system-modules-uninstall input[type="radio"],
-.mm-updates input[type="radio"] {
+/* C. Radio. :is() gives every page the form id's weight, so a module that also
+   styles radios (Selectify repeats its class) cannot win on .mm-updates. */
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"] {
   position: relative !important;
   display: inline-block !important;
   overflow: visible !important;
@@ -1077,16 +1077,14 @@ form#system-modules-uninstall input[type="radio"],
   max-block-size: 1.125rem !important;
 }
 
-form#system-modules input[type="radio"]::before,
-form#system-modules-uninstall input[type="radio"]::before,
-.mm-updates input[type="radio"]::before {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"]::before {
   display: none !important;
   content: none !important;
 }
 
-form#system-modules input[type="radio"]::after,
-form#system-modules-uninstall input[type="radio"]::after,
-.mm-updates input[type="radio"]::after {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"]::after {
   position: absolute !important;
   display: block !important;
   margin: auto !important;
@@ -1105,51 +1103,44 @@ form#system-modules-uninstall input[type="radio"]::after,
   scale: 0 !important;
 }
 
-form#system-modules input[type="radio"]:hover,
-form#system-modules-uninstall input[type="radio"]:hover,
-.mm-updates input[type="radio"]:hover {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"]:hover {
   border-color: var(--text-color) !important;
 }
 
-form#system-modules input[type="radio"]:active,
-form#system-modules-uninstall input[type="radio"]:active,
-.mm-updates input[type="radio"]:active {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"]:active {
   scale: 0.9 !important;
 }
 
-form#system-modules input[type="radio"]:checked,
-form#system-modules-uninstall input[type="radio"]:checked,
-.mm-updates input[type="radio"]:checked {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"]:checked {
   border-color: var(--accent-color) !important;
 }
 
-form#system-modules input[type="radio"]:checked::after,
-form#system-modules-uninstall input[type="radio"]:checked::after,
-.mm-updates input[type="radio"]:checked::after {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"]:checked::after {
   scale: 1 !important;
   transition: scale 200ms var(--mm-ease-pop) !important;
 }
 
-form#system-modules input[type="radio"]:focus-visible,
-form#system-modules-uninstall input[type="radio"]:focus-visible,
-.mm-updates input[type="radio"]:focus-visible {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"]:focus-visible {
   outline: 2px solid var(--checkbox-focus-outline) !important;
   outline-offset: 2px !important;
   box-shadow: var(--focus-shadow) !important;
 }
 
-form#system-modules input[type="radio"]:disabled,
-form#system-modules-uninstall input[type="radio"]:disabled,
-.mm-updates input[type="radio"]:disabled {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"]:disabled {
   cursor: not-allowed !important;
   border-style: solid !important;
   background: var(--checkbox-disabled-bg) !important;
   scale: 1 !important;
 }
 
-form#system-modules input[type="radio"]:disabled:checked::after,
-form#system-modules-uninstall input[type="radio"]:disabled:checked::after,
-.mm-updates input[type="radio"]:disabled:checked::after {
+:is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+  input[type="radio"]:disabled:checked::after {
   background: var(--ctl-color) !important;
 }
 
@@ -1305,24 +1296,21 @@ form#system-modules-uninstall input[type="radio"]:disabled:checked::after,
     background: Canvas !important;
   }
 
-  form#system-modules input[type="radio"],
-  form#system-modules-uninstall input[type="radio"],
-  .mm-updates input[type="radio"] {
+  :is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+    input[type="radio"] {
     forced-color-adjust: none !important;
     border: 1.5px solid CanvasText !important;
     background: Canvas !important;
   }
 
-  form#system-modules input[type="radio"]:checked,
-  form#system-modules-uninstall input[type="radio"]:checked,
-  .mm-updates input[type="radio"]:checked {
+  :is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+    input[type="radio"]:checked {
     border-color: Highlight !important;
     background: Highlight !important;
   }
 
-  form#system-modules input[type="radio"]::after,
-  form#system-modules-uninstall input[type="radio"]::after,
-  .mm-updates input[type="radio"]::after {
+  :is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+    input[type="radio"]::after {
     background: HighlightText !important;
   }
 
@@ -1369,14 +1357,10 @@ form#system-modules-uninstall input[type="radio"]:disabled:checked::after,
       .mm-updates
     )
     input[type="checkbox"]:is(:checked, :not(:checked))::after,
-  form#system-modules input[type="radio"]:is(:checked, :not(:checked)),
-  form#system-modules input[type="radio"]:is(:checked, :not(:checked))::after,
-  form#system-modules-uninstall
+  :is(form#system-modules, form#system-modules-uninstall, .mm-updates)
     input[type="radio"]:is(:checked, :not(:checked)),
-  .mm-updates input[type="radio"]:is(:checked, :not(:checked)),
-  form#system-modules-uninstall
-    input[type="radio"]:is(:checked, :not(:checked))::after,
-  .mm-updates input[type="radio"]:is(:checked, :not(:checked))::after {
+  :is(form#system-modules, form#system-modules-uninstall, .mm-updates)
+    input[type="radio"]:is(:checked, :not(:checked))::after {
     transition-delay: 0s !important;
     transition-duration: 0s !important;
   }

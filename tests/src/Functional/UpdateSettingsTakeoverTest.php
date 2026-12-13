@@ -71,6 +71,11 @@ class UpdateSettingsTakeoverTest extends BrowserTestBase {
     $assert->statusCodeEquals(200);
 
     $assert->elementExists('css', 'form.mm-updates.mm-updates--settings.mm-updates--styled');
+    // Module Matrix draws these controls, so each one opts out of Selectify.
+    $assert->elementExists('css', '.mm-update-panel__body input[type="radio"]');
+    foreach (['radio', 'checkbox'] as $type) {
+      $assert->elementNotExists('css', '.mm-update-panel__body input[type="' . $type . '"]:not([data-selectify-skip])');
+    }
     $assert->linkExists('Adjust layout and options');
     $assert->elementsCount('css', 'form h2.mm-update-panel__title', 2);
     $assert->elementTextEquals('xpath', '(//form//h2[contains(@class, "mm-update-panel__title")])[1]', 'Checking');
