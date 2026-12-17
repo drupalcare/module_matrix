@@ -21,10 +21,11 @@ form#system-modules-uninstall * {
 }
 
 form#system-modules-uninstall .module-matrix-wrapper.uninstall {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 16px 0;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 0;
 }
 
 /* List container */
@@ -81,11 +82,70 @@ form#system-modules-uninstall .name-package .checkbox * {
   margin: 0;
 }
 
-@media (max-width: 768px) {
+/* ---------- Below 992px: rail becomes a scroll strip, rows stack ---------- */
+@media (max-width: 61.99rem) {
+  form#system-modules-uninstall .module-matrix-wrapper.uninstall,
+  form#system-modules-uninstall .module-matrix-wrapper.uninstall.right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  form#system-modules-uninstall .module-matrix-wrapper.uninstall.right .module-matrix-sidebar {
+    order: 0;
+  }
+
+  form#system-modules-uninstall .module-matrix-sidebar {
+    position: static;
+    display: flex;
+    gap: 4px;
+    max-block-size: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.375rem;
+  }
+
+  form#system-modules-uninstall .module-matrix-wrapper.uninstall.top .module-matrix-sidebar {
+    flex-wrap: nowrap;
+  }
+
+  form#system-modules-uninstall .package-link {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  form#system-modules-uninstall .module-matrix-list-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  form#system-modules-uninstall .module-matrix-item-details {
+    padding-inline-start: 24px;
+  }
+}
+
+@media (max-width: 48rem) {
   form#system-modules-uninstall .module-matrix-list-inner {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+  }
+}
+
+@media (max-width: 30rem) {
+  form#system-modules-uninstall {
+    padding: 8px;
+  }
+
+  form#system-modules-uninstall .module-matrix-item-details {
+    padding-inline-start: 0;
+  }
+
+  form#system-modules-uninstall #edit-actions {
+    align-self: stretch;
+  }
+
+  form#system-modules-uninstall #edit-actions input.button--primary {
+    inline-size: 100%;
   }
 }
 

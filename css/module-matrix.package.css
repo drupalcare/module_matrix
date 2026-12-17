@@ -42,11 +42,6 @@ form#system-modules .module-matrix-sidebar .package-link-left {
   gap: 4px;
 }
 
-form#system-modules .module-matrix-wrapper.right .module-matrix-sidebar a,
-form#system-modules .module-matrix-wrapper.left .module-matrix-sidebar a {
-  width: 100%;
-}
-
 form#system-modules .module-matrix-sidebar {
   -webkit-text-decoration: none;
   text-decoration: none;
@@ -92,4 +87,11 @@ form#system-modules .module-matrix-sidebar a span.off {
 
 form#system-modules .module-matrix-sidebar a span.total {
   padding: 3px 6px;
+}
+
+@media (min-width: 62rem) {
+  form#system-modules .module-matrix-wrapper.right .module-matrix-sidebar a,
+  form#system-modules .module-matrix-wrapper.left .module-matrix-sidebar a {
+    width: 100%;
+  }
 }

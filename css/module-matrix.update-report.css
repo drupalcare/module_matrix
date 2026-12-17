@@ -214,7 +214,7 @@
 
 /* The narrow strip (shared rail rules under 992px) needs the links as direct
    flex items, so the wrapper steps out of the box tree there. */
-@media (max-width: 991px) {
+@media (max-width: 61.99rem) {
   .mm-updates .mm-update-rail__inner {
     display: contents;
   }

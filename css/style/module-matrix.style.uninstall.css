@@ -37,18 +37,13 @@ form#system-modules-uninstall .mm-mark {
   flex: none;
   inline-size: 14px;
   block-size: 14px;
-  background: radial-gradient(
-      circle,
-      var(--accent-color) 1.5px,
-      transparent 1.9px
-    )
-    0 0 / 33.333% 33.333% repeat;
+  background: radial-gradient(circle, var(--accent-color) 1.5px, transparent 1.9px) 0 0 / 33.333% 33.333% repeat;
 }
 
 /* ---------- Command bar: core's search field ---------- */
 form#system-modules-uninstall .table-filter {
   position: sticky;
-  inset-block-start: var(--drupal-displace-offset-top, 0px);
+  inset-block-start: var(--drupal-displace-offset-top, 0);
   z-index: 2;
   margin: 0;
   padding: 12px;
@@ -116,21 +111,11 @@ form#system-modules-uninstall .table-filter .description {
 }
 
 /* ---------- Wrapper: rail + list ---------- */
-form#system-modules-uninstall .module-matrix-wrapper.uninstall {
-  display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-  padding: 0;
-}
-
 form#system-modules-uninstall .module-matrix-wrapper.uninstall.right {
   grid-template-columns: minmax(0, 1fr) 248px;
 }
 
-form#system-modules-uninstall
-  .module-matrix-wrapper.uninstall.right
-  .module-matrix-sidebar {
+form#system-modules-uninstall .module-matrix-wrapper.uninstall.right .module-matrix-sidebar {
   order: 2;
 }
 
@@ -152,9 +137,7 @@ form#system-modules-uninstall .module-matrix-sidebar {
   background: var(--package-bg);
 }
 
-form#system-modules-uninstall
-  .module-matrix-wrapper.uninstall.top
-  .module-matrix-sidebar {
+form#system-modules-uninstall .module-matrix-wrapper.uninstall.top .module-matrix-sidebar {
   position: static;
   display: flex;
   flex-wrap: wrap;
@@ -256,9 +239,7 @@ form#system-modules-uninstall .module-matrix-list-inner > * {
   padding: 0;
 }
 
-form#system-modules-uninstall
-  .module-matrix-list-inner
-  + .module-matrix-list-inner {
+form#system-modules-uninstall .module-matrix-list-inner + .module-matrix-list-inner {
   border-block-start: 1px solid var(--border-color);
 }
 
@@ -268,15 +249,12 @@ form#system-modules-uninstall .module-matrix-list-inner:hover {
 }
 
 /* Picked for uninstall: tinted in the destructive tone, bar at inline-start. */
-form#system-modules-uninstall
-  .module-matrix-list-inner:has(input[type="checkbox"]:checked) {
+form#system-modules-uninstall .module-matrix-list-inner:has(input[type="checkbox"]:checked) {
   background: color-mix(in sRGB, var(--off-color) 6%, var(--details-bg));
   box-shadow: inset 3px 0 0 var(--off-color);
 }
 
-[dir="rtl"]
-  form#system-modules-uninstall
-  .module-matrix-list-inner:has(input[type="checkbox"]:checked) {
+[dir="rtl"] form#system-modules-uninstall .module-matrix-list-inner:has(input[type="checkbox"]:checked) {
   box-shadow: inset -3px 0 0 var(--off-color);
 }
 
@@ -374,9 +352,7 @@ form#system-modules-uninstall .matrix-details-header .text {
   min-inline-size: 0;
 }
 
-form#system-modules-uninstall
-  .matrix-details-header[aria-expanded="false"]
-  .text {
+form#system-modules-uninstall .matrix-details-header[aria-expanded="false"] .text {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -390,9 +366,7 @@ form#system-modules-uninstall .matrix-details-header-icon {
   font-size: 1rem;
 }
 
-form#system-modules-uninstall
-  .matrix-details-header[aria-expanded="true"]
-  .matrix-details-header-icon {
+form#system-modules-uninstall .matrix-details-header[aria-expanded="true"] .matrix-details-header-icon {
   rotate: 180deg;
 }
 
@@ -536,9 +510,7 @@ form#system-modules-uninstall input[type="checkbox"] {
   --mm-tg-on: var(--off-color);
 }
 
-form#system-modules-uninstall
-  .module-matrix-list-inner:has(input[type="checkbox"]:disabled)
-  .name {
+form#system-modules-uninstall .module-matrix-list-inner:has(input[type="checkbox"]:disabled) .name {
   cursor: not-allowed !important;
 }
 
@@ -665,18 +637,14 @@ form#system-modules-uninstall #edit-actions input.button--primary:hover {
   background: color-mix(in sRGB, var(--off-color) 86%, var(--text-color));
 }
 
-form#system-modules-uninstall
-  #edit-actions
-  input.button--primary:focus-visible {
+form#system-modules-uninstall #edit-actions input.button--primary:focus-visible {
   outline: 2px solid var(--off-color);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in sRGB, var(--off-color) 22%, transparent);
 }
 
 /* ---------- Grid layout: cards return only here ---------- */
-form#system-modules-uninstall
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list {
+form#system-modules-uninstall .module-matrix-wrapper.grid-layout .module-matrix-list {
   display: grid;
   overflow: visible;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
@@ -685,9 +653,7 @@ form#system-modules-uninstall
   gap: 12px;
 }
 
-form#system-modules-uninstall
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list-inner {
+form#system-modules-uninstall .module-matrix-wrapper.grid-layout .module-matrix-list-inner {
   grid-template-columns: minmax(0, 1fr);
   padding: 12px;
   border: 1px solid var(--border-color);
@@ -695,80 +661,12 @@ form#system-modules-uninstall
   background: var(--details-bg);
 }
 
-form#system-modules-uninstall
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list-inner
-  + .module-matrix-list-inner {
+form#system-modules-uninstall .module-matrix-wrapper.grid-layout .module-matrix-list-inner + .module-matrix-list-inner {
   border-block-start: 1px solid var(--border-color);
 }
 
-form#system-modules-uninstall
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list-inner:has(input[type="checkbox"]:checked) {
+form#system-modules-uninstall .module-matrix-wrapper.grid-layout .module-matrix-list-inner:has(input[type="checkbox"]:checked) {
   box-shadow: inset 0 3px 0 var(--off-color);
-}
-
-/* ---------- Below 992px: rail becomes a scroll strip, rows stack ---------- */
-@media (max-width: 61.99rem) {
-  form#system-modules-uninstall .module-matrix-wrapper.uninstall,
-  form#system-modules-uninstall .module-matrix-wrapper.uninstall.right {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  form#system-modules-uninstall
-    .module-matrix-wrapper.uninstall.right
-    .module-matrix-sidebar {
-    order: 0;
-  }
-
-  form#system-modules-uninstall .module-matrix-sidebar {
-    position: static;
-    display: flex;
-    gap: 4px;
-    max-block-size: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 0.375rem;
-  }
-
-  form#system-modules-uninstall
-    .module-matrix-wrapper.uninstall.top
-    .module-matrix-sidebar {
-    flex-wrap: nowrap;
-  }
-
-  form#system-modules-uninstall .package-link {
-    flex: none;
-    scroll-snap-align: start;
-  }
-
-  form#system-modules-uninstall .module-matrix-list-inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
-
-  form#system-modules-uninstall .module-matrix-item-details {
-    padding-inline-start: 24px;
-  }
-}
-
-@media (max-width: 30rem) {
-  form#system-modules-uninstall {
-    padding: 8px;
-  }
-
-  form#system-modules-uninstall .module-matrix-item-details {
-    padding-inline-start: 0;
-  }
-
-  form#system-modules-uninstall #edit-actions {
-    align-self: stretch;
-  }
-
-  form#system-modules-uninstall #edit-actions input.button--primary {
-    inline-size: 100%;
-  }
 }
 
 /* ---------- Forced colors: keep every state visible ---------- */
@@ -798,8 +696,7 @@ form#system-modules-uninstall
     background: Highlight !important;
   }
 
-  form#system-modules-uninstall
-    .module-matrix-list-inner:has(input[type="checkbox"]:checked),
+  form#system-modules-uninstall .module-matrix-list-inner:has(input[type="checkbox"]:checked),
   form#system-modules-uninstall .package-link.active {
     outline: 2px solid Highlight;
     outline-offset: -2px;
