@@ -8,6 +8,11 @@ window.ModuleMatrix = window.ModuleMatrix || {};
 window.ModuleMatrix.UIGenerator = {
   /**
    * Generate complete sidebar navigation
+   *
+   * @param {string} sidebarSelector
+   *   Selector of the sidebar to fill.
+   * @param {Object} data
+   *   The module data built by DataManager.initializeModuleData().
    */
   generateSidebarNavigation(sidebarSelector, data) {
     const { DataManager } = window.ModuleMatrix;
@@ -47,6 +52,19 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Create individual sidebar link element
+   *
+   * @param {string} label
+   *   The visible link text.
+   * @param {string} packageName
+   *   The package the link selects.
+   * @param {string[]} classList
+   *   Classes to add to the link.
+   * @param {number} total
+   *   Number of modules in the package.
+   * @param {number} enabled
+   *   Number of enabled modules.
+   * @param {number} disabled
+   *   Number of disabled modules.
    */
   createSidebarLink(label, packageName, classList, total, enabled, disabled) {
     const link = document.createElement('a');
@@ -75,6 +93,11 @@ window.ModuleMatrix.UIGenerator = {
    *
    * "All modules" carries the matrix mark (CSS only); a package carries the
    * folder icon. Both are decorative.
+   *
+   * @param {string} label
+   *   The visible link text.
+   * @param {boolean} isAll
+   *   Whether this is the "All modules" link.
    */
   createLeftContainer(label, isAll = false) {
     const { CLASSES, DEFAULTS } = window.ModuleMatrix.Constants;
@@ -97,6 +120,13 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Create right side of sidebar link (counts)
+   *
+   * @param {number} total
+   *   Number of modules in the package.
+   * @param {number} enabled
+   *   Number of enabled modules.
+   * @param {number} disabled
+   *   Number of disabled modules.
    */
   createRightContainer(total, enabled, disabled) {
     const { CLASSES } = window.ModuleMatrix.Constants;
@@ -115,6 +145,13 @@ window.ModuleMatrix.UIGenerator = {
    * Visible readout is "on / total" in tabular figures, hidden from screen
    * readers; the .off element carries one labelled sentence for them, so
    * the link is not announced as bare numbers.
+   *
+   * @param {number} total
+   *   Number of modules in the package.
+   * @param {number} enabled
+   *   Number of enabled modules.
+   * @param {number} disabled
+   *   Number of disabled modules.
    */
   createCountFragment(total, enabled, disabled) {
     const { CLASSES } = window.ModuleMatrix.Constants;
@@ -150,6 +187,11 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Populate and sort module list
+   *
+   * @param {string} containerSelector
+   *   Selector of the list to fill.
+   * @param {Object[]} modules
+   *   Module data objects, each holding its row in element.
    */
   populateModuleList(containerSelector, modules) {
     const { Utils } = window.ModuleMatrix;
@@ -184,6 +226,9 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Create empty state message
+   *
+   * @param {string} message
+   *   The text shown when no module matches.
    */
   createEmptyState(message = 'No modules found') {
     const { Utils } = window.ModuleMatrix;
@@ -203,6 +248,11 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Create filter summary display
+   *
+   * @param {number} visibleCount
+   *   Number of modules shown.
+   * @param {number} totalCount
+   *   Number of modules in all.
    */
   createFilterSummary(visibleCount, totalCount) {
     const { Utils } = window.ModuleMatrix;
@@ -219,6 +269,13 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Update filter summary
+   *
+   * @param {HTMLElement} container
+   *   The element the summary is placed at the top of.
+   * @param {number} visibleCount
+   *   Number of modules shown.
+   * @param {number} totalCount
+   *   Number of modules in all.
    */
   updateFilterSummary(container, visibleCount, totalCount) {
     const existingSummary = container.querySelector('.filter-summary');
@@ -232,6 +289,9 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Create breadcrumb navigation
+   *
+   * @param {string} activePackage
+   *   The active package, or the "all" package.
    */
   createBreadcrumb(activePackage) {
     const { Utils } = window.ModuleMatrix;
@@ -290,6 +350,11 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Create tooltip element
+   *
+   * @param {string} text
+   *   The tooltip text.
+   * @param {HTMLElement} targetElement
+   *   The element that shows the tooltip on hover.
    */
   createTooltip(text, targetElement) {
     const { Utils } = window.ModuleMatrix;
@@ -312,6 +377,11 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Show tooltip with positioning
+   *
+   * @param {HTMLElement} tooltip
+   *   The tooltip to show.
+   * @param {HTMLElement} targetElement
+   *   The element the tooltip is placed above.
    */
   showTooltip(tooltip, targetElement) {
     const rect = targetElement.getBoundingClientRect();
@@ -322,6 +392,9 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Hide tooltip
+   *
+   * @param {HTMLElement} tooltip
+   *   The tooltip to hide.
    */
   hideTooltip(tooltip) {
     tooltip.style.visibility = 'hidden';
@@ -329,6 +402,11 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Create notification/alert
+   *
+   * @param {string} message
+   *   The notification text.
+   * @param {string} type
+   *   The alert type, used in the alert-<type> class.
    */
   createNotification(message, type = 'info') {
     const { Utils } = window.ModuleMatrix;
@@ -348,6 +426,11 @@ window.ModuleMatrix.UIGenerator = {
 
   /**
    * Show notification
+   *
+   * @param {string} message
+   *   The notification text.
+   * @param {string} type
+   *   The alert type, used in the alert-<type> class.
    */
   showNotification(message, type = 'info') {
     const notification = this.createNotification(message, type);

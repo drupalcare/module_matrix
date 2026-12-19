@@ -8,6 +8,11 @@
  * Filename:     module-matrix-main-uninstall.js
  * Website:      https://www.flashwebcenter.com
  * Developer:    Alaa Haddad https://www.alaahaddad.com.
+ *
+ * @param {Drupal} Drupal
+ *   The Drupal global, for behaviors.
+ * @param {Function} once
+ *   The core once() helper, so each form is wired once.
  */
 
 ((Drupal, once) => {

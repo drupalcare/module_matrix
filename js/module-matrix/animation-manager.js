@@ -8,6 +8,9 @@ window.ModuleMatrix = window.ModuleMatrix || {};
 window.ModuleMatrix.AnimationManager = {
   /**
    * Animate visible modules in the list
+   *
+   * @param {HTMLElement} mainList
+   *   The module list whose visible rows are animated.
    */
   animateVisibleModules(mainList) {
     const { SELECTORS, CLASSES } = window.ModuleMatrix.Constants;
@@ -22,6 +25,9 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Animate individual module
+   *
+   * @param {HTMLElement} module
+   *   The module row to animate.
    */
   animateModule(module) {
     const { CLASSES } = window.ModuleMatrix.Constants;
@@ -57,6 +63,9 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Setup individual details element for animation
+   *
+   * @param {HTMLElement} details
+   *   The module details panel to wire.
    */
   setupDetailsElement(details) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -86,6 +95,13 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Toggle details element open/closed with animation
+   *
+   * @param {HTMLElement} details
+   *   The module details panel that gets the open class.
+   * @param {HTMLElement} header
+   *   The panel header whose aria-expanded is updated.
+   * @param {HTMLElement} content
+   *   The panel content that expands or collapses.
    */
   toggleDetailsElement(details, header, content) {
     const { CLASSES } = window.ModuleMatrix.Constants;
@@ -102,6 +118,9 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Expand details content with smooth animation
+   *
+   * @param {HTMLElement} content
+   *   The panel content to expand.
    */
   expandDetails(content) {
     content.style.height = `${content.scrollHeight}px`;
@@ -114,6 +133,9 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Collapse details content with smooth animation
+   *
+   * @param {HTMLElement} content
+   *   The panel content to collapse.
    */
   collapseDetails(content) {
     content.style.height = `${content.scrollHeight}px`;
@@ -125,6 +147,11 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Animate module list transitions
+   *
+   * @param {HTMLElement} mainList
+   *   The module list whose rows get the transition.
+   * @param {Function} callback
+   *   Run after a short delay, if given.
    */
   animateListTransition(mainList, callback) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -151,6 +178,11 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Fade in elements
+   *
+   * @param {HTMLElement|HTMLElement[]} elements
+   *   One element or an array of elements to fade in.
+   * @param {number} duration
+   *   Fade length in milliseconds.
    */
   fadeIn(elements, duration = 300) {
     const elementsArray = Array.isArray(elements) ? elements : [elements];
@@ -171,6 +203,11 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Fade out elements
+   *
+   * @param {HTMLElement|HTMLElement[]} elements
+   *   One element or an array of elements to fade out.
+   * @param {number} duration
+   *   Fade length in milliseconds.
    */
   fadeOut(elements, duration = 300) {
     const elementsArray = Array.isArray(elements) ? elements : [elements];
@@ -192,6 +229,11 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Slide down animation
+   *
+   * @param {HTMLElement} element
+   *   The element to slide open.
+   * @param {number} duration
+   *   Slide length in milliseconds.
    */
   slideDown(element, duration = 300) {
     element.style.height = '0px';
@@ -211,6 +253,11 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Slide up animation
+   *
+   * @param {HTMLElement} element
+   *   The element to slide closed.
+   * @param {number} duration
+   *   Slide length in milliseconds.
    */
   slideUp(element, duration = 300) {
     element.style.height = `${element.offsetHeight}px`;
@@ -229,6 +276,13 @@ window.ModuleMatrix.AnimationManager = {
 
   /**
    * Staggered animation for multiple elements
+   *
+   * @param {NodeList|HTMLElement[]} elements
+   *   The elements to animate one after another.
+   * @param {string} animationClass
+   *   Not read: each element gets the module animate class.
+   * @param {number} staggerDelay
+   *   Delay between elements in milliseconds.
    */
   staggerAnimation(elements, animationClass, staggerDelay = 50) {
     const elementsArray = Array.from(elements);

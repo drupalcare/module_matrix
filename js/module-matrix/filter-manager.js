@@ -24,6 +24,23 @@ window.ModuleMatrix.FilterManager = {
    * group and the "Not required" toggle are trailing optional arguments, so
    * callers that pass only the first six still work. The page itself uses
    * applyFilterState().
+   *
+   * @param {HTMLElement} mainList
+   *   The module list.
+   * @param {string} selectedPackage
+   *   The active package, or the "all" package.
+   * @param {HTMLInputElement} filterInput
+   *   The search field.
+   * @param {NodeList|Array} statusCheckboxes
+   *   Checkbox inputs of the status group.
+   * @param {NodeList|Array} lifecycleCheckboxes
+   *   Checkbox inputs of the lifecycle group.
+   * @param {NodeList|Array} stabilityCheckboxes
+   *   Checkbox inputs of the stability group.
+   * @param {NodeList|Array} sourceCheckboxes
+   *   Checkbox inputs of the source group.
+   * @param {HTMLElement|null} notRequiredToggle
+   *   The "Not required" toggle button.
    */
   applyFilters(
     mainList,
@@ -190,6 +207,23 @@ window.ModuleMatrix.FilterManager = {
    * Check if module matches all active filters
    *
    * The query may be the raw text or the object parseQuery() returns.
+   *
+   * @param {HTMLElement} module
+   *   The module row to test.
+   * @param {string|Object} query
+   *   The search text or the parsed query.
+   * @param {string} selectedPackage
+   *   The active package, or the "all" package.
+   * @param {string[]} selectedStatuses
+   *   Ticked status values.
+   * @param {string[]} selectedLifecycles
+   *   Ticked lifecycle values.
+   * @param {string[]} selectedStability
+   *   Ticked stability values.
+   * @param {string[]} selectedSources
+   *   Ticked source values.
+   * @param {boolean} notRequiredOnly
+   *   Whether only modules no other module requires are kept.
    */
   moduleMatchesFilters(
     module,
@@ -354,6 +388,13 @@ window.ModuleMatrix.FilterManager = {
    * Check text filter match
    *
    * Kept for callers outside this file; the filter pass uses matchesQuery().
+   *
+   * @param {string} query
+   *   The search text.
+   * @param {string} name
+   *   The module name.
+   * @param {string} description
+   *   The module description.
    */
   matchesTextFilter(query, name, description) {
     return this.matchesQuery(this.parseQuery(query), {
@@ -367,6 +408,11 @@ window.ModuleMatrix.FilterManager = {
 
   /**
    * Check package filter match
+   *
+   * @param {string} selectedPackage
+   *   The active package, or the "all" package.
+   * @param {string} modulePackage
+   *   The package of the module being tested.
    */
   matchesPackageFilter(selectedPackage, modulePackage) {
     const { DEFAULTS } = window.ModuleMatrix.Constants;
@@ -378,6 +424,11 @@ window.ModuleMatrix.FilterManager = {
 
   /**
    * Check checkbox filter match
+   *
+   * @param {string[]} selectedValues
+   *   Ticked values of one group; empty matches all.
+   * @param {string} moduleValue
+   *   The module value for that group.
    */
   matchesCheckboxFilter(selectedValues, moduleValue) {
     return selectedValues.length === 0 || selectedValues.includes(moduleValue);
@@ -395,6 +446,11 @@ window.ModuleMatrix.FilterManager = {
 
   /**
    * Update module visibility based on filtering
+   *
+   * @param {HTMLElement[]} allModules
+   *   Every module row; all are hidden first.
+   * @param {HTMLElement[]} visibleModules
+   *   The rows that pass the filters; shown again.
    */
   updateModuleVisibility(allModules, visibleModules) {
     const { CLASSES } = window.ModuleMatrix.Constants;
@@ -408,6 +464,19 @@ window.ModuleMatrix.FilterManager = {
 
   /**
    * Reset all filter inputs
+   *
+   * @param {HTMLInputElement|null} filterInput
+   *   The search field.
+   * @param {NodeList|Array} statusCheckboxes
+   *   Checkbox inputs of the status group.
+   * @param {NodeList|Array} lifecycleCheckboxes
+   *   Checkbox inputs of the lifecycle group.
+   * @param {NodeList|Array} stabilityCheckboxes
+   *   Checkbox inputs of the stability group.
+   * @param {NodeList|Array} sourceCheckboxes
+   *   Checkbox inputs of the source group.
+   * @param {HTMLElement|null} notRequiredToggle
+   *   The "Not required" toggle button.
    */
   resetAllFilters(
     filterInput,
@@ -455,6 +524,19 @@ window.ModuleMatrix.FilterManager = {
 
   /**
    * Get current filter state
+   *
+   * @param {HTMLInputElement|null} filterInput
+   *   The search field.
+   * @param {NodeList|Array} statusCheckboxes
+   *   Checkbox inputs of the status group.
+   * @param {NodeList|Array} lifecycleCheckboxes
+   *   Checkbox inputs of the lifecycle group.
+   * @param {NodeList|Array} stabilityCheckboxes
+   *   Checkbox inputs of the stability group.
+   * @param {NodeList|Array} sourceCheckboxes
+   *   Checkbox inputs of the source group.
+   * @param {HTMLElement|null} notRequiredToggle
+   *   The "Not required" toggle button.
    */
   getCurrentFilterState(
     filterInput,
@@ -625,6 +707,9 @@ window.ModuleMatrix.FilterManager = {
 
   /**
    * Count visible modules after filtering
+   *
+   * @param {HTMLElement} mainList
+   *   The module list to count in.
    */
   countVisibleModules(mainList) {
     const { SELECTORS, CLASSES } = window.ModuleMatrix.Constants;
@@ -635,6 +720,11 @@ window.ModuleMatrix.FilterManager = {
 
   /**
    * Filter modules by specific criteria
+   *
+   * @param {HTMLElement[]} modules
+   *   The module rows to filter.
+   * @param {string} status
+   *   "enabled" keeps enabled modules; any other value keeps disabled ones.
    */
   filterModulesByStatus(modules, status) {
     const { DEFAULTS } = window.ModuleMatrix.Constants;

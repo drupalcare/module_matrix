@@ -57,6 +57,25 @@ window.ModuleMatrix.EventManager = {
    * sourceCheckboxes, notRequiredToggle, countElement (the live region),
    * moreOnElement (the "On" flag in the More filters summary) and form (the
    * Extend form, whose action follows the filter URL).
+   *
+   * @param {HTMLElement} unifiedWrapper
+   *   The unified wrapper holding the package links.
+   * @param {HTMLElement} mainList
+   *   The module list.
+   * @param {string} sidebarSelector
+   *   Selector of the package sidebar.
+   * @param {HTMLInputElement} filterInput
+   *   The search field.
+   * @param {NodeList|Array} statusCheckboxes
+   *   Checkbox inputs of the status group.
+   * @param {NodeList|Array} lifecycleCheckboxes
+   *   Checkbox inputs of the lifecycle group.
+   * @param {NodeList|Array} stabilityCheckboxes
+   *   Checkbox inputs of the stability group.
+   * @param {HTMLElement} resetButton
+   *   The reset filters button.
+   * @param {Object} extra
+   *   The optional 1.2 controls listed above.
    */
   attachEventListeners(
     unifiedWrapper,
@@ -106,6 +125,9 @@ window.ModuleMatrix.EventManager = {
 
   /**
    * Attach text filter input events
+   *
+   * @param {HTMLInputElement} filterInput
+   *   The search field.
    */
   attachTextFilterEvents(filterInput) {
     if (this.unwired('text', filterInput).length === 0) return;
@@ -126,6 +148,15 @@ window.ModuleMatrix.EventManager = {
    * Attach checkbox filter events
    *
    * Kept for older callers: the four 1.1.x groups by position.
+   *
+   * @param {NodeList|Array} statusCheckboxes
+   *   Checkbox inputs of the status group.
+   * @param {NodeList|Array} lifecycleCheckboxes
+   *   Checkbox inputs of the lifecycle group.
+   * @param {NodeList|Array} stabilityCheckboxes
+   *   Checkbox inputs of the stability group.
+   * @param {NodeList|Array} sourceCheckboxes
+   *   Checkbox inputs of the source group.
    */
   attachCheckboxFilterEvents(
     statusCheckboxes,
@@ -186,6 +217,9 @@ window.ModuleMatrix.EventManager = {
 
   /**
    * Attach reset button events
+   *
+   * @param {HTMLElement} resetButton
+   *   The reset filters button.
    */
   attachResetButtonEvents(resetButton) {
     if (this.unwired('reset', resetButton).length === 0) return;
@@ -197,6 +231,11 @@ window.ModuleMatrix.EventManager = {
 
   /**
    * Attach package link events
+   *
+   * @param {HTMLElement} unifiedWrapper
+   *   The unified wrapper holding the package links.
+   * @param {string} sidebarSelector
+   *   Selector of the package sidebar.
    */
   attachPackageLinkEvents(unifiedWrapper, sidebarSelector) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -228,6 +267,9 @@ window.ModuleMatrix.EventManager = {
 
   /**
    * Handle reset button click
+   *
+   * @param {Event} event
+   *   The reset button click event.
    */
   handleResetFilters(event) {
     event.preventDefault();
@@ -248,6 +290,11 @@ window.ModuleMatrix.EventManager = {
 
   /**
    * Handle package link selection
+   *
+   * @param {Event} event
+   *   The package link click event.
+   * @param {string} sidebarSelector
+   *   Selector of the package sidebar.
    */
   handlePackageSelection(event, sidebarSelector) {
     event.preventDefault();
@@ -398,6 +445,9 @@ window.ModuleMatrix.EventManager = {
 
   /**
    * Apply filters with animation
+   *
+   * @param {boolean} isReset
+   *   Whether to clear every filter before applying.
    */
   applyFiltersWithAnimation(isReset = false) {
     const { FilterManager, AnimationManager } = window.ModuleMatrix;
@@ -483,6 +533,11 @@ window.ModuleMatrix.EventManager = {
 
   /**
    * Update active package link styling
+   *
+   * @param {string} sidebarSelector
+   *   Selector of the package sidebar.
+   * @param {string} activePackage
+   *   The package whose link is marked active.
    */
   updateActivePackageLink(sidebarSelector, activePackage) {
     const { SELECTORS, CLASSES } = window.ModuleMatrix.Constants;
@@ -517,6 +572,9 @@ window.ModuleMatrix.EventManager = {
 
   /**
    * Set active package programmatically
+   *
+   * @param {string} packageName
+   *   The package to mark active.
    */
   setActivePackage(packageName) {
     this.state.activePackage = packageName;

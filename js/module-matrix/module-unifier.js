@@ -8,6 +8,9 @@ window.ModuleMatrix = window.ModuleMatrix || {};
 window.ModuleMatrix.ModuleUnifier = {
   /**
    * Unify multiple module matrix wrappers into single interface
+   *
+   * @param {string} wrapperSelector
+   *   Selector of the per-package wrappers to merge.
    */
   unifyModuleMatrix(wrapperSelector) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -53,6 +56,11 @@ window.ModuleMatrix.ModuleUnifier = {
 
   /**
    * Extract module wrappers from package wrappers
+   *
+   * @param {HTMLElement[]} wrappers
+   *   The per-package wrappers.
+   * @param {HTMLFormElement} systemModules
+   *   The Extend form the module wrappers are moved into.
    */
   extractModuleWrappers(wrappers, systemModules) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -71,6 +79,13 @@ window.ModuleMatrix.ModuleUnifier = {
 
   /**
    * Merge additional wrappers into main wrapper
+   *
+   * @param {HTMLElement[]} additionalWrappers
+   *   The wrappers after the first; each is removed once merged.
+   * @param {HTMLElement} mainSidebar
+   *   The sidebar of the main wrapper.
+   * @param {HTMLElement} mainList
+   *   The module list of the main wrapper.
    */
   mergeAdditionalWrappers(additionalWrappers, mainSidebar, mainList) {
     additionalWrappers.forEach((wrapper) => {
@@ -81,6 +96,13 @@ window.ModuleMatrix.ModuleUnifier = {
 
   /**
    * Merge elements from source wrapper into target elements
+   *
+   * @param {HTMLElement} sourceWrapper
+   *   The wrapper whose links and rows are moved.
+   * @param {HTMLElement} targetSidebar
+   *   The sidebar that receives the links.
+   * @param {HTMLElement} targetList
+   *   The list that receives the module rows.
    */
   mergeWrapperElements(sourceWrapper, targetSidebar, targetList) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -102,6 +124,9 @@ window.ModuleMatrix.ModuleUnifier = {
 
   /**
    * Validate unified wrapper structure
+   *
+   * @param {HTMLElement} wrapper
+   *   The wrapper to check for a sidebar and a list.
    */
   validateUnifiedWrapper(wrapper) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -118,6 +143,9 @@ window.ModuleMatrix.ModuleUnifier = {
 
   /**
    * Count total modules in unified wrapper
+   *
+   * @param {HTMLElement} wrapper
+   *   The unified wrapper.
    */
   countModulesInWrapper(wrapper) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -126,6 +154,9 @@ window.ModuleMatrix.ModuleUnifier = {
 
   /**
    * Get all package names from unified wrapper
+   *
+   * @param {HTMLElement} wrapper
+   *   The unified wrapper.
    */
   getPackageNamesFromWrapper(wrapper) {
     const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -142,6 +173,9 @@ window.ModuleMatrix.ModuleUnifier = {
 
   /**
    * Check if wrapper contains modules
+   *
+   * @param {HTMLElement} wrapper
+   *   The wrapper to check.
    */
   hasModules(wrapper) {
     const { SELECTORS } = window.ModuleMatrix.Constants;

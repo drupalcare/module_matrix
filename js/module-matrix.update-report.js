@@ -61,6 +61,11 @@
  * on reload. The button opens and closes at once; a summary click opens and
  * closes one item (or the Composer box) with the Extend page's motion, see
  * animateAccordion().
+ *
+ * @param {Drupal} Drupal
+ *   The Drupal global, for behaviors, t() and announce().
+ * @param {Function} once
+ *   The core once() helper, so each element is wired once.
  */
 
 ((Drupal, once) => {

@@ -8,6 +8,9 @@ window.ModuleMatrix = window.ModuleMatrix || {};
 window.ModuleMatrix.DataManager = {
   /**
    * Initialize module data from unified wrapper
+   *
+   * @param {HTMLElement} wrapper
+   *   The unified module matrix wrapper.
    */
   initializeModuleData(wrapper) {
     const { SELECTORS, DEFAULTS, DATA_STRUCTURE } =
@@ -39,6 +42,11 @@ window.ModuleMatrix.DataManager = {
 
   /**
    * Process individual module item and update data
+   *
+   * @param {HTMLElement} item
+   *   The module row to read.
+   * @param {Object} data
+   *   The module data being built; updated in place.
    */
   processModuleItem(item, data) {
     const { SELECTORS, DEFAULTS } = window.ModuleMatrix.Constants;
@@ -56,6 +64,9 @@ window.ModuleMatrix.DataManager = {
 
   /**
    * Extract module information from namePackage element
+   *
+   * @param {HTMLElement} namePackage
+   *   The row element carrying the module data attributes.
    */
   extractModuleInfo(namePackage) {
     const { DEFAULTS } = window.ModuleMatrix.Constants;
@@ -72,6 +83,13 @@ window.ModuleMatrix.DataManager = {
 
   /**
    * Update module counts for packages
+   *
+   * @param {Object} data
+   *   The module data; its counts are updated in place.
+   * @param {string} packageName
+   *   The package the module belongs to.
+   * @param {boolean} isEnabled
+   *   Whether the module is enabled.
    */
   updateModuleCounts(data, packageName, isEnabled) {
     data.totalModules++;
@@ -91,6 +109,13 @@ window.ModuleMatrix.DataManager = {
 
   /**
    * Add module to data collection
+   *
+   * @param {Object} data
+   *   The module data; the module is added to its list.
+   * @param {HTMLElement} element
+   *   The module row.
+   * @param {Object} moduleInfo
+   *   The values extractModuleInfo() returned for the row.
    */
   addModuleToCollection(data, element, moduleInfo) {
     const moduleData = {
@@ -107,6 +132,9 @@ window.ModuleMatrix.DataManager = {
 
   /**
    * Get package statistics
+   *
+   * @param {Object} data
+   *   The module data built by initializeModuleData().
    */
   getPackageStats(data) {
     const { Utils } = window.ModuleMatrix;
@@ -120,6 +148,11 @@ window.ModuleMatrix.DataManager = {
 
   /**
    * Get package specific counts
+   *
+   * @param {Object} data
+   *   The module data built by initializeModuleData().
+   * @param {string} packageName
+   *   The package to count.
    */
   getPackageCounts(data, packageName) {
     return {
@@ -131,6 +164,11 @@ window.ModuleMatrix.DataManager = {
 
   /**
    * Filter modules by package
+   *
+   * @param {Object} data
+   *   The module data built by initializeModuleData().
+   * @param {string} packageName
+   *   The package to keep, or the "all" package for every module.
    */
   getModulesByPackage(data, packageName) {
     const { DEFAULTS } = window.ModuleMatrix.Constants;
@@ -144,6 +182,9 @@ window.ModuleMatrix.DataManager = {
 
   /**
    * Get unique package names
+   *
+   * @param {Object} data
+   *   The module data built by initializeModuleData().
    */
   getPackageNames(data) {
     return Object.keys(data.packageCounts).sort();
@@ -151,6 +192,9 @@ window.ModuleMatrix.DataManager = {
 
   /**
    * Validate data structure
+   *
+   * @param {Object} data
+   *   The module data to check for its required keys.
    */
   validateData(data) {
     const requiredKeys = ['totalModules', 'packageCounts', 'modules'];

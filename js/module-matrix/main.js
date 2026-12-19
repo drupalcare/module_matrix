@@ -16,6 +16,13 @@
  * - animation-manager.js
  * - ui-generator.js
  * - url-state.js (optional: without it the URL is not kept)
+ *
+ * @param {Drupal} Drupal
+ *   The Drupal global, for behaviors, t() and debounce().
+ * @param {Object} drupalSettings
+ *   The page settings, holding the moduleMatrix filter groups.
+ * @param {Function} once
+ *   The core once() helper, so the form is set up once.
  */
 
 ((Drupal, drupalSettings, once) => {
@@ -34,6 +41,11 @@
 
     /**
      * Initialize the Module Matrix system
+     *
+     * @param {Document|HTMLElement} context
+     *   The behavior context; the form itself is found in the document.
+     * @param {Object} settings
+     *   The drupalSettings object the behavior received.
      */
     init(context, settings) {
       const { SELECTORS } = window.ModuleMatrix.Constants;
@@ -88,6 +100,9 @@
 
     /**
      * Cache frequently accessed DOM elements
+     *
+     * @param {HTMLFormElement} formContext
+     *   The Extend form the elements are read from.
      */
     cacheDOMElements(formContext) {
       const { Constants } = window.ModuleMatrix;
@@ -344,6 +359,9 @@
 
     /**
      * Set active package programmatically
+     *
+     * @param {string} packageName
+     *   The package to mark active, or the "all" package.
      */
     setActivePackage(packageName) {
       const { EventManager } = window.ModuleMatrix;
