@@ -45,8 +45,7 @@ form#system-modules-uninstall *,
   --package-bg-hover: #272b2f;
   --icon-color-open: var(--link-color);
   --main-shadow: 0 1px 2px rgb(0, 0, 0, 0.45);
-  --focus-shadow: 0 0 0 4px
-    color-mix(in sRGB, var(--accent-color) 22%, transparent);
+  --focus-shadow: 0 0 0 4px color-mix(in sRGB, var(--accent-color) 22%, transparent);
   --checkbox-focus-outline: var(--accent-color);
   --checkbox-border: var(--ctl-color);
   --checkbox-bg: var(--details-bg);

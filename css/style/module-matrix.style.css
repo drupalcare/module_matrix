@@ -63,20 +63,13 @@ form#system-modules .module-matrix-filters > .fieldset-wrapper::before {
   block-size: 0;
 }
 
-form#system-modules
-  .module-matrix-filters
-  > .fieldset-wrapper
-  > .form-item:has(input[type="text"]) {
+form#system-modules .module-matrix-filters > .fieldset-wrapper > .form-item:has(input[type="text"]) {
   flex: 1 1 16rem;
   order: 0;
   margin: 0;
 }
 
-form#system-modules
-  .module-matrix-filters
-  > .fieldset-wrapper
-  > .form-item:has(input[type="text"])
-  label {
+form#system-modules .module-matrix-filters > .fieldset-wrapper > .form-item:has(input[type="text"]) label {
   position: absolute;
   overflow: hidden;
   inline-size: 1px;
@@ -85,18 +78,9 @@ form#system-modules
   white-space: nowrap;
 }
 
-form#system-modules
-  .module-matrix-filters
-  > .fieldset-wrapper
-  > .module-matrix-status,
-form#system-modules
-  .module-matrix-filters
-  > .fieldset-wrapper
-  > .module-matrix-lifecycle,
-form#system-modules
-  .module-matrix-filters
-  > .fieldset-wrapper
-  > .module-matrix-stability {
+form#system-modules .module-matrix-filters > .fieldset-wrapper > .module-matrix-status,
+form#system-modules .module-matrix-filters > .fieldset-wrapper > .module-matrix-lifecycle,
+form#system-modules .module-matrix-filters > .fieldset-wrapper > .module-matrix-stability {
   flex: 0 1 auto;
   order: 3;
   margin: 0;
@@ -223,11 +207,7 @@ form#system-modules .module-matrix-filters .form-checkboxes .form-item {
   min-block-size: 2rem;
 }
 
-[dir="rtl"]
-  form#system-modules
-  .module-matrix-filters
-  .form-checkboxes
-  .form-item {
+[dir="rtl"] form#system-modules .module-matrix-filters .form-checkboxes .form-item {
   padding: 0 0.4375rem 0 0;
 }
 
@@ -250,28 +230,19 @@ form#system-modules .module-matrix-filters .form-checkboxes .form-item:hover {
   border-color: var(--ctl-color);
 }
 
-form#system-modules
-  .module-matrix-filters
-  .form-checkboxes
-  .form-item:has(input:checked) {
+form#system-modules .module-matrix-filters .form-checkboxes .form-item:has(input:checked) {
   color: var(--accent-color);
   border-color: var(--accent-color);
   background: var(--package-bg-hover);
   font-weight: 600;
 }
 
-form#system-modules
-  .module-matrix-filters
-  .form-checkboxes
-  .form-item:has(input:focus-visible) {
+form#system-modules .module-matrix-filters .form-checkboxes .form-item:has(input:focus-visible) {
   outline: 2px solid var(--checkbox-focus-outline);
   outline-offset: 2px;
 }
 
-form#system-modules
-  .module-matrix-filters
-  .form-checkboxes
-  .form-item:has(input:disabled) {
+form#system-modules .module-matrix-filters .form-checkboxes .form-item:has(input:disabled) {
   cursor: not-allowed;
   color: var(--muted-color);
   border-style: solid;
@@ -279,41 +250,22 @@ form#system-modules
 }
 
 /* Rows (list mode): hairline rows, enabled bar at inline-start, no red. */
-form#system-modules
-  .module-matrix-list
-  .module-matrix-list-inner:not(
-    .module-matrix-wrapper.grid-layout .module-matrix-list-inner
-  ) {
+form#system-modules .module-matrix-list .module-matrix-list-inner:not(.module-matrix-wrapper.grid-layout .module-matrix-list-inner) {
   padding: 0.5rem;
   gap: 0 0.5rem;
 }
 
-form#system-modules
-  .module-matrix-list
-  .module-matrix-list-inner:has(.name-package.enabled):not(
-    .module-matrix-wrapper.grid-layout .module-matrix-list-inner
-  ) {
+form#system-modules .module-matrix-list .module-matrix-list-inner:has(.name-package.enabled):not(.module-matrix-wrapper.grid-layout .module-matrix-list-inner) {
   box-shadow: inset 3px 0 0 var(--on-color);
 }
 
-[dir="rtl"]
-  form#system-modules
-  .module-matrix-list
-  .module-matrix-list-inner:has(.name-package.enabled):not(
-    .module-matrix-wrapper.grid-layout .module-matrix-list-inner
-  ) {
+[dir="rtl"] form#system-modules .module-matrix-list .module-matrix-list-inner:has(.name-package.enabled):not(.module-matrix-wrapper.grid-layout .module-matrix-list-inner) {
   box-shadow: inset -3px 0 0 var(--on-color);
 }
 
 form#system-modules .module-matrix-wrapper .module-matrix-list .name-package,
-form#system-modules
-  .module-matrix-wrapper
-  .module-matrix-list
-  .name-package.enabled,
-form#system-modules
-  .module-matrix-wrapper
-  .module-matrix-list
-  .name-package.disabled {
+form#system-modules .module-matrix-wrapper .module-matrix-list .name-package.enabled,
+form#system-modules .module-matrix-wrapper .module-matrix-list .name-package.disabled {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -393,10 +345,7 @@ form#system-modules .name-package .checkbox .form-item {
 /* The switch itself is the shared toggle in module-matrix.style.accent.css. */
 
 /* Details header: one muted line, chevron 1rem (rotation from details.css). */
-form#system-modules
-  .module-matrix-list
-  .module-matrix-item-details
-  .matrix-details-header {
+form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-header {
   align-items: center;
   margin: 0;
   padding: 0.125rem 0.375rem;
@@ -409,26 +358,16 @@ form#system-modules
   min-block-size: 1.75rem;
 }
 
-form#system-modules
-  .module-matrix-list
-  .module-matrix-item-details
-  .matrix-details-header:not(.count-1):hover {
+form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-header:not(.count-1):hover {
   color: var(--text-color);
   background: var(--filter-bg);
 }
 
-form#system-modules
-  .module-matrix-list
-  .module-matrix-item-details
-  .matrix-details-header:not(.count-1):hover
-  * {
+form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-header:not(.count-1):hover * {
   color: inherit;
 }
 
-form#system-modules
-  .module-matrix-list
-  .matrix-details-header
-  .module-matrix-item-description {
+form#system-modules .module-matrix-list .matrix-details-header .module-matrix-item-description {
   overflow: hidden;
   flex: 1 1 auto;
   white-space: nowrap;
@@ -438,27 +377,17 @@ form#system-modules
   min-inline-size: 0;
 }
 
-form#system-modules
-  .module-matrix-list
-  .module-matrix-item-details.open
-  .matrix-details-header {
+form#system-modules .module-matrix-list .module-matrix-item-details.open .matrix-details-header {
   color: var(--text-color);
 }
 
-form#system-modules
-  .module-matrix-list
-  .module-matrix-item-details.open
-  .matrix-details-header
-  .module-matrix-item-description {
+form#system-modules .module-matrix-list .module-matrix-item-details.open .matrix-details-header .module-matrix-item-description {
   white-space: normal;
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
-form#system-modules
-  .module-matrix-list
-  .matrix-details-header
-  .matrix-details-header-icon {
+form#system-modules .module-matrix-list .matrix-details-header .matrix-details-header-icon {
   flex: none;
   transition: transform 200ms var(--mm-ease);
   color: var(--muted-color);
@@ -466,10 +395,7 @@ form#system-modules
   block-size: 1rem;
 }
 
-form#system-modules
-  .module-matrix-list
-  .module-matrix-item-details
-  .description-only {
+form#system-modules .module-matrix-list .module-matrix-item-details .description-only {
   color: var(--muted-color);
   font-size: 0.8125rem;
 }
@@ -477,10 +403,7 @@ form#system-modules
 /* Details panel: no slab. The theme surface shows through; one hairline
    border and a thin accent bar on the inline-start edge frame the facts. The
    frame is on the inner body so a closed (height 0) panel draws nothing. */
-form#system-modules
-  .module-matrix-list
-  .module-matrix-item-details
-  .matrix-details-content {
+form#system-modules .module-matrix-list .module-matrix-item-details .matrix-details-content {
   margin-block-start: 0.375rem;
   background: transparent;
   font-size: 0.8125rem;
@@ -566,10 +489,7 @@ form#system-modules .matrix-details-content .admin-requirements .admin-missing {
   min-block-size: 1.25rem;
 }
 
-form#system-modules
-  .matrix-details-content
-  .admin-requirements
-  .admin-disabled {
+form#system-modules .matrix-details-content .admin-requirements .admin-disabled {
   --mm-tone: var(--warn-color);
   --mm-badge-icon: url(../../icons/warning.svg);
 }
@@ -579,18 +499,9 @@ form#system-modules .matrix-details-content .admin-requirements .admin-missing {
   --mm-badge-icon: url(../../icons/error.svg);
 }
 
-form#system-modules
-  .matrix-details-content
-  .admin-requirements
-  .admin-enabled::before,
-form#system-modules
-  .matrix-details-content
-  .admin-requirements
-  .admin-disabled::before,
-form#system-modules
-  .matrix-details-content
-  .admin-requirements
-  .admin-missing::before {
+form#system-modules .matrix-details-content .admin-requirements .admin-enabled::before,
+form#system-modules .matrix-details-content .admin-requirements .admin-disabled::before,
+form#system-modules .matrix-details-content .admin-requirements .admin-missing::before {
   flex: none;
   content: "";
   background-color: currentColor;
@@ -600,21 +511,9 @@ form#system-modules
   mask: var(--mm-badge-icon) center / contain no-repeat;
 }
 
-form#system-modules
-  .matrix-details-content
-  .admin-requirements
-  .admin-enabled
-  *,
-form#system-modules
-  .matrix-details-content
-  .admin-requirements
-  .admin-disabled
-  *,
-form#system-modules
-  .matrix-details-content
-  .admin-requirements
-  .admin-missing
-  * {
+form#system-modules .matrix-details-content .admin-requirements .admin-enabled *,
+form#system-modules .matrix-details-content .admin-requirements .admin-disabled *,
+form#system-modules .matrix-details-content .admin-requirements .admin-missing * {
   color: inherit;
 }
 
@@ -654,10 +553,7 @@ form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list {
   box-shadow: none;
 }
 
-form#system-modules
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list
-  .module-matrix-list-inner {
+form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list .module-matrix-list-inner {
   padding: 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: 10px;
@@ -665,25 +561,15 @@ form#system-modules
   box-shadow: none;
 }
 
-form#system-modules
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list
-  .module-matrix-list-inner
-  + .module-matrix-list-inner {
+form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list .module-matrix-list-inner + .module-matrix-list-inner {
   border-block-start: 1px solid var(--border-color);
 }
 
-form#system-modules
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list
-  .module-matrix-list-inner:has(.name-package.enabled) {
+form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list .module-matrix-list-inner:has(.name-package.enabled) {
   box-shadow: inset 0 3px 0 var(--on-color);
 }
 
-form#system-modules
-  .module-matrix-wrapper.grid-layout
-  .module-matrix-list
-  .module-matrix-list-inner:hover {
+form#system-modules .module-matrix-wrapper.grid-layout .module-matrix-list .module-matrix-list-inner:hover {
   border-color: var(--ctl-color);
   background: var(--details-bg);
 }
@@ -713,26 +599,18 @@ form#system-modules .module-matrix-empty .mm-i {
     display: none;
   }
 
-  form#system-modules
-    .module-matrix-filters
-    > .fieldset-wrapper
-    > .form-item:has(input[type="text"]) {
+  form#system-modules .module-matrix-filters > .fieldset-wrapper > .form-item:has(input[type="text"]) {
     flex-basis: 100%;
   }
 }
 
 /* Forced colors: the enabled bar stays visible (the toggle is in accent.css). */
 @media (forced-colors: active) {
-  form#system-modules
-    .module-matrix-list
-    .module-matrix-list-inner:has(.name-package.enabled) {
+  form#system-modules .module-matrix-list .module-matrix-list-inner:has(.name-package.enabled) {
     box-shadow: inset 3px 0 0 CanvasText;
   }
 
-  form#system-modules
-    .module-matrix-filters
-    .form-checkboxes
-    .form-item:has(input:checked) {
+  form#system-modules .module-matrix-filters .form-checkboxes .form-item:has(input:checked) {
     border-color: Highlight;
   }
 }

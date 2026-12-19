@@ -276,7 +276,7 @@
   function reducedMotion() {
     return Boolean(
       window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     );
   }
 
@@ -1184,7 +1184,7 @@
           if (summary.hasAttribute('aria-expanded')) {
             // core/misc/details-aria.js writes aria-expanded from [open] on
             // the same click; the final state is written after it.
-            const open = accordionRuns.get(details).open;
+            const { open } = accordionRuns.get(details);
             window.requestAnimationFrame(() => {
               summary.setAttribute('aria-expanded', String(open));
             });

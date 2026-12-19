@@ -44,10 +44,8 @@ form#system-modules-uninstall *,
   --package-color: var(--text-color);
   --package-bg-hover: #eef0fa;
   --icon-color-open: var(--link-color);
-  --main-shadow:
-    0 1px 2px rgb(27, 31, 36, 0.05), 0 4px 12px rgb(27, 31, 36, 0.04);
-  --focus-shadow: 0 0 0 4px
-    color-mix(in sRGB, var(--accent-color) 22%, transparent);
+  --main-shadow: 0 1px 2px rgb(27, 31, 36, 0.05), 0 4px 12px rgb(27, 31, 36, 0.04);
+  --focus-shadow: 0 0 0 4px color-mix(in sRGB, var(--accent-color) 22%, transparent);
   --checkbox-focus-outline: var(--accent-color);
   --checkbox-border: var(--ctl-color);
   --checkbox-bg: var(--details-bg);
