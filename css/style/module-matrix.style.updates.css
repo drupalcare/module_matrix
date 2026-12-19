@@ -411,10 +411,10 @@
    from the tokens (WCAG formula): light 6.08:1 green and 5.73:1 amber on
    #fff; dark 9.30:1 green and 9.26:1 amber on #1a1d21. */
 .mm-updates .mm-update-group__status {
-  background: var(--details-bg);
   color: var(--mm-ok);
   border: 1px solid currentColor;
   border-radius: 999px;
+  background: var(--details-bg);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -451,7 +451,7 @@
 }
 
 /* The row's left border carries the status color (3:1 against the ground);
-   the written status is in the summary. Not installed is dashed and grey. */
+   the written status is in the summary. Not installed is dashed and gray. */
 .mm-updates .mm-update-row {
   --mm-row-c: var(--mm-uns);
 
@@ -529,7 +529,7 @@
  * row's left border. Not installed is also dashed, so it differs from
  * "not checked" by more than color. Colors are the tokens of the style mode;
  * their contrast on the row ground needs measuring at the release gate
- * (design values: red 6.0:1, amber 6.6:1, green 5.5:1, grey 5.3:1 on white).
+ * (design values: red 6.0:1, amber 6.6:1, green 5.5:1, gray 5.3:1 on white).
  */
 .mm-updates .mm-update-project__status {
   color: var(--mm-uns);

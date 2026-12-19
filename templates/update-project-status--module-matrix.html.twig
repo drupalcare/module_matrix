@@ -137,13 +137,13 @@
         {%- if mood == 'happy' -%}
           {{ 'I am up to date at @installed and feeling great. Nothing to do today.'|t({'@installed': existing_version}) }}
         {%- elseif status_code == constant(manager ~ 'REVOKED') -%}
-          {{ 'My version @installed was withdrawn by its maintainers. Please move me to a current release now.'|t({'@installed': existing_version}) }}
+          {{ 'My version @installed was withdrawn by its maintainers. Move me to a current release now.'|t({'@installed': existing_version}) }}
         {%- elseif kind == 'uns' -%}
-          {{ 'My version @installed is no longer supported. Please move me to a supported release now.'|t({'@installed': existing_version}) }}
+          {{ 'My version @installed is no longer supported. Move me to a supported release now.'|t({'@installed': existing_version}) }}
         {%- elseif pick_release and mood == 'alert' -%}
-          {{ 'Heads up: release @target is ready for me. Please update from @installed when you have a moment.'|t({'@target': pick_release.version, '@installed': existing_version}) }}
+          {{ 'Heads up: release @target is ready for me. Update from @installed when you have a moment.'|t({'@target': pick_release.version, '@installed': existing_version}) }}
         {%- elseif pick_release -%}
-          {{ 'Please update me now: security release @target is out and I am still on @installed.'|t({'@target': pick_release.version, '@installed': existing_version}) }}
+          {{ 'Update me now: security release @target is out and I am still on @installed.'|t({'@target': pick_release.version, '@installed': existing_version}) }}
         {%- endif -%}
       {% endset %}
       {% if core_line %}
