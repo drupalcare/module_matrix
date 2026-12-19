@@ -263,6 +263,7 @@ window.ModuleMatrix.UrlState = {
     } catch (error) {
       // Storage can be blocked or full. The filters then do not survive
       // the confirm step; a plain Save still keeps them through the URL.
+      // eslint-disable-next-line no-console
       console.warn(
         'Module Matrix: Could not keep the filters for the confirm step.',
         error,
@@ -290,6 +291,7 @@ window.ModuleMatrix.UrlState = {
       kept = window.sessionStorage.getItem(this.STORAGE_KEY);
       window.sessionStorage.removeItem(this.STORAGE_KEY);
     } catch (error) {
+      // eslint-disable-next-line no-console
       console.warn('Module Matrix: Could not read the kept filters.', error);
       return null;
     }

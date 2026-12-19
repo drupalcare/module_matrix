@@ -53,6 +53,7 @@
       // Check if form context exists
       const formContext = document.querySelector(SELECTORS.form);
       if (!formContext) {
+        // eslint-disable-next-line no-console
         console.warn('Module Matrix: Form context not found');
         return false;
       }
@@ -66,6 +67,7 @@
           SELECTORS.wrapperSelector,
         );
       if (!this.state.unifiedWrapper) {
+        // eslint-disable-next-line no-console
         console.warn('Module Matrix: Failed to unify module containers');
         return false;
       }
@@ -78,6 +80,7 @@
       if (
         !window.ModuleMatrix.DataManager.validateData(this.state.moduleData)
       ) {
+        // eslint-disable-next-line no-console
         console.error('Module Matrix: Invalid module data structure');
         return false;
       }
@@ -324,6 +327,7 @@
         !window.ModuleMatrix.AnimationManager ||
         !window.ModuleMatrix.UIGenerator
       ) {
+        // eslint-disable-next-line no-console
         console.error('Module Matrix: Required components not loaded');
         return;
       }
