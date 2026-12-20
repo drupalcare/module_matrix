@@ -13,8 +13,7 @@ window.ModuleMatrix.DataManager = {
    *   The unified module matrix wrapper.
    */
   initializeModuleData(wrapper) {
-    const { SELECTORS, DEFAULTS, DATA_STRUCTURE } =
-      window.ModuleMatrix.Constants;
+    const { SELECTORS, DATA_STRUCTURE } = window.ModuleMatrix.Constants;
     // A fresh object per run: a spread copy would share the nested counts
     // and the modules array with DATA_STRUCTURE, so refresh() would add
     // every module a second time.
