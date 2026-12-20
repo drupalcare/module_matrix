@@ -42,12 +42,10 @@
     /**
      * Initialize the Module Matrix system
      *
-     * @param {Document|HTMLElement} context
-     *   The behavior context; the form itself is found in the document.
-     * @param {Object} settings
-     *   The drupalSettings object the behavior received.
+     * The form itself is found in the document, so the behavior context and
+     * settings that callers pass are not needed here.
      */
-    init(context, settings) {
+    init() {
       const { SELECTORS } = window.ModuleMatrix.Constants;
 
       // Check if form context exists

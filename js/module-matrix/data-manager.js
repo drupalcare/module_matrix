@@ -92,16 +92,16 @@ window.ModuleMatrix.DataManager = {
    *   Whether the module is enabled.
    */
   updateModuleCounts(data, packageName, isEnabled) {
-    data.totalModules++;
+    data.totalModules += 1;
     data.packageCounts[packageName] =
       (data.packageCounts[packageName] || 0) + 1;
 
     if (isEnabled) {
-      data.totalEnabled++;
+      data.totalEnabled += 1;
       data.packageEnabledCounts[packageName] =
         (data.packageEnabledCounts[packageName] || 0) + 1;
     } else {
-      data.totalDisabled++;
+      data.totalDisabled += 1;
       data.packageDisabledCounts[packageName] =
         (data.packageDisabledCounts[packageName] || 0) + 1;
     }

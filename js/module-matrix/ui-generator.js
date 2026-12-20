@@ -35,7 +35,7 @@ window.ModuleMatrix.UIGenerator = {
     sidebar.appendChild(allModulesLink);
 
     // Create package-specific links
-    Object.entries(data.packageCounts).forEach(([packageName, count]) => {
+    Object.entries(data.packageCounts).forEach(([packageName]) => {
       const packageCounts = DataManager.getPackageCounts(data, packageName);
 
       const link = this.createSidebarLink(
