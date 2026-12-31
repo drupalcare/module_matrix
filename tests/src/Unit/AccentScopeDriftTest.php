@@ -172,7 +172,9 @@ class AccentScopeDriftTest extends UnitTestCase {
           continue;
         }
         $twin = (string) preg_replace('/form#system-modules-uninstall(?![\w-])/', '.mm-updates', $selector);
-        $this->assertContains($twin, $rule['selectors'], "Selector $selector has its twin $twin in the same list.");
+        // The rail of the Update pages may opt out of a rule for the sidebar.
+        $twins = [$twin, $twin . ':not(.mm-update-rail)'];
+        $this->assertNotEmpty(array_intersect($twins, $rule['selectors']), "Selector $selector has its twin $twin in the same list.");
       }
     }
     $this->assertGreaterThan(0, $checked, 'The scan found Uninstall selectors.');
