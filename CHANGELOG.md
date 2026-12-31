@@ -12,6 +12,7 @@ drupal.org.
 ## [1.2.1] - 2026-12-31
 
 ### Fixed
+- Drupal 11.5: the Style Mode and Accent Color look loads after the layout again on the Extend and Uninstall pages. Drupal 11.5 ignores the CSS weights the module used, so parts of the chosen style were overridden there.
 - Uninstall page: the package list sits beside the modules on wide screens and becomes a scrolling strip below 62rem, as on the Extend page.
 - Update Status settings: the selected radio no longer shows a stray check mark when the Selectify module is enabled.
 - Module Matrix settings: the preview drawings on the choice tiles are no longer squashed when the Selectify module is enabled.

@@ -16,6 +16,10 @@ include:
       - '/includes/include.drupalci.workflows.yml'
 
 variables:
+  # Core 11.5+ fails a test on any deprecation. The ones raised by core are
+  # listed in .deprecation-ignore.txt; this module's own still fail.
+  # https://project.pages.drupalcode.org/gitlab_templates/jobs/phpunit/#deprecations
+  DRUPAL_DEPRECATION_FILTER_CONFIG: '{"projectIgnoreFile":"$CI_PROJECT_DIR/.deprecation-ignore.txt"}'
   # info.yml claims `^10 || ^11 || ^12`, so all three ends get a job.
   #
   # TWO SWITCHES ARE NEEDED PER VARIANT, NOT ONE. `OPT_IN_TEST_*` (default '0')

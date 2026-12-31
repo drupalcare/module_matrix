@@ -1,22 +1,25 @@
+# Core 11.5 ignores CSS weights, and older versions sort libraries by name, so
+# the order comes from dependencies: a style library depends on the layout it
+# restyles. The accent files only set custom properties and may load anywhere.
 matrix-settings:
   css:
     theme:
-      css/module-matrix.settings.css: { weight: 0 }
+      css/module-matrix.settings.css: {}
 # This is /admin/modules
 icons:
   css:
     theme:
-      css/module-matrix.icons.css: { weight: -30}
+      css/module-matrix.icons.css: {}
 
 main:
   css:
     theme:
-      css/module-matrix.layout.css: { weight: -30}
-      css/module-matrix.main.css:  { weight: -30}
-      css/module-matrix.inner.css:  { weight: -30}
-      css/module-matrix.filter.css:  { weight: -30}
-      css/module-matrix.package.css: { weight: -30}
-      css/module-matrix.details.css: { weight: -30}
+      css/module-matrix.layout.css: {}
+      css/module-matrix.main.css: {}
+      css/module-matrix.inner.css: {}
+      css/module-matrix.filter.css: {}
+      css/module-matrix.package.css: {}
+      css/module-matrix.details.css: {}
   js:
     js/module-matrix/constants.js: {}
     js/module-matrix/utilities.js: {}
@@ -41,11 +44,18 @@ url-state:
   js:
     js/module-matrix/url-state.js: {}
 
+# The filter panel styles, for pages that do not load the main library.
+filter-panel:
+  css:
+    theme:
+      css/module-matrix.filter.css: {}
+  dependencies:
+    - module_matrix/icons
+
 # This is /admin/reports/updates
 update-report:
   css:
     theme:
-      css/module-matrix.filter.css: { weight: -30}
       css/module-matrix.update-report.css: {}
   js:
     js/module-matrix.update-report.js: {}
@@ -54,6 +64,7 @@ update-report:
     - core/drupal.announce
     - core/drupal.debounce
     - core/once
+    - module_matrix/filter-panel
     - module_matrix/url-state
     - module_matrix/icons
 
@@ -70,7 +81,7 @@ update-settings:
 main-uninstall:
   css:
     theme:
-      css/module-matrix.uninstall.css: { weight: -30}
+      css/module-matrix.uninstall.css: {}
   js:
     js/module-matrix.main.uninstall.js: {}
   dependencies:
@@ -82,14 +93,18 @@ main-uninstall:
 matrix-style:
   css:
     theme:
-      css/style/module-matrix.style.css: { weight: -10}
-      css/style/module-matrix.style.accent.css: { weight: -10}
+      css/style/module-matrix.style.css: {}
+      css/style/module-matrix.style.accent.css: {}
+  dependencies:
+    - module_matrix/main
 
 matrix-style-uninstall:
   css:
     theme:
-      css/style/module-matrix.style.uninstall.css: { weight: -10}
-      css/style/module-matrix.style.accent.css: { weight: -10}
+      css/style/module-matrix.style.uninstall.css: {}
+      css/style/module-matrix.style.accent.css: {}
+  dependencies:
+    - module_matrix/main-uninstall
 
 # Shared look for the Available updates report and the Update Status settings
 # page (wrapper .mm-updates). The color tokens come from the same
@@ -97,65 +112,67 @@ matrix-style-uninstall:
 matrix-style-updates:
   css:
     theme:
-      css/style/module-matrix.style.accent.css: { weight: -10}
-      css/style/module-matrix.style.updates.css: { weight: -10}
+      css/style/module-matrix.style.accent.css: {}
+      css/style/module-matrix.style.updates.css: {}
+  dependencies:
+    - module_matrix/filter-panel
 
 matrix-style-light-teal:
   css:
     theme:
-      css/accent/module-matrix.light.teal.css: { weight: 0}
+      css/accent/module-matrix.light.teal.css: {}
 
 matrix-style-light-coral:
   css:
     theme:
-      css/accent/module-matrix.light.coral.css: { weight: 0}
+      css/accent/module-matrix.light.coral.css: {}
 
 matrix-style-light-indigo:
   css:
     theme:
-      css/accent/module-matrix.light.indigo.css: { weight: 0}
+      css/accent/module-matrix.light.indigo.css: {}
 
 matrix-style-light-gold:
   css:
     theme:
-      css/accent/module-matrix.light.gold.css: { weight: 0}
+      css/accent/module-matrix.light.gold.css: {}
 
 matrix-style-light-slate:
   css:
     theme:
-      css/accent/module-matrix.light.slate.css: { weight: 0}
+      css/accent/module-matrix.light.slate.css: {}
 
 matrix-style-light-neutral:
   css:
     theme:
-      css/accent/module-matrix.light.neutral.css: { weight: 0}
+      css/accent/module-matrix.light.neutral.css: {}
 
 matrix-style-dark-teal:
   css:
     theme:
-      css/accent/module-matrix.dark.teal.css: { weight: 0}
+      css/accent/module-matrix.dark.teal.css: {}
 
 matrix-style-dark-coral:
   css:
     theme:
-      css/accent/module-matrix.dark.coral.css: { weight: 0}
+      css/accent/module-matrix.dark.coral.css: {}
 
 matrix-style-dark-indigo:
   css:
     theme:
-      css/accent/module-matrix.dark.indigo.css: { weight: 0}
+      css/accent/module-matrix.dark.indigo.css: {}
 
 matrix-style-dark-gold:
   css:
     theme:
-      css/accent/module-matrix.dark.gold.css: { weight: 0}
+      css/accent/module-matrix.dark.gold.css: {}
 
 matrix-style-dark-slate:
   css:
     theme:
-      css/accent/module-matrix.dark.slate.css: { weight: 0}
+      css/accent/module-matrix.dark.slate.css: {}
 
 matrix-style-dark-neutral:
   css:
     theme:
-      css/accent/module-matrix.dark.neutral.css: { weight: 0}
+      css/accent/module-matrix.dark.neutral.css: {}

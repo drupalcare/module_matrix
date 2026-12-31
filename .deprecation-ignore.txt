@@ -1,0 +1,7 @@
+# Deprecations raised by Drupal core, not by this module.
+# The drupal.org CI template appends core's own ignore list to this file.
+# See https://www.drupal.org/node/3285162 for the format.
+
+# UpdatePagesThemeIsolationTest checks the reports on both themes while core
+# still ships them.
+%The theme '(claro|olivero)' is deprecated%
