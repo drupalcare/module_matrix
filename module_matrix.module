@@ -380,6 +380,8 @@ function module_matrix_enhance_module(array &$module, $extension, array $parent_
     'submodule_message' => $submodule_message,
   ];
 
+  $module['drupal_project'] = module_matrix_get_project($extension);
+
   // Data for the Source, Not required and operator filters, and the
   // missing-dependency links. Computed in PHP from the extension list, never
   // parsed back out of core's rendered Requires and Required by strings.
@@ -423,6 +425,35 @@ function module_matrix_get_source(Extension $extension): string {
     return 'contrib';
   }
   return 'custom';
+}
+
+/**
+ * Gets the drupal.org project a module belongs to.
+ *
+ * Only a contrib module has one: the folder name of a core or custom module can
+ * be the name of somebody else's project. The project that drupal.org packaging
+ * wrote into the info file comes first. A Git checkout has none, so there the
+ * folder below contrib/ decides.
+ *
+ * @param \Drupal\Core\Extension\Extension $extension
+ *   The module extension.
+ *
+ * @return string|null
+ *   The project name, or NULL when the module has no project page.
+ */
+function module_matrix_get_project(Extension $extension): ?string {
+  if (module_matrix_get_source($extension) !== 'contrib') {
+    return NULL;
+  }
+  $project = (string) ($extension->info['project'] ?? '');
+  if ($project === '' || $project === 'drupal') {
+    // The last contrib folder: a contrib profile can hold contrib modules.
+    $parts = explode('/', $extension->getPath());
+    $contrib = array_keys($parts, 'contrib', TRUE);
+    $project = $contrib === [] ? '' : ($parts[end($contrib) + 1] ?? '');
+  }
+  // Machine-name characters only: the value ends up inside a URL.
+  return preg_match('/^[a-z0-9_]+\z/', $project) ? $project : NULL;
 }
 
 /**

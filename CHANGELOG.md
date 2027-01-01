@@ -9,6 +9,9 @@ drupal.org.
 
 ## [Unreleased]
 
+### Fixed
+- Extend page: the names of core and custom modules no longer link to a drupal.org project that only shares their folder name, such as Datetime. Contrib modules link to the project named in their info file, or to their folder name in a Git checkout.
+
 ## [1.2.1] - 2026-12-31
 
 ### Fixed

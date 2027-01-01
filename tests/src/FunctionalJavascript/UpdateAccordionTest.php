@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\module_matrix\FunctionalJavascript;
 
+use Behat\Mink\Driver\Selenium2Driver;
 use Drupal\Tests\module_matrix\Traits\UpdateTestInfoKeyTrait;
 use Drupal\Core\Url;
 use Drupal\FunctionalJavascriptTests\WebDriverTestBase;
@@ -320,7 +321,9 @@ final class UpdateAccordionTest extends WebDriverTestBase {
   private function sendKey(string $css, string $key): void {
     $element = $this->getSession()->getPage()->find('css', $css);
     $this->assertNotNull($element, "Element $css exists.");
-    $this->getSession()->getDriver()->getWebDriverSession()
+    $driver = $this->getSession()->getDriver();
+    $this->assertInstanceOf(Selenium2Driver::class, $driver);
+    $driver->getWebDriverSession()
       ->element('xpath', $element->getXpath())
       // W3C chromedriver reads "text"; the legacy protocol reads "value".
       ->postValue(['text' => $key, 'value' => [$key]]);

@@ -18,6 +18,8 @@
  *   - requires: A list of modules that this module requires.
  *   - required_by: A list of modules that require this module.
  *   - links: A list of administration links provided by the module.
+ *   - drupal_project: The module's drupal.org project; empty for a core or
+ *     custom module.
  *
  * @see template_preprocess_system_modules_details()
  *
@@ -97,8 +99,8 @@
         {{ module.checkbox }}
       </span>
 
-      {% if module_name and module_project and module_package is defined and module_package|lower != 'core' and module_package|lower != 'custom' %}
-      <a class="name" href="https://drupal.org/project/{{ module_project }}" target="_blank" title="Visit the {{ module_name }} project on Drupal.org">
+      {% if module_name and module.drupal_project %}
+      <a class="name" href="https://drupal.org/project/{{ module.drupal_project }}" target="_blank" title="Visit the {{ module_name }} project on Drupal.org">
         <span>{{ module_name }} <span class="mm-i mm-i--open_in_new" aria-hidden="true"></span></span>
       </a>
 

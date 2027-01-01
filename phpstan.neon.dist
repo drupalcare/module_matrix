@@ -50,6 +50,13 @@ parameters:
       path: src/Hook/ModuleMatrixHooks.php
       count: 2
       reportUnmatched: false
+    # Core keeps update_calculate_project_data() in update.compare.inc, which
+    # update_get_available() includes just before; the analyser does not.
+    -
+      message: '#^Function update_calculate_project_data not found\.$#'
+      path: src/Hook/ModuleMatrixHooks.php
+      count: 1
+      reportUnmatched: false
     # Extension::$requires and ::$required_by are set at runtime by the
     # extension list and not declared on the class.
     -

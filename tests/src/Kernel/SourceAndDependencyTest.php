@@ -7,6 +7,7 @@ namespace Drupal\Tests\module_matrix\Kernel;
 use Drupal\Core\Extension\Dependency;
 use Drupal\Core\Extension\Extension;
 use Drupal\Core\Extension\ModuleHandlerInterface;
+use Drupal\Core\Render\RenderContext;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -71,6 +72,48 @@ class SourceAndDependencyTest extends KernelTestBase {
     $this->assertSame('custom', module_matrix_get_source($this->extension('modules/custom/mine')));
     // The package is not used: another package still means custom.
     $this->assertSame('custom', module_matrix_get_source($this->extension('modules/custom/mine', ['package' => 'Other'])));
+  }
+
+  /**
+   * Tests which modules have a drupal.org project, and which one.
+   */
+  public function testProject(): void {
+    $this->assertNull(module_matrix_get_project($this->extension('core/modules/datetime', ['project' => 'drupal'])));
+    // The folder name of a custom module can be somebody else's project.
+    $this->assertNull(module_matrix_get_project($this->extension('modules/custom/mine', ['package' => 'Other'])));
+    $this->assertNull(module_matrix_get_project($this->extension('modules/mine')));
+    // The info file wins over the folder name.
+    $this->assertSame('pkg', module_matrix_get_project($this->extension('modules/pkg_folder', ['project' => 'pkg'])));
+    $this->assertSame('pkg', module_matrix_get_project($this->extension('modules/contrib/renamed/modules/pkg_ui', ['project' => 'pkg'])));
+    // A Git checkout has no project in its info file.
+    $this->assertSame('pkg', module_matrix_get_project($this->extension('modules/contrib/pkg/modules/pkg_ui')));
+    $this->assertSame('inner', module_matrix_get_project($this->extension('profiles/contrib/distro/modules/contrib/inner')));
+  }
+
+  /**
+   * Tests the module name in the row of a custom and of a contrib module.
+   */
+  public function testCustomModuleNameIsNoLink(): void {
+    $rows = [];
+    foreach (['modules/custom/mine', 'modules/contrib/pkg'] as $path) {
+      $name = basename($path);
+      $row = [
+        'name' => ['#markup' => $name, '#parents' => ['modules', $name, 'name']],
+        'machine_name' => $name,
+        'checkbox' => [],
+      ];
+      module_matrix_enhance_module($row, $this->extension($path, ['name' => $name, 'package' => 'Other']), [], [], ['x' => $this->extension('modules/custom/x')]);
+      $rows[] = $row;
+    }
+    $template = $this->container->get('twig')->load('@module_matrix/system-modules-details.html.twig');
+    $html = $this->container->get('renderer')->executeInRenderContext(new RenderContext(), fn (): string => (string) $template->render([
+      'modules' => $rows,
+      'visibility' => module_matrix_get_visibility_settings($this->config('module_matrix.settings')),
+      'enabled_count' => 0,
+    ]));
+    $this->assertStringContainsString('href="https://drupal.org/project/pkg"', $html);
+    $this->assertStringNotContainsString('drupal.org/project/mine', $html);
+    $this->assertStringContainsString('<span class="name name-mine">mine</span>', $html);
   }
 
   /**

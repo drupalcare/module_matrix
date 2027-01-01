@@ -123,7 +123,8 @@ stylesheet for tokens and page parts.
   opened) shows `composer update drupal/<project> --with-all-dependencies` for
   each project with an update or a security update, with a Copy button. A note
   above the commands says to run them in the project root and then run
-  database updates (update.php or drush updatedb) and clear caches. Copy
+  database updates (update.php, or drush updatedb with Drush 13) and clear
+  caches. Copy
   announces the result; on a page served over plain HTTP it uses a fallback,
   and if copying fails the command is selected for copying by hand. The
   wording follows the drupal.org guide "Updating modules and themes using
@@ -153,6 +154,11 @@ Matrix to the Update pages" checkbox. It is on by default. When it is off, both
 pages render as core renders them, the search and status filter on the
 Available updates report included. Sites that already use the module get the
 switch turned on by running database updates after upgrading (update 10102).
+
+### Drupal.org Links on Module Names
+
+The name of a contributed module links to its project page on drupal.org. Core
+and custom modules have no link.
 
 ### Drupal.org Links for Missing Dependencies
 
@@ -225,11 +231,11 @@ Module Matrix differs:
 
 | Feature | Module Matrix | Module Filter |
 |---------|---------------|---------------|
-| jQuery dependency | None (vanilla JS) | Requires jQuery |
-| Layout options | Left, Right, Top | Tabs or dropdown |
+| jQuery dependency | None (vanilla JS) | 5.x requires jQuery; 6.0.x does not |
+| Layout options | Left, Right, Top | Tabs or the standard list |
 | Filter by lifecycle | Yes | No |
 | Filter by stability | Yes | No |
-| Customizable detail fields | Yes (14 toggleable fields) | No |
+| Customizable detail fields | Yes (14 toggleable fields) | 2 settings (path, descriptions) |
 | Dark mode | Yes | No |
 | Accent color themes | 6 options | No |
 | Compact mode | Yes | No |
@@ -247,6 +253,12 @@ and deeper module metadata display. Choose the one that fits your workflow.
 1. Download and enable Module Matrix.
 2. Navigate to `admin/config/system/module-matrix-settings` to configure the
    module.
+
+## Upgrading
+
+After updating, run `drush updatedb`, then `drush cr` (both need Drush 13), or
+visit `/update.php` and clear caches at Configuration > Development >
+Performance.
 
 ## Credits
 
