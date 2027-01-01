@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Entries before 1.1.0 were not kept in this file; see the release notes on
 drupal.org.
 
-## [Unreleased]
+## [1.2.2] - 2027-01-01
 
 ### Fixed
 - Extend page: the names of core and custom modules no longer link to a drupal.org project that only shares their folder name, such as Datetime. Contrib modules link to the project named in their info file, or to their folder name in a Git checkout.
