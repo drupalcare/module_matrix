@@ -51,9 +51,14 @@ class ProjectLinkTest extends KernelTestBase {
       }
     }
 
-    // Control: the page lists both kinds, and this module has its link.
+    // Control: the page lists the modules, and this one has its link when the
+    // site keeps it below contrib/. drupal.org tests it below custom/.
     $this->assertGreaterThan(30, $rows['core']);
-    $this->assertSame('https://drupal.org/project/module_matrix', $links['contrib']['module_matrix'] ?? NULL);
+    $source = module_matrix_get_source($this->container->get('extension.list.module')->get('module_matrix'));
+    $this->assertSame(
+      $source === 'contrib' ? 'https://drupal.org/project/module_matrix' : NULL,
+      $links[$source]['module_matrix'] ?? NULL,
+    );
 
     $this->assertSame([], $links['core'], 'Core modules have no project link.');
   }
